@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="fieldset.edit.info.additional">
+            <block name="b2b.profile.photo" template="B2B_WholesaleCustomer::account/profile-photo.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">B2B\WholesaleCustomer\ViewModel\ProfilePhoto</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

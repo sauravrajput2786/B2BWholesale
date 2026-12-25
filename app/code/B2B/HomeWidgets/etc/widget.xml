@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="b2b_category_tiles" class="B2B\HomeWidgets\Block\Widget\CategoryTiles">
+        <label translate="true">B2B Category Tiles</label>
+        <description translate="true">Small boxes with the image and name of the sub-categories of a parent category</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" visible="true" sort_order="10">
+                <label translate="true">Title</label>
+                <description translate="true">Optional heading above the tiles, for example "Shop by Category".</description>
+            </parameter>
+            <parameter name="parent_category" xsi:type="block" visible="true" sort_order="20">
+                <label translate="true">Parent Category</label>
+                <description translate="true">Its sub-categories become the tiles. If empty, the root category of the current store is used.</description>
+                <block class="Magento\Catalog\Block\Adminhtml\Category\Widget\Chooser">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string" translate="true">Select Category...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+            <parameter name="tile_count" xsi:type="text" visible="true" sort_order="30">
+                <label translate="true">Number of Tiles</label>
+                <value>6</value>
+            </parameter>
+            <parameter name="columns" xsi:type="select" visible="true" sort_order="40">
+                <label translate="true">Columns on Desktop</label>
+                <options>
+                    <option name="three" value="3">
+                        <label translate="true">3</label>
+                    </option>
+                    <option name="four" value="4">
+                        <label translate="true">4</label>
+                    </option>
+                    <option name="five" value="5">
+                        <label translate="true">5</label>
+                    </option>
+                    <option name="six" value="6" selected="true">
+                        <label translate="true">6</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="b2b_featured_products" class="B2B\HomeWidgets\Block\Widget\FeaturedProducts">
+        <label translate="true">B2B Featured Products</label>
+        <description translate="true">Slider of best seller, newest and 5-star rated products</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" visible="true" sort_order="10">
+                <label translate="true">Title</label>
+                <description translate="true">Optional heading above the slider, for example "Featured Products".</description>
+            </parameter>
+            <parameter name="product_count" xsi:type="text" visible="true" sort_order="20">
+                <label translate="true">Number of Products</label>
+                <description translate="true">Between 1 and 20. Slot 1 is the best seller, slot 2 the newest product, the rest are 5-star products.</description>
+                <value>12</value>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="b2b_customer_reviews" class="B2B\HomeWidgets\Block\Widget\CustomerReviews">
+        <label translate="true">B2B Customer Reviews</label>
+        <description translate="true">Slider of the newest approved 5-star product reviews of the current store view</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" visible="true" sort_order="10">
+                <label translate="true">Title</label>
+                <description translate="true">Optional heading above the slider, for example "What Our Customers Say".</description>
+            </parameter>
+            <parameter name="badge" xsi:type="text" visible="true" sort_order="12">
+                <label translate="true">Small Label</label>
+                <description translate="true">Optional small pill above the title. Empty = no pill.</description>
+            </parameter>
+            <parameter name="subtitle" xsi:type="text" visible="true" sort_order="15">
+                <label translate="true">Subtitle</label>
+                <description translate="true">Line under the title. Empty = "Real feedback from verified customers".</description>
+            </parameter>
+            <parameter name="review_count" xsi:type="text" visible="true" sort_order="20">
+                <label translate="true">Number of Reviews</label>
+                <description translate="true">Between 1 and 20.</description>
+                <value>8</value>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

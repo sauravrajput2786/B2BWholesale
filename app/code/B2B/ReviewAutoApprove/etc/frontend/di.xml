@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Review\Controller\Product\Post">
+        <plugin name="b2b_review_fill_customer_fields" type="B2B\ReviewAutoApprove\Plugin\FillCustomerFields"/>
+    </type>
+    <type name="Magento\Review\Model\Review">
+        <plugin name="b2b_review_auto_approve" type="B2B\ReviewAutoApprove\Plugin\AutoApproveFiveStar"/>
+    </type>
+</config>

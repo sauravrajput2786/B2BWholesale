@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <listingToolbar name="listing_top">
+        <massaction name="listing_massaction">
+            <action name="b2b_approve">
+                <settings>
+                    <confirm>
+                        <message translate="true">Approve the selected customers and move them to the Wholesale group?</message>
+                        <title translate="true">Approve customers</title>
+                    </confirm>
+                    <url path="b2b_wholesale/customer/massApprove"/>
+                    <type>b2b_approve</type>
+                    <label translate="true">Approve</label>
+                </settings>
+            </action>
+            <action name="b2b_reject">
+                <settings>
+                    <confirm>
+                        <message translate="true">Reject the selected customers and move them to the Rejected group?</message>
+                        <title translate="true">Reject customers</title>
+                    </confirm>
+                    <url path="b2b_wholesale/customer/massReject"/>
+                    <type>b2b_reject</type>
+                    <label translate="true">Reject</label>
+                </settings>
+            </action>
+        </massaction>
+    </listingToolbar>
+</listing>

@@ -1,0 +1,64 @@
+<?php
+/**
+ * @var \B2B\HomeWidgets\Block\Widget\FeaturedProducts $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$products = $block->getProducts();
+if (!$products) {
+    return;
+}
+?>
+<div class="b2b-featured" data-mage-init='{"B2B_HomeWidgets/js/featured-slider": {}}'
+     data-login-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"
+     data-register-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>">
+    <?php if ($block->getHeading()): ?>
+        <h2 class="b2b-section-title b2b-featured__title"><?= $escaper->escapeHtml($block->getHeading()) ?></h2>
+    <?php endif; ?>
+    <button type="button" class="b2b-featured__nav b2b-featured__nav--prev" data-role="prev"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Previous')) ?>">&#8249;</button>
+    <ul class="b2b-featured__track" data-role="track">
+        <?php foreach ($products as $product): ?>
+            <?php $badge = $block->getBadge($product); ?>
+            <li class="b2b-featured__item">
+                <div class="b2b-featured__card">
+                    <?php if ($badge === $block::BADGE_BEST_SELLER): ?>
+                        <span class="b2b-featured__badge b2b-featured__badge--best"><?= $escaper->escapeHtml(__('Best Seller')) ?></span>
+                    <?php elseif ($badge === $block::BADGE_NEW): ?>
+                        <span class="b2b-featured__badge b2b-featured__badge--new"><?= $escaper->escapeHtml(__('New')) ?></span>
+                    <?php endif; ?>
+                    <a class="b2b-featured__link" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                        <img src="<?= $escaper->escapeUrl($block->getImageUrl($product)) ?>"
+                             alt="<?= $escaper->escapeHtmlAttr($product->getName()) ?>" loading="lazy">
+                        <span class="b2b-featured__name"><?= $escaper->escapeHtml($product->getName()) ?></span>
+                    </a>
+                    <?php if ($block->getRatingPercent($product)): ?>
+                        <span class="b2b-featured__rating">
+                            <span class="b2b-featured__stars" title="<?= (int)$block->getRatingPercent($product) ?>%">
+                                <span style="width: <?= (int)$block->getRatingPercent($product) ?>%"></span>
+                            </span>
+                            <span class="b2b-featured__count">(<?= (int)$block->getReviewsCount($product) ?>)</span>
+                        </span>
+                    <?php endif; ?>
+                    <div class="b2b-featured__foot">
+                        <span class="b2b-featured__price">
+                            <?php if ($block->getOldPrice($product)): ?>
+                                <s><?= $escaper->escapeHtml($block->getOldPrice($product)) ?></s>
+                            <?php endif; ?>
+                            <?= $escaper->escapeHtml($block->getFinalPrice($product)) ?>
+                        </span>
+                        <?php if ($block->canAddDirectly($product)): ?>
+                            <button type="button" class="b2b-featured__cart" data-role="add-to-cart"
+                                    data-url="<?= $escaper->escapeUrl($block->getAddToCartUrl($product)) ?>"
+                                    aria-label="<?= $escaper->escapeHtmlAttr(__('Add to Cart')) ?>"></button>
+                        <?php else: ?>
+                            <a class="b2b-featured__cart" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"
+                               aria-label="<?= $escaper->escapeHtmlAttr(__('Choose Options')) ?>"></a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <button type="button" class="b2b-featured__nav b2b-featured__nav--next" data-role="next"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Next')) ?>">&#8250;</button>
+</div>

@@ -1,0 +1,24 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \B2B\WholesalePricing\ViewModel\FreeShippingProgress $viewModel
+ */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->isVisible()) {
+    return;
+}
+?>
+<div class="b2b-free-shipping <?= $viewModel->isUnlocked() ? 'b2b-free-shipping--unlocked' : '' ?>">
+    <?php if ($viewModel->isUnlocked()): ?>
+        <?= $escaper->escapeHtml(__(
+            'Free shipping unlocked! Your order is above %1, so delivery is free.',
+            $viewModel->getFormattedThreshold()
+        )) ?>
+    <?php else: ?>
+        <?= $escaper->escapeHtml(__(
+            'Add %1 more to your order to get free shipping.',
+            $viewModel->getFormattedRemaining()
+        )) ?>
+    <?php endif; ?>
+</div>

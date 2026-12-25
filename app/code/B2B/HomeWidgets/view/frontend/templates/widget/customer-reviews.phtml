@@ -1,0 +1,54 @@
+<?php
+/**
+ * @var \B2B\HomeWidgets\Block\Widget\CustomerReviews $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$reviews = $block->getReviews();
+if (!$reviews) {
+    return;
+}
+?>
+<div class="b2b-reviews" data-mage-init='{"B2B_HomeWidgets/js/reviews-marquee": {}}'>
+    <div class="b2b-reviews__intro">
+        <?php if ($block->getBadgeText()): ?>
+            <span class="b2b-reviews__badge"><?= $escaper->escapeHtml($block->getBadgeText()) ?></span>
+        <?php endif; ?>
+        <?php if ($block->getHeading()): ?>
+            <?php [$plainTitle, $accentTitle] = $block->getHeadingParts(); ?>
+            <h2 class="b2b-reviews__title"><?= $escaper->escapeHtml($plainTitle) ?>
+                <?php if ($accentTitle): ?>
+                    <span class="b2b-reviews__title-accent"><?= $escaper->escapeHtml($accentTitle) ?></span>
+                <?php endif; ?>
+            </h2>
+        <?php endif; ?>
+        <?php if ($block->getSubtitle()): ?>
+            <p class="b2b-reviews__subtitle"><?= $escaper->escapeHtml($block->getSubtitle()) ?></p>
+        <?php endif; ?>
+    </div>
+    <div class="b2b-reviews__viewport">
+        <ul class="b2b-reviews__track" data-role="track">
+            <?php foreach ($reviews as $review): ?>
+                <li class="b2b-reviews__item">
+                    <div class="b2b-reviews__card">
+                        <div class="b2b-reviews__head">
+                            <?php if ($review['photo']): ?>
+                                <img class="b2b-reviews__avatar" src="<?= $escaper->escapeUrl($review['photo']) ?>"
+                                     alt="<?= $escaper->escapeHtmlAttr($review['name']) ?>" loading="lazy">
+                            <?php else: ?>
+                                <span class="b2b-reviews__avatar"><?= $escaper->escapeHtml($review['initial']) ?></span>
+                            <?php endif; ?>
+                            <span class="b2b-reviews__stars" aria-label="<?= $escaper->escapeHtmlAttr(__('5 stars')) ?>"></span>
+                        </div>
+                        <p class="b2b-reviews__text">&ldquo;<?= $escaper->escapeHtml($review['detail']) ?>&rdquo;</p>
+                        <div class="b2b-reviews__foot">
+                            <strong class="b2b-reviews__name"><?= $escaper->escapeHtml($review['name']) ?></strong>
+                            <span class="b2b-reviews__verified">
+                                <?= $escaper->escapeHtml($review['verified'] ? __('Verified Buyer') : __('Verified Customer')) ?>
+                            </span>
+                        </div>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</div>

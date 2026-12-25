@@ -1,0 +1,2055 @@
+// B2B Junction look, on top of Luma.
+// Variables are lazy in LESS, so these override the Luma values everywhere.
+
+@b2b-navy: #0f172a;
+@b2b-forest: #1b4332;
+@b2b-forest-dark: #143326;
+@b2b-accent: #5b8a68;
+@b2b-border: #e2e8f0;
+@b2b-surface: #f8fafc;
+@b2b-muted: #64748b;
+
+@font-family__base: 'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+@primary__color: @b2b-navy;
+@link__color: @b2b-forest;
+@link__hover__color: @b2b-forest-dark;
+@button__border-radius: 8px;
+@button-primary__background: @b2b-forest;
+@button-primary__border: 1px solid @b2b-forest;
+@button-primary__hover__background: @b2b-forest-dark;
+@button-primary__hover__border: 1px solid @b2b-forest-dark;
+@header-panel__background-color: #ffffff;
+@header-panel__text-color: #334155;
+@navigation__background: #ffffff;
+@navigation-level0-item__color: #334155;
+@navigation-level0-item__hover__color: @b2b-forest;
+@navigation-level0-item__active__color: @b2b-forest;
+
+// Top announcement bar (CMS block "top_announcement")
+.b2b-announcement {
+    background: @b2b-navy;
+    color: #e2e8f0;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 40px;
+    justify-content: center;
+    padding: 9px 20px;
+    text-align: center;
+
+    .b2b-announcement__items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 28px;
+        justify-content: space-between;
+        margin: 0 auto;
+        max-width: 1280px;
+    }
+}
+
+// Header
+.page-header {
+    background: #ffffff;
+    border-bottom: 1px solid @b2b-border;
+
+    .panel.wrapper {
+        background: #ffffff;
+        border-bottom: 1px solid @b2b-border;
+    }
+
+    .block-search .control input {
+        background: @b2b-surface;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+    }
+
+    .minicart-wrapper .action.showcart .counter.qty {
+        background: @b2b-forest;
+        border-radius: 999px;
+        color: #ffffff;
+    }
+}
+
+.nav-sections {
+    border-bottom: 1px solid @b2b-border;
+}
+
+// Compact header (desktop)
+@media (min-width: 768px) {
+    .page-header {
+        .panel.wrapper .header.panel {
+            padding-bottom: 4px;
+            padding-top: 4px;
+        }
+
+        .header.content {
+            padding-bottom: 6px;
+            padding-top: 6px;
+        }
+
+        .logo {
+            margin: 0 20px 0 0;
+
+            img {
+                height: auto;
+                max-height: 44px;
+                max-width: 200px;
+                width: auto;
+            }
+        }
+
+        .block-search {
+            margin-top: 4px;
+            width: 260px;
+
+            .control input {
+                height: 34px;
+                padding-bottom: 0;
+                padding-top: 0;
+            }
+        }
+
+        .minicart-wrapper {
+            margin-top: 4px;
+        }
+    }
+
+    .nav-sections .navigation {
+        .level0 > .level-top {
+            line-height: 36px;
+            padding: 0 14px;
+        }
+    }
+}
+
+// Product cards
+.products-grid .product-item-info {
+    background: #ffffff;
+    border: 1px solid @b2b-border;
+    border-radius: 12px;
+    padding: 14px;
+    transition: box-shadow .25s, border-color .25s;
+
+    &:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, .1);
+    }
+
+    .product-item-photo {
+        background: @b2b-surface;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .product-item-link {
+        color: @b2b-navy;
+        font-weight: 600;
+    }
+
+    .price-box .price {
+        font-weight: 700;
+    }
+}
+
+// Section helpers for Page Builder HTML (add the class in the "CSS classes" field)
+.b2b-section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 24px;
+}
+
+.b2b-card {
+    background: @b2b-surface;
+    border: 1px solid @b2b-border;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    transition: box-shadow .25s;
+
+    &:hover {
+        box-shadow: 0 10px 24px rgba(15, 23, 42, .1);
+    }
+
+    img {
+        border-radius: 8px;
+    }
+}
+
+.b2b-why {
+    background: @b2b-surface;
+    border-bottom: 1px solid @b2b-border;
+    border-top: 1px solid @b2b-border;
+    padding: 56px 0;
+    text-align: center;
+
+    .b2b-why__item small {
+        color: @b2b-muted;
+        display: block;
+    }
+}
+
+.b2b-review {
+    background: #ffffff;
+    border: 1px solid @b2b-border;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+// Home page sections (Page Builder). Add the class in each element's "CSS classes" field.
+// Hero slider: class b2b-hero on the Slider
+.b2b-hero {
+    // Break out of the centred page container to the full screen width.
+    // Page Builder writes an inline margin on the element, so !important is needed.
+    margin-bottom: 0 !important;
+    // ~"" stops LESS from calculating the calc() itself (it turned it into calc(0%)).
+    margin-left: ~"calc(50% - 50vw)" !important;
+    margin-right: ~"calc(50% - 50vw)" !important;
+    max-width: 100vw;
+    width: 100vw;
+
+    // Banner images are 1920x640 (3:1) with the text inside the image.
+    // Page Builder sets min-height inline, so !important is needed.
+    // Height = 32% of the screen width (1920px wide screen = about 615px high).
+    // Smaller crops more of the image top and bottom, so buttons drawn near the edge get cut.
+    .pagebuilder-slide-wrapper {
+        background-position: center;
+        background-size: cover;
+        min-height: 32vw !important;
+    }
+
+    .slick-dots {
+        bottom: 12px;
+        position: absolute;
+        width: 100%;
+    }
+
+    .pagebuilder-poster-content {
+        margin: 0 auto;
+        max-width: 1280px;
+    }
+
+    .pagebuilder-overlay {
+        max-width: 560px;
+    }
+
+    h1,
+    h2 {
+        color: @b2b-navy;
+        font-size: 48px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0 0 12px;
+    }
+
+    .pagebuilder-button-primary {
+        background: @b2b-forest;
+        border: 1px solid @b2b-forest;
+        border-radius: 8px;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 14px 28px;
+    }
+
+    .pagebuilder-button-secondary {
+        background: transparent;
+        border: 2px solid @b2b-forest;
+        border-radius: 8px;
+        color: @b2b-forest;
+        font-weight: 600;
+        padding: 12px 26px;
+    }
+
+    .slick-dots li button::before {
+        color: #ffffff;
+        opacity: .7;
+    }
+
+    .slick-dots li.slick-active button::before {
+        opacity: 1;
+    }
+}
+
+// 100vw includes the scrollbar width, so stop a horizontal scrollbar on the home page.
+.cms-index-index .page-wrapper {
+    overflow-x: clip;
+}
+
+// Home page only: remove the default Luma gap between the menu and the banner.
+.cms-index-index .nav-sections {
+    margin-bottom: 0;
+}
+
+// Category tiles: output of the "B2B Category Tiles" widget (module B2B_HomeWidgets)
+.b2b-categories {
+    .b2b-categories__grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 768px) {
+        &.b2b-cols-3 .b2b-categories__grid { grid-template-columns: repeat(3, 1fr); }
+        &.b2b-cols-4 .b2b-categories__grid { grid-template-columns: repeat(4, 1fr); }
+        &.b2b-cols-5 .b2b-categories__grid { grid-template-columns: repeat(5, 1fr); }
+        &.b2b-cols-6 .b2b-categories__grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .b2b-card {
+        color: @b2b-navy;
+        display: block;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: none;
+        }
+
+        img {
+            aspect-ratio: 3 / 2;
+            display: block;
+            margin-bottom: 12px;
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+
+    .b2b-card__name {
+        display: block;
+        font-weight: 600;
+    }
+
+    .b2b-card__link {
+        color: @b2b-muted;
+        display: block;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+}
+
+// Section heading with "View All" link: class b2b-section-head on an HTML Code element
+.b2b-section-head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 0 24px;
+
+    .b2b-section-title {
+        margin: 0;
+    }
+
+    a {
+        color: @b2b-navy;
+        font-size: 13px;
+        font-weight: 600;
+    }
+}
+
+// Promo banner: class b2b-promo on the Banner
+.b2b-promo {
+    border-radius: 12px;
+    overflow: hidden;
+
+    h2,
+    h3 {
+        color: #ffffff;
+        font-size: 40px;
+        font-weight: 800;
+        margin: 0 0 16px;
+    }
+
+    .pagebuilder-button-primary {
+        background: #ffffff;
+        border-color: #ffffff;
+        border-radius: 8px;
+        color: @b2b-navy;
+        font-weight: 600;
+    }
+}
+
+.b2b-why .b2b-why__item {
+    h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 12px 0 4px;
+    }
+
+    img {
+        background: #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+        padding: 14px;
+    }
+}
+
+.b2b-review {
+    .b2b-review__stars {
+        color: #f59e0b;
+        letter-spacing: 2px;
+    }
+
+    .b2b-review__name {
+        font-weight: 600;
+        margin: 16px 0 0;
+    }
+
+    .b2b-review__verified {
+        color: @b2b-forest;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 767px) {
+    .b2b-hero {
+        h1,
+        h2 {
+            font-size: 30px;
+        }
+
+        .pagebuilder-slide-wrapper {
+            min-height: 50vw !important;
+        }
+    }
+
+    .b2b-promo h2,
+    .b2b-promo h3 {
+        font-size: 26px;
+    }
+}
+
+// Footer
+.page-footer {
+    background: @b2b-navy;
+    color: #cbd5e1;
+    margin-top: 60px;
+
+    a {
+        color: #cbd5e1;
+
+        &:hover {
+            color: #ffffff;
+            text-decoration: none;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .footer.content {
+            align-items: flex-start;
+            display: flex;
+            gap: 48px;
+            padding-bottom: 20px;
+            padding-top: 40px;
+
+            > *:not(.block.newsletter) {
+                flex: 1 1 auto;
+                margin: 0;
+            }
+
+            > .block.newsletter {
+                flex: 0 0 340px;
+                margin: 0;
+                width: 340px;
+            }
+        }
+    }
+
+    .b2b-footer-links {
+        display: grid;
+        gap: 48px;
+        grid-template-columns: 1.4fr 1fr;
+
+        .b2b-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+
+            a {
+                align-items: center;
+                background: #1e293b;
+                border-radius: 50%;
+                color: #ffffff;
+                display: inline-flex;
+                font-size: 13px;
+                font-weight: 700;
+                height: 34px;
+                justify-content: center;
+                width: 34px;
+            }
+        }
+
+        h4 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 16px;
+        }
+
+        p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 0;
+            max-width: 320px;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        li {
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+    }
+
+    .block.newsletter {
+        float: none;
+        margin: 0;
+        padding: 0;
+        width: auto;
+
+        &::before {
+            color: #ffffff;
+            content: 'Newsletter';
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    }
+
+    .copyright {
+        background: @b2b-navy;
+        border-top: 1px solid #1e293b;
+        color: #64748b;
+    }
+
+    .block.newsletter {
+        .title strong,
+        .label {
+            color: #ffffff;
+        }
+
+        input {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #ffffff;
+        }
+
+        .action.subscribe {
+            background: @b2b-accent;
+            border-color: @b2b-accent;
+            color: #ffffff;
+        }
+    }
+}
+
+// Featured Products slider (widget "B2B Featured Products")
+.b2b-featured {
+    margin: 40px 0 30px;
+    position: relative;
+
+    .b2b-featured__title {
+        text-align: left;
+    }
+
+    .b2b-featured__track {
+        display: flex;
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 0 16px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .b2b-featured__item {
+        flex: 0 0 ~"calc((100% - 80px) / 6)";
+        margin: 0;
+        scroll-snap-align: start;
+    }
+
+    .b2b-featured__card {
+        background: @b2b-surface;
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+        padding: 12px;
+        position: relative;
+
+        &:hover {
+            border-color: @b2b-accent;
+        }
+    }
+
+    .b2b-featured__link {
+        color: @b2b-navy;
+        display: block;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: none;
+        }
+
+        img {
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
+            border-radius: 8px;
+            display: block;
+            margin: 0 0 12px;
+            object-fit: cover;
+            width: 100%;
+        }
+    }
+
+    .b2b-featured__badge {
+        border-radius: 3px;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        left: 20px;
+        padding: 3px 8px;
+        position: absolute;
+        text-transform: uppercase;
+        top: 20px;
+        z-index: 1;
+    }
+
+    .b2b-featured__badge--best {
+        background: #d97706;
+    }
+
+    .b2b-featured__badge--new {
+        background: @b2b-forest;
+    }
+
+    .b2b-featured__name {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .b2b-featured__rating {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+
+    .b2b-featured__stars {
+        color: #cbd5e1;
+        display: inline-block;
+        font-size: 15px;
+        letter-spacing: 2px;
+        line-height: 1;
+        position: relative;
+
+        &::before {
+            content: "\2605\2605\2605\2605\2605";
+        }
+
+        span {
+            color: #f59e0b;
+            height: 100%;
+            left: 0;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+
+            &::before {
+                content: "\2605\2605\2605\2605\2605";
+            }
+        }
+    }
+
+    .b2b-featured__count {
+        color: @b2b-muted;
+        font-size: 12px;
+    }
+
+    .b2b-featured__foot {
+        align-items: center;
+        border-top: 1px solid @b2b-border;
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+        padding-top: 10px;
+    }
+
+    .b2b-featured__price {
+        font-weight: 700;
+
+        s {
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 400;
+            margin-right: 4px;
+        }
+    }
+
+    .b2b-featured__cart {
+        background: @b2b-navy ~"url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2718%27%20height=%2718%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%279%27%20cy=%2721%27%20r=%271%27/%3E%3Ccircle%20cx=%2720%27%20cy=%2721%27%20r=%271%27/%3E%3Cpath%20d=%27M1%201h4l2.7%2013.4a2%202%200%200%200%202%201.6h9.7a2%202%200%200%200%202-1.6L23%206H6%27/%3E%3C/svg%3E) no-repeat center";
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+        flex: 0 0 34px;
+        height: 34px;
+        padding: 0;
+        width: 34px;
+
+        &:hover {
+            background-color: @b2b-forest;
+        }
+    }
+
+    .b2b-featured__nav {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 50%;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+        cursor: pointer;
+        font-size: 22px;
+        height: 36px;
+        line-height: 1;
+        margin-top: 10px;
+        padding: 0;
+        position: absolute;
+        top: 50%;
+        width: 36px;
+        z-index: 2;
+    }
+
+    .b2b-featured__nav--prev {
+        left: -12px;
+    }
+
+    .b2b-featured__nav--next {
+        right: -12px;
+    }
+
+    @media (max-width: 1023px) {
+        .b2b-featured__item {
+            flex-basis: ~"calc((100% - 32px) / 3)";
+        }
+    }
+
+    @media (max-width: 639px) {
+        .b2b-featured__item {
+            flex-basis: ~"calc((100% - 16px) / 2)";
+        }
+    }
+}
+
+// Cart message for the free shipping offer (module B2B_WholesalePricing)
+.b2b-free-shipping {
+    background: @b2b-surface;
+    border: 1px solid @b2b-border;
+    border-radius: 8px;
+    color: @b2b-navy;
+    font-weight: 600;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+
+    &.b2b-free-shipping--unlocked {
+        background: #ecfdf5;
+        border-color: @b2b-accent;
+        color: @b2b-forest;
+    }
+}
+
+// Logged-in header: the Luma arrow next to "Welcome, name!" is white, so it was invisible on our white panel.
+.page-header .customer-welcome .action.switch {
+    color: @b2b-navy;
+
+    &:before,
+    &:after,
+    &:hover:after,
+    &:focus:after,
+    &:active:after {
+        color: @b2b-navy;
+    }
+}
+
+.page-header .customer-welcome.active .action.switch:after {
+    color: @b2b-navy;
+}
+
+// Why Choose Us (CMS block why_choose_us, one per store view)
+.b2b-why {
+    background: @b2b-surface;
+    border-bottom: 1px solid @b2b-border;
+    border-top: 1px solid @b2b-border;
+    margin: 40px ~"calc(50% - 50vw)";
+    padding: 48px 20px;
+
+    &__title {
+        color: @b2b-navy;
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0 0 36px;
+        text-align: center;
+    }
+
+    &__list {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(4, 1fr);
+        list-style: none;
+        margin: 0 auto;
+        max-width: 1100px;
+        padding: 0;
+    }
+
+    &__item {
+        text-align: center;
+        transition: transform .2s ease;
+
+        &:hover {
+            transform: translateY(-3px);
+
+            .b2b-why__icon {
+                background: @b2b-accent;
+                color: #fff;
+            }
+        }
+    }
+
+    &__icon {
+        align-items: center;
+        background: #fff;
+        border-radius: 50%;
+        color: @b2b-navy;
+        display: inline-flex;
+        height: 66px;
+        justify-content: center;
+        transition: background .2s ease, color .2s ease;
+        width: 66px;
+
+        svg {
+            fill: none;
+            height: 30px;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+            width: 30px;
+        }
+    }
+
+    &__name {
+        color: @b2b-navy;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 14px 0 4px;
+    }
+
+    &__text {
+        color: @b2b-muted;
+        font-size: 14px;
+        margin: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .b2b-why__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+// Customer Reviews marquee (widget "B2B Customer Reviews"; slides by itself, script reviews-marquee.js)
+.b2b-reviews {
+    // Full screen width, like the hero slider. Dark section in the theme colours.
+    background:
+        radial-gradient(ellipse at 50% 0, rgba(91, 138, 104, .28), transparent 62%),
+        linear-gradient(180deg, @b2b-navy, @b2b-forest-dark);
+    margin: 0 ~"calc(50% - 50vw)" 40px;
+    padding: 26px 0 30px;
+
+    .b2b-reviews__intro {
+        margin: 0 auto 20px;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .b2b-reviews__badge {
+        background: rgba(91, 138, 104, .18);
+        border: 1px solid rgba(91, 138, 104, .55);
+        border-radius: 999px;
+        color: #a7d7b5;
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        padding: 6px 16px;
+        text-transform: uppercase;
+    }
+
+    .b2b-reviews__title {
+        color: #ffffff;
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 0 0 6px;
+    }
+
+    .b2b-reviews__title-accent {
+        color: #7fc496;
+    }
+
+    .b2b-reviews__subtitle {
+        color: #94a3b8;
+        font-size: 16px;
+        margin: 0;
+    }
+
+    .b2b-reviews__viewport {
+        overflow: hidden;
+        // Clip only sideways, so the bottom border and shadow of the cards are never cut.
+        overflow-x: clip;
+        overflow-y: visible;
+    }
+
+    .b2b-reviews__track {
+        animation: b2b-reviews-slide var(--b2b-duration, 40s) linear infinite;
+        display: flex;
+        gap: 16px;
+        list-style: none;
+        margin: 0;
+        padding: 6px 4px 18px;
+        width: max-content;
+
+        &:hover {
+            animation-play-state: paused;
+        }
+    }
+
+    .b2b-reviews__item {
+        display: flex;
+        flex: 0 0 280px;
+        margin: 0;
+    }
+
+    .b2b-reviews__card {
+        background: rgba(255, 255, 255, .06);
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 12px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 18px;
+        transition: border-color .2s ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, .1);
+            border-color: @b2b-accent;
+            box-shadow: 0 0 0 1px @b2b-accent, 0 8px 24px rgba(0, 0, 0, .3);
+        }
+    }
+
+    .b2b-reviews__head {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .b2b-reviews__avatar {
+        align-items: center;
+        background: @b2b-accent;
+        border: 2px solid rgba(255, 255, 255, .85);
+        border-radius: 50%;
+        color: #ffffff;
+        display: inline-flex;
+        flex: 0 0 44px;
+        font-size: 18px;
+        font-weight: 700;
+        height: 44px;
+        justify-content: center;
+        object-fit: cover;
+        width: 44px;
+    }
+
+    .b2b-reviews__foot {
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+        display: flex;
+        gap: 8px;
+        justify-content: space-between;
+        margin-top: auto;
+        padding-top: 12px;
+    }
+
+    .b2b-reviews__name {
+        color: #ffffff;
+        display: block;
+        flex: 1;
+        font-size: 15px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .b2b-reviews__verified {
+        background: rgba(91, 138, 104, .25);
+        border-radius: 999px;
+        color: #a7d7b5;
+        flex: 0 0 auto;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        white-space: nowrap;
+
+        &::before {
+            content: "\2713\00a0";
+        }
+    }
+
+    .b2b-reviews__stars {
+        color: #f59e0b;
+        font-size: 13px;
+        letter-spacing: 1px;
+
+        &::before {
+            content: "\2605\2605\2605\2605\2605";
+        }
+    }
+
+    .b2b-reviews__text {
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        color: #e2e8f0;
+        display: -webkit-box;
+        flex: 1;
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 14px 0 14px;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    &.b2b-reviews--static {
+        .b2b-reviews__track {
+            animation: none;
+            justify-content: center;
+            width: auto;
+        }
+    }
+
+    @media (max-width: 639px) {
+        .b2b-reviews__title {
+            font-size: 28px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .b2b-reviews__viewport {
+            overflow-x: auto;
+        }
+
+        .b2b-reviews__track {
+            animation: none;
+        }
+    }
+}
+
+@keyframes b2b-reviews-slide {
+    to {
+        transform: translateX(var(--b2b-shift, 0));
+    }
+}
+
+.b2b-brands {
+    background: #fff;
+    margin: -24px ~"calc(50% - 50vw)" 0;
+    padding: 0 20px 24px;
+
+    .b2b-brands__title {
+        color: @b2b-navy;
+        font-size: 30px;
+        font-weight: 700;
+        margin: 45px 0 8px;
+        text-align: center;
+    }
+
+    .b2b-brands__subtitle {
+        color: #64748b;
+        font-size: 16px;
+        margin: 0 0 36px;
+        text-align: center;
+    }
+
+    .b2b-brands__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px 24px;
+        justify-content: center;
+        list-style: none;
+        margin: 0 auto;
+        max-width: 1080px;
+        padding: 0;
+    }
+
+    .b2b-brands__item {
+        flex: 0 0 235px;
+        margin: 0;
+    }
+
+    .b2b-brands__link {
+        color: @b2b-navy;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+
+        &:hover {
+            color: @b2b-navy;
+            text-decoration: none;
+
+            .b2b-brands__tile {
+                box-shadow: 0 8px 20px rgba(15, 23, 42, .12);
+                transform: translateY(-3px);
+            }
+        }
+    }
+
+    .b2b-brands__tile {
+        align-items: center;
+        background: @b2b-surface;
+        border-radius: 8px;
+        display: flex;
+        height: 118px;
+        justify-content: center;
+        overflow: hidden;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .b2b-brands__svg {
+        display: block;
+        height: auto;
+
+        &--dell {
+            width: 150px;
+        }
+
+        &--hp {
+            width: 64px;
+        }
+
+        &--acer {
+            width: 120px;
+        }
+    }
+
+    .b2b-brands__img {
+        display: block;
+        height: auto;
+
+        &--lenovo {
+            width: 100%;
+        }
+
+        &--portronics {
+            // The logo text is white; invert it to black and rotate the hue back so the red mark stays red.
+            filter: invert(1) hue-rotate(180deg);
+            width: 150px;
+        }
+    }
+
+    .b2b-brands__text {
+        color: #000;
+        font-weight: 800;
+        line-height: 1;
+
+        &--samsung {
+            font-size: 26px;
+            letter-spacing: .2em;
+            padding-left: .2em;
+        }
+
+        &--asus {
+            font-size: 34px;
+            font-style: italic;
+            font-weight: 900;
+            letter-spacing: .04em;
+        }
+    }
+
+    .b2b-brands__cta {
+        display: inline-block;
+        font-size: 15px;
+        font-weight: 600;
+        margin-top: 12px;
+    }
+
+    @media (max-width: 639px) {
+        .b2b-brands__title {
+            font-size: 26px;
+        }
+
+        .b2b-brands__list {
+            gap: 20px 12px;
+        }
+
+        .b2b-brands__item {
+            flex: 0 0 calc(50% - 6px);
+        }
+
+        .b2b-brands__tile {
+            height: 96px;
+        }
+    }
+}
+
+// The brand strip is the last home page section, so it does not need the full footer gap.
+.cms-index-index .page-footer {
+    margin-top: 0;
+}
+
+// Big faded brand word at the very bottom of the footer (CSS only, no links or content change).
+.page-footer {
+    overflow: hidden;
+
+    // The word is an SVG with textLength, so its letters always span exactly the footer content width
+    // (left edge = "B2B Junction" title, right edge = newsletter box). Same width as .footer.content.
+    &::after {
+        aspect-ratio: ~"1000 / 115";
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 115'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2394a3b8' stop-opacity='.3'/%3E%3Cstop offset='.55' stop-color='%2394a3b8' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%2394a3b8' stop-opacity='.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='-9' y='108' textLength='1018' lengthAdjust='spacingAndGlyphs' font-family='Arial,Helvetica,sans-serif' font-weight='bold' font-size='141' fill='url(%23g)'%3EB2B JUNCTION%3C/text%3E%3C/svg%3E");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        content: '';
+        display: block;
+        margin: 24px auto 0;
+        max-width: 1240px;
+        pointer-events: none;
+        width: ~"calc(100% - 40px)";
+    }
+
+    // Gap between the Quick Links items. Needs this selector length: Luma's ".footer.content ul > li { margin: 0 }" is stronger than ".b2b-footer-links li".
+    .footer.content .b2b-footer-links ul li {
+        margin: 0 0 8px;
+    }
+
+    // Newsletter: title, then a short line, then the input and button side by side (button separated by a small gap).
+    .block.newsletter {
+        display: flex;
+        flex-direction: column;
+
+        &::before {
+            order: 0;
+        }
+
+        &::after {
+            color: #94a3b8;
+            content: 'Get the latest deals and updates';
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 14px;
+            order: 1;
+        }
+
+        .content {
+            order: 2;
+        }
+
+        .form.subscribe {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .fieldset {
+            display: block;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .actions {
+            display: block;
+            width: auto;
+        }
+
+        input {
+            border-radius: 8px;
+            height: 40px;
+            margin-right: 0;
+        }
+
+        .action.subscribe {
+            border-radius: 8px;
+            height: 40px;
+            margin-left: 0;
+        }
+    }
+}
+
+// ---- Footer light colour trial (2026-12-24) ----
+// To REVERT: delete this whole block. The old dark-navy footer rules are still above, untouched.
+// Old values: footer bg @b2b-navy; text #cbd5e1; headings #fff; sub-text #94a3b8; social circles #1e293b;
+// input bg #1e293b / border #334155 / text #fff; subscribe button @b2b-accent; copyright #6d6d6d-ish Luma grey;
+// watermark #94a3b8 gradient opacity .3 -> .06.
+.page-footer {
+    background: #c9d3df;
+    color: #334155;
+
+    // Watermark: same SVG, solid muted slate-blue.
+    &::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 115'%3E%3Ctext x='-9' y='108' textLength='1018' lengthAdjust='spacingAndGlyphs' font-family='Arial,Helvetica,sans-serif' font-weight='bold' font-size='141' fill='%23b2bfd0'%3EB2B JUNCTION%3C/text%3E%3C/svg%3E");
+    }
+
+    a {
+        color: #334155;
+
+        &:hover {
+            color: #0f172a;
+        }
+    }
+
+    .b2b-footer-links {
+        h4 {
+            color: #0f172a;
+        }
+
+        p {
+            color: #334155;
+        }
+
+        .b2b-social a {
+            background: #e8edf3;
+            color: #0f172a;
+        }
+    }
+
+    .block.newsletter {
+        &::before {
+            color: #0f172a;
+        }
+
+        &::after {
+            color: #334155;
+        }
+
+        .title strong,
+        .label {
+            color: #0f172a;
+        }
+
+        input {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
+
+            &::placeholder {
+                color: #64748b;
+            }
+        }
+
+        .action.subscribe {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+    }
+}
+
+.page-wrapper > .copyright {
+    background: #0f172a;
+    color: #ffffff;
+    margin: 0;
+}
+
+// ---- New header (2026-12-24): one row, blue-grey bar; location, heart, cart and account on the right ----
+.b2b-header-tools [hidden] {
+    display: none !important;
+}
+
+.b2b-sr {
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+}
+
+.b2b-header-tools {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .page-header {
+        background: #c9d3df;
+
+        .panel.wrapper {
+            display: none;
+        }
+
+        .header.content {
+            align-items: center;
+            display: flex;
+            padding-bottom: 14px;
+            padding-top: 14px;
+
+            &::before,
+            &::after {
+                display: none;
+            }
+
+            .logo {
+                margin: 0 20px 0 0;
+                order: 1;
+            }
+
+            .b2b-header-tools {
+                display: contents;
+            }
+
+            .b2b-loc {
+                order: 2;
+            }
+
+            .block-search {
+                flex: 0 1 420px;
+                float: none;
+                margin: 0 auto;
+                order: 3;
+                padding: 0;
+                width: auto;
+
+                .control {
+                    border: 0;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                .control input {
+                    background: #ffffff;
+                    border-radius: 999px;
+                    height: 46px;
+                    margin: 0;
+                    padding-left: 20px;
+                    padding-right: 46px;
+                }
+            }
+
+            .b2b-heart {
+                order: 4;
+            }
+
+            .minicart-wrapper {
+                float: none;
+                margin: 0 6px 0 0;
+                order: 5;
+            }
+
+            .b2b-account {
+                order: 6;
+            }
+        }
+
+        .minicart-wrapper .action.showcart {
+            &::before {
+                color: @b2b-navy;
+            }
+
+            .text {
+                display: none;
+            }
+        }
+    }
+
+}
+
+// Shared by desktop and mobile: dropdown menus, location picker, heart.
+    .b2b-menu {
+        position: relative;
+
+        &__trigger {
+            align-items: center;
+            background: none;
+            border: 0;
+            border-radius: 8px;
+            box-shadow: none;
+            color: @b2b-navy;
+            cursor: pointer;
+            display: inline-flex;
+            font-size: 17px;
+            font-weight: 400;
+            gap: 8px;
+            padding: 8px 10px;
+
+            svg {
+                fill: none;
+                height: 24px;
+                stroke: currentColor;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-width: 1.7;
+                width: 24px;
+            }
+
+            .b2b-chevron {
+                height: 16px;
+                width: 16px;
+            }
+        }
+
+        &__panel {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, .16);
+            display: none;
+            list-style: none;
+            margin: 6px 0 0;
+            min-width: 230px;
+            padding: 8px 20px;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            z-index: 200;
+
+            li {
+                border-bottom: 1px solid @b2b-border;
+                margin: 0;
+
+                &:last-child {
+                    border-bottom: 0;
+                }
+            }
+
+            a {
+                color: @b2b-navy;
+                display: block;
+                font-size: 17px;
+                padding: 12px 0;
+                text-decoration: none;
+
+                &:hover {
+                    color: @b2b-forest;
+                }
+            }
+        }
+
+        &.is-open .b2b-menu__panel {
+            display: block;
+        }
+    }
+
+    .b2b-loc {
+        margin-right: 16px;
+
+        .b2b-menu__panel {
+            left: 0;
+            padding: 16px 20px;
+            right: auto;
+            width: 340px;
+
+            ul {
+                list-style: none;
+                margin: 0 0 8px;
+                padding: 0;
+            }
+        }
+
+        .b2b-loc__title {
+            color: @b2b-muted;
+            font-size: 14px;
+            margin: 0 0 8px;
+        }
+
+        .b2b-loc__item {
+            background: none;
+            border: 1px solid @b2b-border;
+            border-radius: 8px;
+            box-shadow: none;
+            color: @b2b-navy;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            text-align: left;
+            width: 100%;
+
+            &.is-selected {
+                background: @b2b-surface;
+                border-color: @b2b-forest;
+            }
+        }
+
+        .b2b-loc__empty {
+            color: @b2b-muted;
+            font-size: 14px;
+        }
+
+        .b2b-loc__add {
+            color: @b2b-forest;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    }
+
+    .b2b-heart {
+        color: @b2b-navy;
+        margin-right: 10px;
+
+        svg {
+            fill: none;
+            height: 26px;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+            width: 26px;
+        }
+    }
+// (end of shared header menu rules)
+
+// ---- Header fixes (2026-12-24) ----
+@media (min-width: 768px) {
+    // Logo file has a white box: multiply makes the white take the header colour (file is unchanged).
+    .page-header .logo img {
+        mix-blend-mode: multiply;
+    }
+
+    // Logo, category menu and hero text start on the same left line.
+    // The hero text is part of the banner image (about 4.4% from the left), so the header uses the same offset.
+    .page-header .header.content,
+    .nav-sections .navigation {
+        max-width: none;
+        padding-left: 4.4vw;
+        padding-right: 4.4vw;
+    }
+
+    // Thin outline cart, same style as the heart and profile icons.
+    .page-header .minicart-wrapper .action.showcart::before {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.2'/%3E%3Ccircle cx='18' cy='20' r='1.2'/%3E%3Cpath d='M2 3h3l2.6 12.2a2 2 0 0 0 2 1.600h7.800a2 2 0 0 0 2-1.500L21 7H6'/%3E%3C/svg%3E") no-repeat center;
+        background-size: 26px 26px;
+        content: '';
+        height: 28px;
+        width: 28px;
+    }
+}
+
+// ---- Header spacing fixes, round 2 (2026-12-24) ----
+@media (min-width: 768px) {
+    // Logo: the box behind the image gets the header colour, so "multiply" always has a backdrop to blend with.
+    .page-header .logo {
+        background: #c9d3df;
+        display: inline-block;
+    }
+
+    // Banner text starts about 3.75% from the left; same offset for the header and the menu.
+    .page-header .header.content,
+    .nav-sections .navigation {
+        padding-left: 3.75%;
+        padding-right: 3.75%;
+    }
+
+    // First menu item starts exactly on that line; regular weight like the reference design.
+    .nav-sections .navigation > ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-sections .navigation .level0 {
+        margin: 0 8px 0 0;
+
+        > .level-top {
+            color: @b2b-navy;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 0 16px;
+        }
+
+        &:first-child > .level-top {
+            padding-left: 0;
+        }
+    }
+
+    .page-header .header.content {
+        padding-bottom: 10px;
+        padding-top: 10px;
+
+        .logo {
+            margin-right: 24px;
+        }
+
+        // The search grows with the screen (up to 560px); everything after it is pushed to the right.
+        .block-search {
+            flex: 1 1 auto;
+            margin: 0 auto 0 0;
+            max-width: 560px;
+            min-width: 0;
+
+            .control input {
+                height: 42px;
+            }
+        }
+
+        .b2b-heart {
+            margin-left: 24px;
+        }
+
+        .b2b-loc {
+            margin-right: 24px;
+        }
+    }
+
+    .b2b-menu__trigger {
+        font-size: 16px;
+    }
+}
+
+// Narrow desktop windows: keep one row without overflow.
+@media (min-width: 768px) and (max-width: 1100px) {
+    .page-header .header.content {
+        .b2b-account .b2b-menu__trigger > span {
+            display: none;
+        }
+
+        .b2b-loc .b2b-menu__trigger > span {
+            max-width: 110px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+// ---- Header round 3 (2026-12-24): search next to the icons, taller header ----
+@media (min-width: 768px) {
+    .page-header .header.content {
+        padding-bottom: 22px;
+        padding-top: 22px;
+
+        // Search moves to the right, right before the heart / cart / account icons.
+        .block-search {
+            flex: 0 1 480px;
+            margin: 0 24px 0 auto;
+
+            .control input {
+                height: 48px;
+            }
+        }
+
+        .b2b-heart {
+            margin-left: 0;
+        }
+    }
+}
+
+// ---- Category menu row uses the header colour (2026-12-24) ----
+@media (min-width: 768px) {
+    .nav-sections,
+    .nav-sections .navigation,
+    .cms-index-index .nav-sections {
+        background: #c9d3df;
+    }
+}
+
+// ---- New left line for logo + category menu (2026-12-24) ----
+// 12.4% = where "Accessories" used to start. The banner text is inside the banner images, so those images must start their text at the same 12.4%.
+@media (min-width: 768px) {
+    .page-header .header.content,
+    .nav-sections .navigation {
+        padding-left: 12.4%;
+    }
+}
+
+// ---- Banner height for the new 4:1 images (2026-12-24) ----
+// New banners are 2048x512 (4:1), so height = 25% of the width shows the whole image with nothing cropped.
+@media (min-width: 768px) {
+    .b2b-hero .pagebuilder-slide-wrapper {
+        min-height: 25vw !important;
+    }
+}
+
+// ---- Mobile header (2026-12-24): same colours and icons as desktop ----
+@media (max-width: 767px) {
+    // Home only: banner sits flush under the header. Other pages keep Luma's gap,
+    // because the account menu bar is pulled up 21px into it.
+    .cms-index-index .page-header {
+        margin-bottom: 0;
+    }
+
+    .page-header {
+        background: #c9d3df;
+
+        .header.content {
+            position: relative;
+
+            .logo {
+                background: #c9d3df;
+
+                img {
+                    mix-blend-mode: multiply;
+                }
+            }
+        }
+
+        // Account icon sits at the right end of the logo row, after the cart.
+        // The tools block is last in the markup, so a float drops to a new row below the search box.
+        // It is placed absolutely instead, and the padding keeps the cart clear of it.
+        .header.content {
+            padding-right: 52px;
+        }
+
+        .b2b-header-tools {
+            display: block;
+            position: absolute;
+            right: 10px;
+            top: 14px;
+        }
+
+        .b2b-account {
+            z-index: 15;
+
+            .b2b-menu__trigger {
+                padding: 6px;
+            }
+
+            .b2b-menu__trigger > span:not(.b2b-chevron) {
+                display: none;
+            }
+
+            .b2b-chevron {
+                display: none;
+            }
+        }
+
+        .b2b-heart {
+            display: none;
+        }
+
+        // The script moves it into the slide-out menu; never show it in the header.
+        .b2b-loc {
+            display: none;
+        }
+
+        .minicart-wrapper .action.showcart::before {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.2'/%3E%3Ccircle cx='18' cy='20' r='1.2'/%3E%3Cpath d='M2 3h3l2.6 12.2a2 2 0 0 0 2 1.600h7.800a2 2 0 0 0 2-1.500L21 7H6'/%3E%3C/svg%3E") no-repeat center;
+            background-size: 26px 26px;
+            content: '';
+            height: 28px;
+            width: 28px;
+        }
+    }
+
+    .nav-sections {
+        background: #c9d3df;
+
+        // "Deliver to" row inside the slide-out menu; the address list opens below it.
+        .b2b-loc {
+            border-bottom: 1px solid @b2b-border;
+            margin: 0;
+            padding: 0 20px;
+
+            &[hidden] {
+                display: none;
+            }
+
+            .b2b-menu__trigger {
+                font-size: 15px;
+                padding: 12px 0;
+            }
+
+            .b2b-menu__panel {
+                box-shadow: none;
+                margin: 0 0 12px;
+                min-width: 0;
+                position: static;
+                width: auto;
+            }
+        }
+    }
+}
+
+// ---- Mobile fixes: top strip, footer spacing, Home link in the menu (2026-12-24). Phones only; desktop is not touched. ----
+.b2b-mobile-home {
+    display: none;
+}
+
+@keyframes b2b-ann-fade {
+    0% { opacity: 0; }
+    5%, 30% { opacity: 1; }
+    35%, 100% { opacity: 0; }
+}
+
+@media (max-width: 767px) {
+    // Top strip: one message at a time, fading, instead of three stacked lines.
+    .b2b-announcement {
+        height: 36px;
+        overflow: hidden;
+        padding: 0;
+        position: relative;
+
+        > span {
+            animation: b2b-ann-fade 9s infinite;
+            font-size: 13px;
+            left: 0;
+            line-height: 36px;
+            opacity: 0;
+            overflow: hidden;
+            padding: 0 12px;
+            position: absolute;
+            right: 0;
+            text-overflow: ellipsis;
+            top: 0;
+            white-space: nowrap;
+
+            &:nth-child(2) {
+                animation-delay: 3s;
+            }
+
+            &:nth-child(3) {
+                animation-delay: 6s;
+            }
+        }
+    }
+
+    // Home link at the top of the slide-out menu (Luma has none).
+    .b2b-mobile-home {
+        display: block;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        a {
+            border-bottom: 1px solid @b2b-border;
+            color: @b2b-navy;
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+    }
+
+    // Footer: tighter columns, clear gap before the newsletter.
+    .page-footer {
+        .footer.content {
+            padding-bottom: 12px;
+            padding-top: 28px;
+        }
+
+        .b2b-footer-links {
+            gap: 20px;
+        }
+
+        .block.newsletter {
+            margin-top: 28px;
+        }
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    .b2b-announcement > span {
+        animation: none;
+
+        &:first-child {
+            opacity: 1;
+        }
+    }
+}
+
+// ---- Hero "Shop Now" slide button (2026-12-25): phones only ----
+// Desktop banner images already have their buttons painted in.
+@media (min-width: 768px) {
+    .b2b-hero .pagebuilder-slide-button {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .b2b-hero {
+        .pagebuilder-slide-wrapper {
+            position: relative;
+        }
+
+        // Static, so the button is placed against the whole slide.
+        .pagebuilder-overlay,
+        .pagebuilder-poster-overlay,
+        .pagebuilder-poster-content {
+            position: static !important;
+        }
+
+        // Just under the text that is part of the 800x625 image.
+        // !important: Page Builder's own button styles are stronger.
+        .pagebuilder-slide-button {
+            border-radius: 6px !important;
+            font-size: 12px !important;
+            left: 6.5vw;
+            line-height: 16px !important;
+            margin: 0 !important;
+            min-height: 0 !important;
+            min-width: 0 !important;
+            padding: 7px 14px !important;
+            position: absolute;
+            top: 35vw;
+        }
+
+        // The first slide's (showroom) text ends higher than the second one's.
+        // Index 2 is the slider's copy of the first slide. Revisit if slides are reordered or added.
+        .slick-slide[data-slick-index="0"],
+        .slick-slide[data-slick-index="2"] {
+            .pagebuilder-slide-button {
+                left: 6.2vw;
+                top: 32vw;
+            }
+        }
+    }
+}
+
+// ---- Mobile round 2: banner, footer alignment (2026-12-24). Phones only. ----
+@media (max-width: 767px) {
+    // Without a phone image the wide banner shows its left part (the text) instead of the middle.
+    .b2b-hero .pagebuilder-slide-wrapper {
+        background-position: left center !important;
+    }
+
+    // With a phone image set in Page Builder (Mobile Image), show it whole.
+    // Phone images are 800x625, so the height is 78% of the screen width.
+    .b2b-hero .pagebuilder-slide-wrapper[data-background-images*="mobile_image"] {
+        background-position: center !important;
+        min-height: 78.125vw !important;
+    }
+
+    // Footer: one column, same left edge for every block, full-width newsletter.
+    .page-footer {
+        .b2b-footer-links {
+            grid-template-columns: 1fr;
+
+            ul {
+                column-gap: 20px;
+                columns: 2;
+            }
+        }
+
+        .block.newsletter {
+            margin-top: 24px;
+            width: 100%;
+
+            .form.subscribe,
+            .fieldset,
+            .field.newsletter,
+            .control {
+                width: 100%;
+            }
+
+            input {
+                width: 100%;
+            }
+        }
+    }
+}

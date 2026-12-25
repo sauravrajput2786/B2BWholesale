@@ -1,0 +1,13 @@
+<!--@subject {{trans "Your wholesale account application"}} @-->
+<!--@vars {
+"var customer_name":"Customer Name",
+"var store.frontend_name":"Store Name"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "%name," name=$customer_name}}</p>
+<p>{{trans "Thank you for applying for a wholesale account at %store_name." store_name=$store.frontend_name}}</p>
+<p>{{trans "Unfortunately we could not approve your application at this time. If you think this is a mistake, please contact us."}}</p>
+
+{{template config_path="design/email/footer_template"}}

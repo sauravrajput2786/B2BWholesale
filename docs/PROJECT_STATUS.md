@@ -1,0 +1,52 @@
+# Project Status
+
+Last updated: 2026-12-25
+
+## Current phase
+Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is now final (header, banner, footer). Next: Marketplace (All Products) changes, then `B2B_BulkOrder`.
+
+## Done (short)
+- Requirements v1.0 (`docs/REQUIREMENTS.md`); Phase 1 foundation: Retail + Wholesale websites, one catalog, MSI sources/stocks, customer groups. Done — 2026-12.
+- `B2B_WholesaleCustomer` B1–B7: `approval_status`, `company_name`, `business_phone`, `business_type`; Pending on registration; Approve/Reject in grid; approval/rejection emails (Mailpit); Pending/Rejected cannot sign in. Tested. Done — 2026-12-17.
+- Themes: `B2B/retail` (Luma child, `_extend.less`) and `B2B/wholesale` (inherits retail). Done — 2026-12-18.
+- `B2B_HomeWidgets`: Category Tiles, Featured Products slider (infinite loop, badges), Customer Reviews widget. Done — 2026-12-21/22/23.
+- `B2B_WholesalePricing`: 30% wholesale price (Catalog Price Rule ID 2), min qty 10 (cart/checkout charge retail below it), free-shipping message. Tested on Laptop Pro 15. Done — 2026-12-21.
+- `B2B_ReviewAutoApprove` + `profile_photo` attribute (`b2bphoto/view/index/id/<id>`). Done — 2026-12-23.
+- Home page (ID 2, one shared page): hero slider, category tiles, featured products, promo banner (`promo_banner`, one block per store view), why-choose-us (IDs 22/23), reviews, "Brands we sell" strip (`brand_strip` ID 24; backup `docs/brand_strip.html`). Done — 2026-12-24.
+- Footer restyle + light colour scheme (footer `#C9D3DF`, navy headings, white input, navy button, navy copyright bar). Approved by the user — 2026-12-24. Old dark values are in the earlier rules of `_extend.less`; tidy later (optional).
+- New header — 2026-12-24, desktop tested by the user. One blue-grey row (`#C9D3DF`, same on the category row), logo unchanged. Logged in: "Deliver to {city}" (= default shipping address, picked in the header, no new attribute), heart, cart, "Welcome, name" dropdown. Guest: profile dropdown (Sign In + Create Account / Apply for Wholesale). Wholesale dropdown: Dashboard, My Orders, Sign Out.
+  Files: `B2B_WholesaleCustomer` (`etc/frontend/{routes,di,sections}.xml`, `Plugin/AddDeliveryLocationToSection.php`, `Controller/Location/Select.php`); theme `Magento_Theme/layout/default.xml` (retail + wholesale), `templates/html/b2b-header.phtml`, `web/js/b2b-header.js`; LESS blocks at the end of `_extend.less`.
+- Hero banners 2048×512 (4:1), text at x=259 (12.66%) to match the logo line; desktop height `25vw`. Files `laptop-banner-aligned.jpg`, `laptop-banner-2-aligned.jpg` in `pub/media/wysiwyg`. Done — 2026-12-24.
+- Shipping: Flat Rate, free above ₹5,000 (Cart Price Rule ID 2, Retailer + NOT LOGGED IN). Guest checkout off. Done — 2026-12-22.
+
+## In progress
+- Mobile / responsive — 2026-12-24: NOT OK yet (user: "responsive is not okay"). Written in `_extend.less` (all inside `max-width: 767px`, desktop untouched): blue-grey header, account icon floated left of search + cart (header block moved to `after="-"` in `Magento_Theme/layout/default.xml`), outline cart, full-width "Deliver to" row when logged in, top strip as one fading line (3 messages, 9 s loop), "Home" link at the top of the slide-out menu (`b2b-mobile-home.phtml`), footer as one column (Quick Links in 2 columns, full-width newsletter). User saw the first compile: icons overlapped (fixed in code, not re-checked), footer not aligned (fixed in code, not re-checked), banner cut. Everything after the first compile is UNTESTED.
+- 2026-12-25: fixed "My Account" bar hidden under the phone header (header gap now removed on home only, `_extend.less`). UNTESTED.
+- 2026-12-25: phone "Deliver to" picker moved into the ☰ menu (`b2b-header.js`, `_extend.less`). UNTESTED.
+- 2026-12-25: phone account icon that dropped below the header is now placed at the right of the logo row (`_extend.less`). UNTESTED on both websites.
+- Phone hero banner: Done — 2026-12-25: 800×625 phone images (Mobile Image on each slide), height `78.125vw`, phone-only "Shop Now" slide button; user confirmed it looks fine. Button position of the first slide is tied to slide order (`_extend.less`).
+- Still to check: "Shop Now" opens Laptops on both websites; desktop painted "Shop Now" / "Explore More" work through the slide Link.
+- Decisions 2026-12-24 (`docs/SHOP_MARKETPLACE_DISCUSSION.md`): no custom Marketplace page or dashboard. Marketplace = existing All Products page with small changes (qty box, stock label, wholesale price + struck retail, Bulk Search link). Guests see wholesale prices (option A). Brand attribute and filter later.
+- Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
+
+## Next task (start here)
+1. Re-check mobile after cache clear (header guest + logged in, strip, ☰ menu with Home, footer, Retail and Wholesale, 360–430 px and tablet 768–1024). Fix what is off, starting with the account icon dropping to a second row under the phone header (seen on Wholesale, 2026-12-25).
+2. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
+3. Marketplace changes on All Products (ask permission for layout XML first): remove Compare/Wish List sidebar blocks, restyle filters, card additions via a copy of `product/list.phtml` + View Model in `B2B_WholesalePricing`.
+4. Brand attribute (admin steps given; user to map the 11 products), then link the brand strip "Shop now" buttons to filtered All Products.
+5. Banner button by login state ("Apply for Wholesale" CMS block ID 21 → "Browse Marketplace" when approved; JS/customer-data, FPC-safe).
+6. Write FR-12 (Marketplace), FR-13 (dashboard = restyled My Account), FR-14 (Brands) into `docs/REQUIREMENTS.md` (needs user OK); fix REQUIREMENTS section 1 wording and FR-9 shipping wording.
+7. Step D `B2B_BulkOrder`; later Quotes (Phase 3), Wallet (Phase 4).
+8. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
+
+## Open errors
+- Responsive (phone) not OK yet; hero banner "Shop Now" button not working (see In progress). Untested: wholesale price at qty 10 (expect 630) and retail price (expect 900); special-price/configurable products; min-qty notice at checkout; `ShowWholesalePriceToVisitors` plugin; location picker with real addresses.
+
+## Commands the user still needs to run
+- For the header plugin and route: `bin/magento setup:di:compile` (or `sudo rm -rf generated/code generated/metadata`), then `bin/magento cache:flush`.
+- After LESS changes: `rm -rf pub/static/frontend/B2B var/view_preprocessed/pub/static/frontend/B2B`, then `bin/magento cache:flush`.
+- New modules or patches only: `bin/magento setup:upgrade`.
+
+## Open questions
+- Retail payment gateway; second language/currency; quote counter-offers; warehouse names and source priority.
+- Quick filters and mobile layout of All Products.

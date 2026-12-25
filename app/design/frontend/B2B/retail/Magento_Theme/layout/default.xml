@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="header.container">
+            <block class="Magento\Cms\Block\Block" name="b2b.top.announcement" before="-">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">top_announcement</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="header-wrapper">
+            <block class="Magento\Framework\View\Element\Template" name="b2b.header.tools" template="Magento_Theme::html/b2b-header.phtml" after="-">
+                <arguments>
+                    <argument name="variant" xsi:type="string">retail</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceBlock name="store.menu">
+            <block class="Magento\Framework\View\Element\Template" name="b2b.mobile.home" template="Magento_Theme::html/b2b-mobile-home.phtml" before="catalog.topnav"/>
+        </referenceBlock>
+        <referenceBlock name="footer_links" remove="true"/>
+        <referenceContainer name="footer">
+            <block class="Magento\Cms\Block\Block" name="b2b.footer.links" before="-">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer_links</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

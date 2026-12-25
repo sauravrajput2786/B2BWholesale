@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <customer>
+            <b2b_wholesale>
+                <require_approval>0</require_approval>
+                <email_identity>general</email_identity>
+                <approved_template>customer_b2b_wholesale_approved_template</approved_template>
+                <rejected_template>customer_b2b_wholesale_rejected_template</rejected_template>
+            </b2b_wholesale>
+        </customer>
+    </default>
+</config>

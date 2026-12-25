@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <customer>
+            <b2b_wholesale_pricing>
+                <enabled>0</enabled>
+                <min_qty>10</min_qty>
+            </b2b_wholesale_pricing>
+        </customer>
+    </default>
+</config>

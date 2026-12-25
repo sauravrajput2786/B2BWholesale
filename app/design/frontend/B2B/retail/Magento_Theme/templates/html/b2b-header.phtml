@@ -1,0 +1,65 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$isWholesale = $block->getData('variant') === 'wholesale';
+$initConfig = [
+    'selectUrl' => $block->getUrl('b2bheader/location/select'),
+    'newAddressUrl' => $block->getUrl('customer/address/new'),
+];
+?>
+<div class="b2b-header-tools" data-b2b-header>
+    <div class="b2b-loc b2b-menu" data-b2b-user hidden>
+        <button type="button" class="b2b-menu__trigger" aria-expanded="false" data-b2b-toggle>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+            <span data-b2b-city><?= $escaper->escapeHtml(__('Add location')) ?></span>
+            <svg class="b2b-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="b2b-menu__panel b2b-loc__panel">
+            <p class="b2b-loc__title"><?= $escaper->escapeHtml(__('Choose your delivery location')) ?></p>
+            <ul data-b2b-addresses></ul>
+            <a class="b2b-loc__add" href="<?= $escaper->escapeUrl($initConfig['newAddressUrl']) ?>">+ <?= $escaper->escapeHtml(__('Add a new address')) ?></a>
+        </div>
+    </div>
+
+    <a class="b2b-heart" href="<?= $escaper->escapeUrl($block->getUrl('wishlist')) ?>"
+       title="<?= $escaper->escapeHtmlAttr(__('Wish List')) ?>" data-b2b-user hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-8-4.800-8-10.700A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 8 2.800c0 5.900-8 10.700-8 10.700z"/></svg>
+        <span class="b2b-sr"><?= $escaper->escapeHtml(__('Wish List')) ?></span>
+    </a>
+
+    <div class="b2b-account b2b-menu" data-b2b-user hidden>
+        <button type="button" class="b2b-menu__trigger" aria-expanded="false" data-b2b-toggle>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.200 3.600-7 8-7s8 2.800 8 7"/></svg>
+            <span><?= $escaper->escapeHtml(__('Welcome,')) ?> <span data-b2b-name></span></span>
+            <svg class="b2b-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="b2b-menu__panel">
+            <li><a href="<?= $escaper->escapeUrl($block->getUrl('customer/account')) ?>"><?= $escaper->escapeHtml($isWholesale ? __('Dashboard') : __('My Account')) ?></a></li>
+            <li><a href="<?= $escaper->escapeUrl($block->getUrl('sales/order/history')) ?>"><?= $escaper->escapeHtml(__('My Orders')) ?></a></li>
+            <?php if (!$isWholesale): ?>
+                <li><a href="<?= $escaper->escapeUrl($block->getUrl('wishlist')) ?>"><?= $escaper->escapeHtml(__('Wish List')) ?></a></li>
+            <?php endif; ?>
+            <li><a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/logout')) ?>"><?= $escaper->escapeHtml(__('Sign Out')) ?></a></li>
+        </ul>
+    </div>
+
+    <div class="b2b-account b2b-menu" data-b2b-guest>
+        <button type="button" class="b2b-menu__trigger" aria-expanded="false" data-b2b-toggle
+                title="<?= $escaper->escapeHtmlAttr(__('Account')) ?>">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.200 3.600-7 8-7s8 2.800 8 7"/></svg>
+            <svg class="b2b-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="b2b-menu__panel">
+            <li><a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"><?= $escaper->escapeHtml(__('Sign In')) ?></a></li>
+            <li><a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>"><?= $escaper->escapeHtml($isWholesale ? __('Apply for Wholesale') : __('Create an Account')) ?></a></li>
+        </ul>
+    </div>
+</div>
+<script type="text/x-magento-init">
+{
+    "[data-b2b-header]": {
+        "js/b2b-header": <?= /* @noEscape */ json_encode($initConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>
+    }
+}
+</script>

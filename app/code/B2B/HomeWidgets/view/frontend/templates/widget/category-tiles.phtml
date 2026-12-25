@@ -1,0 +1,31 @@
+<?php
+/** @var \B2B\HomeWidgets\Block\Widget\CategoryTiles $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$categories = $block->getCategories();
+if (!$categories) {
+    return;
+}
+$heading = $block->getHeading();
+?>
+<div class="b2b-categories b2b-cols-<?= (int)$block->getColumns() ?>">
+    <?php if ($heading !== ''): ?>
+        <div class="b2b-section-head">
+            <h2 class="b2b-section-title"><?= $escaper->escapeHtml($heading) ?></h2>
+        </div>
+    <?php endif; ?>
+    <div class="b2b-categories__grid">
+        <?php foreach ($categories as $category): ?>
+            <?php $imageUrl = $block->getImageUrl($category); ?>
+            <a class="b2b-card" href="<?= $escaper->escapeUrl($category->getUrl()) ?>">
+                <?php if ($imageUrl): ?>
+                    <img src="<?= $escaper->escapeUrl($imageUrl) ?>"
+                         alt="<?= $escaper->escapeHtmlAttr($category->getName()) ?>"
+                         loading="lazy"/>
+                <?php endif; ?>
+                <strong class="b2b-card__name"><?= $escaper->escapeHtml($category->getName()) ?></strong>
+                <span class="b2b-card__link"><?= $escaper->escapeHtml(__('Shop Now')) ?> &rarr;</span>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</div>

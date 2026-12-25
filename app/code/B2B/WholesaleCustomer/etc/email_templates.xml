@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="customer_b2b_wholesale_approved_template" label="Wholesale Account Approved" file="account_approved.html" type="html" module="B2B_WholesaleCustomer" area="frontend"/>
+    <template id="customer_b2b_wholesale_rejected_template" label="Wholesale Account Rejected" file="account_rejected.html" type="html" module="B2B_WholesaleCustomer" area="frontend"/>
+</config>
