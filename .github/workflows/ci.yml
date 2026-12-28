@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: PHP and XML checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2' # Keep the same as Docker and the live server
+          tools: composer
+          coverage: none
+
+      - name: Find changed files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed() { git diff --name-only -z --diff-filter=ACMR "$BASE...HEAD" -- "$@"; }
+          changed 'app/code/*.php' 'app/code/*.phtml' 'app/design/*.php' 'app/design/*.phtml' > "$RUNNER_TEMP/php-files"
+          changed 'app/code/*.xml' 'app/design/*.xml' > "$RUNNER_TEMP/xml-files"
+          echo "Files to check:"
+          cat "$RUNNER_TEMP/php-files" "$RUNNER_TEMP/xml-files" | tr '\0' '\n'
+
+      # "exit 1" makes xargs check every file; php returns 255, which would stop it at the first error.
+      - name: PHP syntax
+        run: xargs -0 -r -n1 sh -c 'php -l "$1" || exit 1' sh < "$RUNNER_TEMP/php-files"
+
+      - name: XML syntax
+        if: ${{ !cancelled() }}
+        run: |
+          command -v xmllint > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils; }
+          xargs -0 -r -n1 xmllint --noout < "$RUNNER_TEMP/xml-files"
+
+      # Same version as composer.lock
+      - name: Install Magento coding standard
+        if: ${{ !cancelled() }}
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress magento/magento-coding-standard:41
+
+      # Errors fail the check; warnings are only shown.
+      - name: Magento coding standard
+        if: ${{ !cancelled() }}
+        run: |
+          PHPCS="$(composer global config bin-dir --absolute --quiet)/phpcs"
+          xargs -0 -r "$PHPCS" --standard=Magento2 --runtime-set ignore_warnings_on_exit 1 < "$RUNNER_TEMP/php-files"

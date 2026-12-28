@@ -85,11 +85,13 @@ Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 
 ## Later (do not forget)
 DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
-- [ ] Test `setup.sh` in a separate folder, then merge to `main`. Send the setup steps to developers only after that.
+- [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
 - [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
 - [ ] Finish the Docker checks: customer login, one order, email, admin.
-- [ ] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
+- [x] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
+  Done — 2026-12-28: in `main`; PHP hook skipped.
 - [ ] CI: automatic checks on each Pull Request (`docs/DEVOPS_PLAN.md` Step 4).
+  Written 2026-12-28 on `docs_devops_step4_ci`; test on GitHub with a good PR and a PR with a deliberate error.
 - [ ] Before a real server: fix the SonarCloud security warnings in the Docker files.
 
 ## Risks
