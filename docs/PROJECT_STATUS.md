@@ -20,6 +20,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Shipping: Flat Rate, free above ₹5,000 (Cart Price Rule ID 2, Retailer + NOT LOGGED IN). Guest checkout off. Done — 2026-12-22.
 
 ## In progress
+- DevOps (`docs/DEVOPS_PLAN.md`): Git pushed to GitHub `main` (2026-12-25). Next: practice PR, then Docker.
 - Mobile / responsive — 2026-12-24: NOT OK yet (user: "responsive is not okay"). Written in `_extend.less` (all inside `max-width: 767px`, desktop untouched): blue-grey header, account icon floated left of search + cart (header block moved to `after="-"` in `Magento_Theme/layout/default.xml`), outline cart, full-width "Deliver to" row when logged in, top strip as one fading line (3 messages, 9 s loop), "Home" link at the top of the slide-out menu (`b2b-mobile-home.phtml`), footer as one column (Quick Links in 2 columns, full-width newsletter). User saw the first compile: icons overlapped (fixed in code, not re-checked), footer not aligned (fixed in code, not re-checked), banner cut. Everything after the first compile is UNTESTED.
 - 2026-12-25: fixed "My Account" bar hidden under the phone header (header gap now removed on home only, `_extend.less`). UNTESTED.
 - 2026-12-25: phone "Deliver to" picker moved into the ☰ menu (`b2b-header.js`, `_extend.less`). UNTESTED.

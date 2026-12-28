@@ -1,14 +1,17 @@
 # DevOps Plan: Git, Docker, Claude, CI/CD
 
-Started: 2026-12-25. Host: GitHub (private repository). The developer runs all Git commands.
+Started: 2026-12-25. Host: GitHub (public repository). The developer runs all Git commands.
 
 ## Daily flow
 new branch → code → commit → push → open PR → CI checks + Claude review → approve → merge to `main` → deploy
 
 ## Step 1: Git
-- [ ] Add `.gitignore` (no passwords, no generated files, no media)
-- [ ] `git init`, check `git status`, first commit
-- [ ] Create a private GitHub repository and push
+- [x] Add `.gitignore` (no passwords, no generated files, no media)
+  Done — 2026-12-25: created.
+- [x] `git init`, check `git status`, first commit
+  Done — 2026-12-25: committed; secrets check clean.
+- [x] Create a GitHub repository and push
+  Done — 2026-12-25: pushed to `sauravrajput2786/B2BWholesale`, branch `main`.
 - [ ] Practise: branch → commit → push → PR → merge
 - Not saved by Git: database (CMS pages, banners, settings) and `pub/media`. Back them up separately.
 
