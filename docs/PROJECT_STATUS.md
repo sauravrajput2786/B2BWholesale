@@ -31,7 +31,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Finish DevOps on `docs_devops_step1` (see In progress). On 2026-12-30 check that Wholesale prices still show (Laptop Air 13 = ₹525), which proves the daily cron renewal.
+0. Finish DevOps on `docs_devops_step1` (see "Later" below).
 1. Re-check mobile after cache clear (header guest + logged in, strip, ☰ menu with Home, footer, Retail and Wholesale, 360–430 px and tablet 768–1024). Fix what is off, starting with the account icon dropping to a second row under the phone header (seen on Wholesale, 2026-12-25).
 2. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
 3. Marketplace changes on All Products (ask permission for layout XML first): remove Compare/Wish List sidebar blocks, restyle filters, card additions via a copy of `product/list.phtml` + View Model in `B2B_WholesalePricing`.
@@ -40,6 +40,14 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 6. Write FR-12 (Marketplace), FR-13 (dashboard = restyled My Account), FR-14 (Brands) into `docs/REQUIREMENTS.md` (needs user OK); fix REQUIREMENTS section 1 wording and FR-9 shipping wording.
 7. Step D `B2B_BulkOrder`; later Quotes (Phase 3), Wallet (Phase 4).
 8. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
+
+## Later (do not forget)
+- [ ] Test `setup.sh` in a separate folder, then merge to `main`. Send the setup steps to developers only after that.
+- [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+- [ ] Finish the Docker checks: customer login, one order, email, admin.
+- [ ] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
+- [ ] CI: automatic checks on each Pull Request (`docs/DEVOPS_PLAN.md` Step 4).
+- [ ] Before a real server: fix the SonarCloud security warnings in the Docker files.
 
 ## Open errors
 - Responsive (phone) not OK yet; hero banner "Shop Now" button not working (see In progress). Untested: wholesale price at qty 10 (expect 630) and retail price (expect 900); special-price/configurable products; min-qty notice at checkout; `ShowWholesalePriceToVisitors` plugin; location picker with real addresses.

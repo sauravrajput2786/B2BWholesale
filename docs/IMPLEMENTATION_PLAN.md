@@ -83,6 +83,15 @@ Payment and shipping per website, REST and GraphQL with ACL. Not started.
 ## Phase 5 — Testing
 Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 
+## Later (do not forget)
+DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
+- [ ] Test `setup.sh` in a separate folder, then merge to `main`. Send the setup steps to developers only after that.
+- [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+- [ ] Finish the Docker checks: customer login, one order, email, admin.
+- [ ] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
+- [ ] CI: automatic checks on each Pull Request (`docs/DEVOPS_PLAN.md` Step 4).
+- [ ] Before a real server: fix the SonarCloud security warnings in the Docker files.
+
 ## Risks
 1. ~~Pending customers must never see wholesale prices~~ Changed 2026-12-22: wholesale prices are public on the Wholesale website. Ordering is protected by login and approval instead.
 2. Frontend files written before A1 may need rewriting.
