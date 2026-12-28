@@ -5,6 +5,8 @@ Started: 2026-12-25. Host: GitHub (public repository). The developer runs all Gi
 ## Daily flow
 new branch → code → commit → push → open PR → CI checks + Claude review → approve → merge to `main` → deploy
 
+Decided 2026-12-28: one branch per module, kept until the module is complete, then merged to `main`. No work directly on `main`. DevOps uses `docs_devops_step1`.
+
 ## Step 1: Git
 - [x] Add `.gitignore` (no passwords, no generated files, no media)
   Done — 2026-12-25: created.
@@ -32,7 +34,8 @@ new branch → code → commit → push → open PR → CI checks + Claude revie
 - [x] Magento cron in Docker
   Done — 2026-12-28: `cron` container (`docker/php/cron.sh`); renews wholesale rule prices once a day and on start.
 - [ ] Setup script and README, so another person can run the project
-  Written 2026-12-28: `setup.sh`, `README.md`. NOT tested yet.
+  Written and pushed 2026-12-28 on branch `docs_devops_step1`: `setup.sh`, `README.md`. NOT tested yet; the user will test later. Do not send the steps to a developer before the test and the merge to `main`.
+  Decided 2026-12-28: each developer uses their own free Magento keys (`composer install` runs inside `setup.sh`). The owner privately sends only `db.sql.gz` and `media.tar.gz`.
 
 ## Step 3: Claude setup
 - [ ] `.claude/rules/` for PHP, LESS and templates

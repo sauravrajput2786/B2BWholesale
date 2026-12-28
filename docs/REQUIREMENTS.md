@@ -69,6 +69,7 @@ Rules:
 1. Base price scope is Website.
 2. Group price and tier price cover the Retail and Wholesale groups.
    Done — 2026-12-21: wholesale price is a Catalog Price Rule (30% off for the Wholesale group on the Wholesale website). Below a minimum quantity per product (default 10, per-website config) the cart charges the retail price and shows a notice.
+   Done — 2026-12-28: guests on the Wholesale website also see a cart notice (minimum quantity, and sign in with an approved account to get the wholesale price).
 3. Customer-specific price override table: customer, product, price, valid-from, valid-to, website.
 4. Price priority is customer-specific, then group or tier, then base.
 5. Admin manages overrides with a UI component grid and form. Import is optional.
