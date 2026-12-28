@@ -34,7 +34,7 @@ Decided 2026-12-28: one branch per module, kept until the module is complete, th
 - [x] Magento cron in Docker
   Done — 2026-12-28: `cron` container (`docker/php/cron.sh`); renews wholesale rule prices once a day and on start.
 - [ ] Setup script and README, so another person can run the project
-  Written and pushed 2026-12-28 on branch `docs_devops_step1`: `setup.sh`, `README.md`. NOT tested yet; the user will test later. Do not send the steps to a developer before the test and the merge to `main`.
+  Written 2026-12-28: `setup.sh`, `README.md`; merged into `main`. `setup.sh` is NOT tested yet; the first developer who pulls the project will test it.
   Decided 2026-12-28: each developer uses their own free Magento keys (`composer install` runs inside `setup.sh`). The owner privately sends only `db.sql.gz` and `media.tar.gz`.
 
 ## Step 3: Claude setup
@@ -46,8 +46,11 @@ Decided 2026-12-28: one branch per module, kept until the module is complete, th
   Done — 2026-12-28: permissions only. The PHP hook was skipped (user decision).
 
 ## Step 4: CI (GitHub Actions)
-- [ ] On each PR: PHP syntax check, Magento coding standard, static analysis on `app/code`
-  Written 2026-12-28: `.github/workflows/ci.yml` checks PHP syntax, XML syntax and the Magento coding standard on changed files in `app/code` and `app/design`; warnings do not fail it. NOT tested on GitHub yet. Static analysis later (needs Magento keys in GitHub Secrets).
+- [x] On each PR: PHP syntax, XML syntax and Magento coding standard
+  Done — 2026-12-28: `.github/workflows/ci.yml` checks changed files in `app/code` and `app/design`; warnings do not fail it. Merged in PR #4. A PR with a deliberate PHP error turned red (PR #5, closed).
+  When PHP changes, update `.env`, `.env.example`, `docker/php/Dockerfile` and `ci.yml` together (now 8.2).
+- [ ] Protect `main` on GitHub: require a PR and a green "PHP and XML checks" before merging
+- [ ] Static analysis on `app/code` (needs Magento keys in GitHub Secrets)
 - [ ] Claude PR review (needs an API key or an eligible Claude plan; keys go in GitHub Secrets)
 
 ## Step 5: CD (later)
