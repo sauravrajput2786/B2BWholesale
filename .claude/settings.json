@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "ask": [
+      "Bash(git *)",
+      "Bash(docker *)",
+      "Bash(docker-compose *)",
+      "Bash(warden *)",
+      "Bash(ddev *)",
+      "Bash(mysql *)",
+      "Bash(mysqldump *)",
+      "Bash(mariadb *)",
+      "Bash(redis-cli *)",
+      "Bash(bin/magento *)",
+      "Bash(php *)",
+      "Bash(composer *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(yarn *)",
+      "Bash(grunt *)",
+      "Bash(rm *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(auth.json)",
+      "Read(./app/etc/env.php)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Edit(./vendor/**)",
+      "Edit(./lib/**)",
+      "Bash(*setup:install*)",
+      "Bash(*setup:uninstall*)",
+      "Bash(*setup:rollback*)",
+      "Bash(*module:uninstall*)"
+    ]
+  }
+}
