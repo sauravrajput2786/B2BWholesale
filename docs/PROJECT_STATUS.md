@@ -20,7 +20,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Shipping: Flat Rate, free above ₹5,000 (Cart Price Rule ID 2, Retailer + NOT LOGGED IN). Guest checkout off. Done — 2026-12-22.
 
 ## In progress
-- DevOps (`docs/DEVOPS_PLAN.md`): Step 1 Git and Step 2 Docker done (2026-12-28). Project is now `~/Magento/b2b-docker/src`; start with `docker compose up -d` in `b2b-docker/src` (Docker files moved there 2026-12-28); sites on port 8002, Mailpit on 8026; run Magento with `docker compose exec -u www-data web php bin/magento ...`. To check: images, search, login, checkout, email, admin. Docker files and cron are in `main` (2026-12-28). `setup.sh` and `README.md` are pushed on branch `docs_devops_step1`, NOT tested and not in `main`; the user will test later. Next: Step 3 Claude setup, then Step 4 CI, then merge the branch.
+- DevOps (`docs/DEVOPS_PLAN.md`): Step 1 Git and Step 2 Docker done (2026-12-28). Project is now `~/Magento/b2b-docker/src`; start with `docker compose up -d` in `b2b-docker/src` (Docker files moved there 2026-12-28); sites on port 8002, Mailpit on 8026; run Magento with `docker compose exec -u www-data web php bin/magento ...`. To check: images, search, login, checkout, email, admin. Docker files and cron are in `main` (2026-12-28). `setup.sh`, `README.md` and the Claude setup (Step 3) are in `main`; `setup.sh` is NOT tested. Step 4 CI: `.github/workflows/ci.yml` written on `docs_devops_step4_ci`, NOT tested. Next: test CI on GitHub, then merge.
 - Mobile / responsive — 2026-12-24: NOT OK yet (user: "responsive is not okay"). Written in `_extend.less` (all inside `max-width: 767px`, desktop untouched): blue-grey header, account icon floated left of search + cart (header block moved to `after="-"` in `Magento_Theme/layout/default.xml`), outline cart, full-width "Deliver to" row when logged in, top strip as one fading line (3 messages, 9 s loop), "Home" link at the top of the slide-out menu (`b2b-mobile-home.phtml`), footer as one column (Quick Links in 2 columns, full-width newsletter). User saw the first compile: icons overlapped (fixed in code, not re-checked), footer not aligned (fixed in code, not re-checked), banner cut. Everything after the first compile is UNTESTED.
 - 2026-12-25: fixed "My Account" bar hidden under the phone header (header gap now removed on home only, `_extend.less`). UNTESTED.
 - 2026-12-25: phone "Deliver to" picker moved into the ☰ menu (`b2b-header.js`, `_extend.less`). UNTESTED.
@@ -31,7 +31,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Finish DevOps on `docs_devops_step1` (see "Later" below).
+0. Test and merge CI on `docs_devops_step4_ci` (see "Later" below).
 1. Re-check mobile after cache clear (header guest + logged in, strip, ☰ menu with Home, footer, Retail and Wholesale, 360–430 px and tablet 768–1024). Fix what is off, starting with the account icon dropping to a second row under the phone header (seen on Wholesale, 2026-12-25).
 2. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
 3. Marketplace changes on All Products (ask permission for layout XML first): remove Compare/Wish List sidebar blocks, restyle filters, card additions via a copy of `product/list.phtml` + View Model in `B2B_WholesalePricing`.
@@ -42,11 +42,13 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 8. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
 
 ## Later (do not forget)
-- [ ] Test `setup.sh` in a separate folder, then merge to `main`. Send the setup steps to developers only after that.
+- [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
 - [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
 - [ ] Finish the Docker checks: customer login, one order, email, admin.
-- [ ] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
+- [x] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
+  Done — 2026-12-28: in `main`; PHP hook skipped.
 - [ ] CI: automatic checks on each Pull Request (`docs/DEVOPS_PLAN.md` Step 4).
+  Written 2026-12-28 on `docs_devops_step4_ci`; test on GitHub with a good PR and a PR with a deliberate error.
 - [ ] Before a real server: fix the SonarCloud security warnings in the Docker files.
 
 ## Open errors
