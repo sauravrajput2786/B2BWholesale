@@ -47,6 +47,7 @@ Order rule: build backend logic first, frontend screens last. Backend does not w
 ### Step C — B2B_WholesalePricing
 - [x] C1. Wholesale tier prices per quantity, Website scope
   - Done — 2026-12-21: built as a Catalog Price Rule (ID 2: 30% off, Wholesale website + group, shows everywhere) plus module `B2B_WholesalePricing` (plugin `RetailPriceBelowMinQty`, observer `AddRetailPriceNotice`, config "Wholesale Minimum Quantity" per website, default 10). Below the minimum the cart charges the retail price and shows a notice. Cart Price Rule ID 5 is off. Tested on Laptop Pro 15 (qty 1 = retail price, notice shown). Still to check: qty 10 price, special-price and configurable products, notice at checkout.
+  - Done — 2026-12-28: the cart notice is also shown to guests on the Wholesale website (`AddRetailPriceNotice`); tested as a guest at qty 1 and 10, and no notice on Retail.
 - [ ] C2. Prices visible only to approved Wholesale customers (needs B5)
   - Changed — 2026-12-22: replaced by "show Wholesale prices to everyone on the Wholesale website, require an account to buy". Prices are no longer hidden. Done so far: Featured Products slider reads the Wholesale group price from `catalogrule_product_price` for every visitor on a "Require Approval" website; guest checkout is off. Done — 2026-12-22 (code written, not yet tested): plugin `ShowWholesalePriceToVisitors` (after `CatalogRulePrice::getValue`, in `etc/frontend/di.xml`) shows the Wholesale rule price to visitors outside the Wholesale group on product, category and search pages; uses the existing per-website "Wholesale Customer Group" setting (`MinQtyRule::getWholesaleGroupId`). Still to do: an optional plugin to show the sign-in popup when a guest adds to cart on a product page.
 
@@ -81,6 +82,15 @@ Payment and shipping per website, REST and GraphQL with ACL. Not started.
 
 ## Phase 5 — Testing
 Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
+
+## Later (do not forget)
+DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
+- [ ] Test `setup.sh` in a separate folder, then merge to `main`. Send the setup steps to developers only after that.
+- [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+- [ ] Finish the Docker checks: customer login, one order, email, admin.
+- [ ] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
+- [ ] CI: automatic checks on each Pull Request (`docs/DEVOPS_PLAN.md` Step 4).
+- [ ] Before a real server: fix the SonarCloud security warnings in the Docker files.
 
 ## Risks
 1. ~~Pending customers must never see wholesale prices~~ Changed 2026-12-22: wholesale prices are public on the Wholesale website. Ordering is protected by login and approval instead.
