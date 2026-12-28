@@ -12,15 +12,23 @@ new branch → code → commit → push → open PR → CI checks + Claude revie
   Done — 2026-12-25: committed; secrets check clean.
 - [x] Create a GitHub repository and push
   Done — 2026-12-25: pushed to `sauravrajput2786/B2BWholesale`, branch `main`.
-- [ ] Practise: branch → commit → push → PR → merge
+- [x] Practise: branch → commit → push → PR → merge
+  Done — 2026-12-28: PR #1 (`docs_devops_step1`) merged into `main`; local `main` updated.
 - Not saved by Git: database (CMS pages, banners, settings) and `pub/media`. Back them up separately.
 
 ## Step 2: Docker
-- [ ] Install Docker and Docker Compose
-- [ ] Back up the database and `pub/media`
-- [ ] Set up `docker-magento` (Mark Shust), import the backup
-- [ ] Set the retail and wholesale domains
-- [ ] Keep the current Apache setup until Docker works (watch for port clashes)
+- [x] Install Docker and Docker Compose
+  Done — 2026-12-28: Docker 29.1.3 and Compose 2.40.3 installed; `hello-world` runs without `sudo`.
+- [x] Back up the database and `pub/media`
+  Done — 2026-12-28: `db.sql.gz`, `media.tar.gz` and `env.php` in `~/b2b-backup` (outside Git).
+- [x] Set up `docker-magento` (Mark Shust), import the backup
+  Changed — 2026-12-28: own Docker files in `~/Magento/b2b-docker` instead, matched to local versions.
+  Done — 2026-12-28: code in `b2b-docker/src`, database imported; user confirmed the site works.
+  Changed — 2026-12-28: Docker files moved into the repo (`b2b-docker/src`), with `.env.example`; real `.env` stays out of Git.
+- [x] Set the retail and wholesale domains
+  Done — 2026-12-28: `localhost:8002` (Retail) and `wholesale.localhost:8002` (Wholesale).
+- [x] Keep the current Apache setup until Docker works (watch for port clashes)
+  Done — 2026-12-28: Docker uses port 8002. The code has moved, so the Apache site on 8001 no longer runs.
 
 ## Step 3: Claude setup
 - [ ] `.claude/rules/` for PHP, LESS and templates

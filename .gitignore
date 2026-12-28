@@ -3,6 +3,7 @@
 /auth.json
 .env
 .env.*
+!.env.example
 /.claude/settings.local.json
 
 # Installed by Composer
