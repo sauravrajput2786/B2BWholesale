@@ -29,6 +29,10 @@ new branch → code → commit → push → open PR → CI checks + Claude revie
   Done — 2026-12-28: `localhost:8002` (Retail) and `wholesale.localhost:8002` (Wholesale).
 - [x] Keep the current Apache setup until Docker works (watch for port clashes)
   Done — 2026-12-28: Docker uses port 8002. The code has moved, so the Apache site on 8001 no longer runs.
+- [x] Magento cron in Docker
+  Done — 2026-12-28: `cron` container (`docker/php/cron.sh`); renews wholesale rule prices once a day and on start.
+- [ ] Setup script and README, so another person can run the project
+  Written 2026-12-28: `setup.sh`, `README.md`. NOT tested yet.
 
 ## Step 3: Claude setup
 - [ ] `.claude/rules/` for PHP, LESS and templates
