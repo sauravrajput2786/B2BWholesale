@@ -21,24 +21,19 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 
 ## In progress
 - DevOps (`docs/DEVOPS_PLAN.md`): Step 1 Git and Step 2 Docker done (2026-12-28). Project is now `~/Magento/b2b-docker/src`; start with `docker compose up -d` in `b2b-docker/src` (Docker files moved there 2026-12-28); sites on port 8002, Mailpit on 8026; run Magento with `docker compose exec -u www-data web php bin/magento ...`. Docker checks done 2026-12-29. Docker files and cron are in `main` (2026-12-28). `setup.sh`, `README.md` and the Claude setup (Step 3) are in `main`; `setup.sh` is NOT tested. Step 4 CI (`.github/workflows/ci.yml`) is in `main` and tested on GitHub. Left: see "Later" below.
-- Mobile / responsive — 2026-12-24: NOT OK yet (user: "responsive is not okay"). Written in `_extend.less` (all inside `max-width: 767px`, desktop untouched): blue-grey header, account icon floated left of search + cart (header block moved to `after="-"` in `Magento_Theme/layout/default.xml`), outline cart, full-width "Deliver to" row when logged in, top strip as one fading line (3 messages, 9 s loop), "Home" link at the top of the slide-out menu (`b2b-mobile-home.phtml`), footer as one column (Quick Links in 2 columns, full-width newsletter). User saw the first compile: icons overlapped (fixed in code, not re-checked), footer not aligned (fixed in code, not re-checked), banner cut. Everything after the first compile is UNTESTED.
-- 2026-12-25: fixed "My Account" bar hidden under the phone header (header gap now removed on home only, `_extend.less`). UNTESTED.
-- 2026-12-25: phone "Deliver to" picker moved into the ☰ menu (`b2b-header.js`, `_extend.less`). UNTESTED.
-- 2026-12-25: phone account icon that dropped below the header is now placed at the right of the logo row (`_extend.less`). UNTESTED on both websites.
 - Phone hero banner: Done — 2026-12-25: 800×625 phone images (Mobile Image on each slide), height `78.125vw`, phone-only "Shop Now" slide button; user confirmed it looks fine. Button position of the first slide is tied to slide order (`_extend.less`).
 - Still to check: "Shop Now" opens Laptops on both websites; desktop painted "Shop Now" / "Explore More" work through the slide Link.
 - Decisions 2026-12-24 (`docs/SHOP_MARKETPLACE_DISCUSSION.md`): no custom Marketplace page or dashboard. Marketplace = existing All Products page with small changes (qty box, stock label, wholesale price + struck retail, Bulk Search link). Guests see wholesale prices (option A). Brand attribute and filter later.
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-1. Re-check mobile after cache clear (header guest + logged in, strip, ☰ menu with Home, footer, Retail and Wholesale, 360–430 px and tablet 768–1024). Fix what is off, starting with the account icon dropping to a second row under the phone header (seen on Wholesale, 2026-12-25).
-2. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
-3. Marketplace changes on All Products (ask permission for layout XML first): remove Compare/Wish List sidebar blocks, restyle filters, card additions via a copy of `product/list.phtml` + View Model in `B2B_WholesalePricing`.
-4. Brand attribute (admin steps given; user to map the 11 products), then link the brand strip "Shop now" buttons to filtered All Products.
-5. Banner button by login state ("Apply for Wholesale" CMS block ID 21 → "Browse Marketplace" when approved; JS/customer-data, FPC-safe).
-6. Write FR-12 (Marketplace), FR-13 (dashboard = restyled My Account), FR-14 (Brands) into `docs/REQUIREMENTS.md` (needs user OK); fix REQUIREMENTS section 1 wording and FR-9 shipping wording.
-7. Step D `B2B_BulkOrder`; later Quotes (Phase 3), Wallet (Phase 4).
-8. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
+1. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
+2. Marketplace changes on All Products (ask permission for layout XML first): remove Compare/Wish List sidebar blocks, restyle filters, card additions via a copy of `product/list.phtml` + View Model in `B2B_WholesalePricing`.
+3. Brand attribute (admin steps given; user to map the 11 products), then link the brand strip "Shop now" buttons to filtered All Products.
+4. Banner button by login state ("Apply for Wholesale" CMS block ID 21 → "Browse Marketplace" when approved; JS/customer-data, FPC-safe).
+5. Write FR-12 (Marketplace), FR-13 (dashboard = restyled My Account), FR-14 (Brands) into `docs/REQUIREMENTS.md` (needs user OK); fix REQUIREMENTS section 1 wording and FR-9 shipping wording.
+6. Step D `B2B_BulkOrder`; later Quotes (Phase 3), Wallet (Phase 4).
+7. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
 
 ## Later (do not forget)
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
@@ -52,9 +47,15 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - [ ] Protect `main` on GitHub: require a PR and a green "PHP and XML checks" before merging.
 - [ ] CI: static analysis (needs Magento keys in GitHub Secrets) and Claude PR review (optional).
 - [ ] Before a real server: fix the SonarCloud security warnings in the Docker files.
+- [ ] Mobile / tablet responsive layout on both websites. Postponed by the user, 2026-12-29.
+  - To do: Re-check mobile after cache clear (header guest + logged in, strip, ☰ menu with Home, footer, Retail and Wholesale, 360–430 px and tablet 768–1024). Fix what is off, starting with the account icon dropping to a second row under the phone header (seen on Wholesale, 2026-12-25).
+  - Mobile / responsive — 2026-12-24: NOT OK yet (user: "responsive is not okay"). Written in `_extend.less` (all inside `max-width: 767px`, desktop untouched): blue-grey header, account icon floated left of search + cart (header block moved to `after="-"` in `Magento_Theme/layout/default.xml`), outline cart, full-width "Deliver to" row when logged in, top strip as one fading line (3 messages, 9 s loop), "Home" link at the top of the slide-out menu (`b2b-mobile-home.phtml`), footer as one column (Quick Links in 2 columns, full-width newsletter). User saw the first compile: icons overlapped (fixed in code, not re-checked), footer not aligned (fixed in code, not re-checked), banner cut. Everything after the first compile is UNTESTED.
+  - 2026-12-25: fixed "My Account" bar hidden under the phone header (header gap now removed on home only, `_extend.less`). UNTESTED.
+  - 2026-12-25: phone "Deliver to" picker moved into the ☰ menu (`b2b-header.js`, `_extend.less`). UNTESTED.
+  - 2026-12-25: phone account icon that dropped below the header is now placed at the right of the logo row (`_extend.less`). UNTESTED on both websites.
 
 ## Open errors
-- Responsive (phone) not OK yet; hero banner "Shop Now" button not working (see In progress). Untested: wholesale price at qty 10 (expect 630) and retail price (expect 900); special-price/configurable products; min-qty notice at checkout; `ShowWholesalePriceToVisitors` plugin; location picker with real addresses.
+- Responsive (phone) not OK yet; hero banner "Shop Now" button not working (see In progress; mobile notes are in Later). Untested: wholesale price at qty 10 (expect 630) and retail price (expect 900); special-price/configurable products; min-qty notice at checkout; `ShowWholesalePriceToVisitors` plugin; location picker with real addresses.
 
 ## Commands the user still needs to run
 - For the header plugin and route: `bin/magento setup:di:compile` (or `sudo rm -rf generated/code generated/metadata`), then `bin/magento cache:flush`.
