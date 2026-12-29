@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 ## Current phase
 Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is now final (header, banner, footer). Next: Marketplace (All Products) changes, then `B2B_BulkOrder`.
@@ -20,7 +20,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Shipping: Flat Rate, free above ₹5,000 (Cart Price Rule ID 2, Retailer + NOT LOGGED IN). Guest checkout off. Done — 2026-12-22.
 
 ## In progress
-- DevOps (`docs/DEVOPS_PLAN.md`): Step 1 Git and Step 2 Docker done (2026-12-28). Project is now `~/Magento/b2b-docker/src`; start with `docker compose up -d` in `b2b-docker/src` (Docker files moved there 2026-12-28); sites on port 8002, Mailpit on 8026; run Magento with `docker compose exec -u www-data web php bin/magento ...`. To check: images, search, login, checkout, email, admin. Docker files and cron are in `main` (2026-12-28). `setup.sh`, `README.md` and the Claude setup (Step 3) are in `main`; `setup.sh` is NOT tested. Step 4 CI (`.github/workflows/ci.yml`) is in `main` and tested on GitHub. Left: see "Later" below.
+- DevOps (`docs/DEVOPS_PLAN.md`): Step 1 Git and Step 2 Docker done (2026-12-28). Project is now `~/Magento/b2b-docker/src`; start with `docker compose up -d` in `b2b-docker/src` (Docker files moved there 2026-12-28); sites on port 8002, Mailpit on 8026; run Magento with `docker compose exec -u www-data web php bin/magento ...`. Docker checks done 2026-12-29. Docker files and cron are in `main` (2026-12-28). `setup.sh`, `README.md` and the Claude setup (Step 3) are in `main`; `setup.sh` is NOT tested. Step 4 CI (`.github/workflows/ci.yml`) is in `main` and tested on GitHub. Left: see "Later" below.
 - Mobile / responsive — 2026-12-24: NOT OK yet (user: "responsive is not okay"). Written in `_extend.less` (all inside `max-width: 767px`, desktop untouched): blue-grey header, account icon floated left of search + cart (header block moved to `after="-"` in `Magento_Theme/layout/default.xml`), outline cart, full-width "Deliver to" row when logged in, top strip as one fading line (3 messages, 9 s loop), "Home" link at the top of the slide-out menu (`b2b-mobile-home.phtml`), footer as one column (Quick Links in 2 columns, full-width newsletter). User saw the first compile: icons overlapped (fixed in code, not re-checked), footer not aligned (fixed in code, not re-checked), banner cut. Everything after the first compile is UNTESTED.
 - 2026-12-25: fixed "My Account" bar hidden under the phone header (header gap now removed on home only, `_extend.less`). UNTESTED.
 - 2026-12-25: phone "Deliver to" picker moved into the ☰ menu (`b2b-header.js`, `_extend.less`). UNTESTED.
@@ -43,7 +43,8 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 ## Later (do not forget)
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
 - [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
-- [ ] Finish the Docker checks: customer login, one order, email, admin.
+- [x] Finish the Docker checks: customer login, one order, email, admin.
+  Done — 2026-12-29: pages, images, search, login, one order, email and admin all work in Docker (tested by the user).
 - [x] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
   Done — 2026-12-28: in `main`; PHP hook skipped.
 - [x] CI: automatic checks on each Pull Request (`docs/DEVOPS_PLAN.md` Step 4).

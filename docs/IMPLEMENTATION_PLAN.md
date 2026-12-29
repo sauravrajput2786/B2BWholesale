@@ -87,7 +87,8 @@ Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
 - [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
-- [ ] Finish the Docker checks: customer login, one order, email, admin.
+- [x] Finish the Docker checks: customer login, one order, email, admin.
+  Done — 2026-12-29: pages, images, search, login, one order, email and admin all work in Docker (tested by the user).
 - [x] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).
   Done — 2026-12-28: in `main`; PHP hook skipped.
 - [x] CI: automatic checks on each Pull Request (`docs/DEVOPS_PLAN.md` Step 4).
