@@ -25,7 +25,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Decided 2026-12-29: guests are NOT blocked from All Products on Wholesale (replaces the 2026-12-24 "approved customers only" idea). They can look; buying still needs an approved account.
 - Wholesale price filter and price sorting — 2026-12-29: they used the retail price for guests; plugin `UseWholesalePriceInFilter`. Done — 2026-12-29: tested as a guest on both sites (bands and sorting).
 - Min / Max price boxes instead of price bands — 2026-12-29: both sites, category pages (`ViewModel/PriceRange.php`, `price-range.js`, theme `Magento_LayeredNavigation/templates/layer/view.phtml`). Done — 2026-12-29: tested as a guest in a desktop browser. Also works on the search page since `price` was switched on in admin.
-- Brand checkboxes (several brands at once, `brand=212,216`) — 2026-12-29: both sites, category and search pages; all list-type filters use them (`Model/Layer/Filter/{MultiSelect,MultiSelectItem,OptionCounter}.php`, `etc/frontend/di.xml`, theme `layer/filter.phtml`). Done — 2026-12-29: tested as a guest on desktop with price, sorting and paging. Also tested on the search page. Admin setting (database, not in Git): "Use in Search Results Layered Navigation" = Yes for `price` and `brand`, then `cache:clean config full_page`.
+- Brand checkboxes (several brands at once, `brand=212,216`) — 2026-12-29: both sites, category and search pages; all list-type filters use them (`Model/Layer/Filter/{MultiSelect,MultiSelectItem,OptionCounter}.php`, `etc/frontend/di.xml`, theme `layer/filter.phtml`). Done — 2026-12-29: tested as a guest on desktop with price, sorting and paging. Also tested on the search page, and by the user as a signed-in wholesale customer. Admin setting (database, not in Git): "Use in Search Results Layered Navigation" = Yes for `price` and `brand`, then `cache:clean config full_page`.
 - All Products on phones — 2026-12-29: compact cards with the quantity box and Add to Cart side by side (stacked only on very narrow phones), price boxes inside the "Shop By" panel (`_extend.less`, max-width 767px only). Done — 2026-12-29: tested at 320 and 375 px in a simulated phone browser, both sites; desktop unchanged. The other phone work stays in Later.
 - Home page Featured Products cards — 2026-12-29: no longer cut off at the bottom; old price above the new price, clear of the cart button (`_extend.less`). Done — 2026-12-29: checked on both sites at 375–1440 px.
 - Sorting list — 2026-12-29: Featured / Best match, Price Low to High, Price High to Low, Name A to Z, Name Z to A; the arrow is gone (theme `Magento_Catalog/templates/product/list/toolbar/sorter.phtml`, `sort-select.js`). Tested as a guest on both sites. "Newest" is for later: the search index has no created date to sort by.
@@ -38,14 +38,20 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 
 ## Next task (start here)
 1. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
-2. Marketplace. Done — 2026-12-29: desktop, both sites. Next: commit, PR from `b2b_marketplace`, then `B2B_BulkOrder`.
+2. Marketplace. Done — 2026-12-29: main part, both sites, pushed to `b2b_marketplace` (not merged to `main` yet). Next: remaining Marketplace features, Stage 1 first (see Later), then `B2B_BulkOrder`.
 3. Brand attribute `brand`. Done — 2026-12-29: 7 brands on the 11 products (example brands for test data), Brand filter tested on both sites. Option IDs in this database: Dell 212, Lenovo 213, HP 214, Samsung 215, Acer 216, Asus 217, Portronics 218. Logos in CMS block `brand_strip` (ID 24) link to `/all-products.html?brand=<ID>`. Done — 2026-12-29: all 7 tested on both sites. The IDs belong to this database, so check the links again on another server.
 4. Banner by login state. Done — 2026-12-29: tested by the user.
-5. Write FR-12 (Marketplace), FR-13 (dashboard = restyled My Account), FR-14 (Brands) into `docs/REQUIREMENTS.md` (needs user OK); fix REQUIREMENTS section 1 wording and FR-9 shipping wording.
+5. FR-12 (Marketplace) and section 1 wording in `docs/REQUIREMENTS.md`. Done — 2026-12-29. Still to write (needs user OK): FR-13 (dashboard = restyled My Account), FR-14 (Brands), FR-9 shipping wording.
 6. Step D `B2B_BulkOrder`; later Quotes (Phase 3), Wallet (Phase 4).
 7. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
 
 ## Later (do not forget)
+- [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
+  - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter.
+  - Stage 2: Recently viewed, Quick view.
+  - Stage 3: Back in stock email.
+  - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
+  - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
 - [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
 - [x] Finish the Docker checks: customer login, one order, email, admin.
