@@ -9,9 +9,13 @@
 
 /** @var \B2B\Marketplace\ViewModel\PriceRange|null $priceRange */
 $priceRange = $block->getData('price_range');
-$filtered = count($block->getLayer()->getState()->getFilters());
-// Stay visible when nothing matches, so the customer can change the range.
-if (!$filtered && !$block->canShowBlock()) {
+$layer = $block->getLayer();
+$filtered = count($layer->getState()->getFilters());
+// Categories that show only a CMS page have no filters. Otherwise stay visible when the chosen
+// filters match nothing, so the customer can change them.
+if ($layer->getCurrentCategory()->getDisplayMode() === \Magento\Catalog\Model\Category::DM_PAGE
+    || (!$filtered && !$layer->getProductCollection()->getSize())
+) {
     return;
 }
 $filters = [];
@@ -23,6 +27,9 @@ foreach ($block->getFilters() as $filter) {
     } elseif ($filter->getItemsCount()) {
         $filters[] = $filter;
     }
+}
+if (!$filtered && !$filters && !$showPriceRange) {
+    return;
 }
 ?>
 <div class="block filter" id="layered-filter-block" data-mage-init='
@@ -88,8 +95,8 @@ foreach ($block->getFilters() as $filter) {
                 {
                     "openedState": "active",
                     "collapsible": true,
-                    "active": false,
-                    "multipleCollapsible": false
+                    "active": <?= /* @noEscape */ json_encode(array_keys($filters)) ?>,
+                    "multipleCollapsible": true
                 }
             }'>
                 <?php foreach ($filters as $filter): ?>

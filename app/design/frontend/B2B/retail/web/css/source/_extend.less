@@ -579,6 +579,7 @@
         background: @b2b-surface;
         border: 1px solid @b2b-border;
         border-radius: 12px;
+        box-sizing: border-box; // full height includes the padding, so the bottom is not cut off
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -680,6 +681,7 @@
         align-items: center;
         border-top: 1px solid @b2b-border;
         display: flex;
+        gap: 8px;
         justify-content: space-between;
         margin-top: auto;
         padding-top: 10px;
@@ -690,9 +692,9 @@
 
         s {
             color: #94a3b8;
+            display: block; // above the price, so long prices do not touch the cart button
             font-size: 12px;
             font-weight: 400;
-            margin-right: 4px;
         }
     }
 
@@ -2476,5 +2478,141 @@
 @media (max-width: 767px) {
     .filter:not(.active) .b2b-price {
         display: none;
+    }
+}
+
+// ---- Checkboxes for filters with several choices, e.g. Brand (2026-12-29) ----
+.b2b-check {
+    position: relative;
+
+    // Stronger than Luma's own link spacing in the filter column.
+    .filter-options .filter-options-content & {
+        margin-left: 0;
+        padding-left: 26px;
+    }
+
+    &:before {
+        border: 1px solid @b2b-muted;
+        border-radius: 4px;
+        box-sizing: border-box;
+        content: '';
+        height: 18px;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 18px;
+    }
+
+    &:hover:before {
+        border-color: @b2b-forest;
+    }
+
+    &--on {
+        font-weight: 600;
+
+        &:before {
+            background: @b2b-forest;
+            border-color: @b2b-forest;
+        }
+
+        &:after {
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            content: '';
+            height: 9px;
+            left: 6px;
+            position: absolute;
+            top: 3px;
+            transform: rotate(45deg);
+            width: 4px;
+        }
+    }
+
+    &__hint {
+        .lib-visually-hidden();
+    }
+}
+
+// ---- Phones only: product cards and the "Shop By" panel (2026-12-29) ----
+@media (max-width: 767px) {
+    // Compact cards. The button moves under the quantity box only when the card is too narrow for both.
+    .page-products .b2b-mp.products-grid {
+        .product-items {
+            gap: 10px;
+        }
+
+        .product-item-info,
+        .product-item-info:hover,
+        .product-item-info.active {
+            padding: 10px;
+        }
+
+        .b2b-mp__form {
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .b2b-mp__qty {
+            flex: 1 0 42px;
+            padding: 0 4px;
+            width: 42px;
+        }
+
+        .tocart {
+            flex: 999 0 auto;
+            font-size: 13px;
+            padding: 0 8px;
+        }
+
+        .b2b-mp__price {
+            gap: 2px 8px;
+            margin: 4px 0;
+        }
+
+        .b2b-mp__note {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+    }
+
+    // Luma puts only the option lists in the full-screen panel and hides the rest behind it.
+    // Make the whole filter content the panel, so the price boxes are inside too.
+    .page-products .block.filter.active {
+        .filter-title {
+            z-index: 11;
+        }
+
+        .filter-content {
+            background: #ffffff;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            position: fixed;
+            right: 0;
+            top: 50px;
+            z-index: 10;
+        }
+
+        // Same height as the title bar, so it does not cover the price boxes.
+        .filter-subtitle {
+            border-bottom: 0;
+            box-sizing: border-box;
+            height: 48px;
+        }
+
+        .filter-options {
+            overflow: visible;
+            position: static;
+        }
+
+        .filter-current {
+            margin: 0;
+        }
+
+        .filter-actions {
+            margin-left: 0;
+            margin-right: 0;
+        }
     }
 }

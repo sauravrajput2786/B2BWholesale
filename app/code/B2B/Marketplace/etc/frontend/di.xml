@@ -6,4 +6,35 @@
     <type name="Magento\Elasticsearch\Model\Adapter\FieldMapper\Product\FieldProvider\FieldName\Resolver\Price">
         <plugin name="b2b_marketplace_wholesale_price_in_filter" type="B2B\Marketplace\Plugin\UseWholesalePriceInFilter"/>
     </type>
+    <virtualType name="B2B\Marketplace\Model\Layer\Filter\VirtualMultiSelectItems" type="Magento\Catalog\Model\Layer\Filter\ItemFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">B2B\Marketplace\Model\Layer\Filter\MultiSelectItem</argument>
+        </arguments>
+    </virtualType>
+    <type name="B2B\Marketplace\Model\Layer\Filter\MultiSelect">
+        <arguments>
+            <argument name="filterItemFactory" xsi:type="object">B2B\Marketplace\Model\Layer\Filter\VirtualMultiSelectItems</argument>
+        </arguments>
+    </type>
+    <!-- The frontend list replaces the global one, so all four filter types must be named. -->
+    <virtualType name="categoryFilterList" type="Magento\Catalog\Model\Layer\FilterList">
+        <arguments>
+            <argument name="filters" xsi:type="array">
+                <item name="attribute" xsi:type="string">B2B\Marketplace\Model\Layer\Filter\MultiSelect</item>
+                <item name="price" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Price</item>
+                <item name="decimal" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Decimal</item>
+                <item name="category" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Category</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="searchFilterList" type="Magento\Catalog\Model\Layer\FilterList">
+        <arguments>
+            <argument name="filters" xsi:type="array">
+                <item name="attribute" xsi:type="string">B2B\Marketplace\Model\Layer\Filter\MultiSelect</item>
+                <item name="price" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Price</item>
+                <item name="decimal" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Decimal</item>
+                <item name="category" xsi:type="string">Magento\CatalogSearch\Model\Layer\Filter\Category</item>
+            </argument>
+        </arguments>
+    </virtualType>
 </config>
