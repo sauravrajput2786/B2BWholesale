@@ -96,6 +96,7 @@ DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when
 - [ ] Protect `main` on GitHub: require a PR and a green "PHP and XML checks" before merging.
 - [ ] CI: static analysis (needs Magento keys in GitHub Secrets) and Claude PR review (optional).
 - [ ] Before a real server: fix the SonarCloud security warnings in the Docker files.
+- [ ] Mobile / tablet responsive layout on both websites. Postponed by the user, 2026-12-29. Notes and untested fixes: `docs/PROJECT_STATUS.md`, "Later".
 
 ## Risks
 1. ~~Pending customers must never see wholesale prices~~ Changed 2026-12-22: wholesale prices are public on the Wholesale website. Ordering is protected by login and approval instead.
