@@ -2417,3 +2417,64 @@
         }
     }
 }
+
+// ---- Min / Max price boxes in the filter column (2026-12-29) ----
+.b2b-price {
+    padding: 10px;
+
+    &__title {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    &__row {
+        display: flex;
+        gap: 8px;
+    }
+
+    &__box {
+        align-items: center;
+        border: 1px solid @b2b-border;
+        border-radius: 8px;
+        color: @b2b-muted;
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        padding-left: 8px;
+
+        &:focus-within {
+            border-color: @b2b-forest;
+        }
+
+        input[type='number'] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            height: 38px;
+            min-width: 0;
+            padding: 0 6px;
+            width: 100%;
+
+            &::-webkit-inner-spin-button,
+            &::-webkit-outer-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+        }
+    }
+
+    &__apply {
+        margin-top: 10px;
+        width: 100%;
+    }
+}
+
+// Phones: the boxes open together with the other filters ("Shop By").
+@media (max-width: 767px) {
+    .filter:not(.active) .b2b-price {
+        display: none;
+    }
+}

@@ -1,0 +1,104 @@
+<?php
+/**
+ * Filter box with Min / Max price inputs instead of Magento's price bands.
+ * Based on Magento_LayeredNavigation::layer/view.phtml of the Luma theme (2.4.6).
+ *
+ * @var \Magento\LayeredNavigation\Block\Navigation $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\Marketplace\ViewModel\PriceRange|null $priceRange */
+$priceRange = $block->getData('price_range');
+$filtered = count($block->getLayer()->getState()->getFilters());
+// Stay visible when nothing matches, so the customer can change the range.
+if (!$filtered && !$block->canShowBlock()) {
+    return;
+}
+$filters = [];
+// Stays false where Magento cannot filter by price (attribute setting "Use in Search Results Layered Navigation").
+$showPriceRange = false;
+foreach ($block->getFilters() as $filter) {
+    if ($priceRange && $filter->getRequestVar() === $priceRange::REQUEST_VAR) {
+        $showPriceRange = true;
+    } elseif ($filter->getItemsCount()) {
+        $filters[] = $filter;
+    }
+}
+?>
+<div class="block filter" id="layered-filter-block" data-mage-init='
+{
+    "collapsible":
+    {
+        "openedState": "active",
+        "collapsible": true,
+        "active": false,
+        "collateral":
+        {
+            "openedState": "filter-active",
+            "element": "body"
+        }
+    }
+}'>
+    <div class="block-title filter-title" data-count="<?= (int)$filtered ?>">
+        <strong data-role="title"><?= $escaper->escapeHtml(__('Shop By')) ?></strong>
+    </div>
+    <div class="block-content filter-content">
+        <?= $block->getChildHtml('state') ?>
+        <?php if ($filtered): ?>
+            <div class="block-actions filter-actions">
+                <a href="<?= $escaper->escapeUrl($block->getClearUrl()) ?>" class="action clear filter-clear">
+                    <span><?= $escaper->escapeHtml(__('Clear All')) ?></span>
+                </a>
+            </div>
+        <?php endif; ?>
+        <?php if ($showPriceRange): ?>
+            <?php
+            $config = ['url' => $priceRange->getUrlWithoutPrice(), 'maxStep' => $priceRange->getMaxStep()];
+            $symbol = $priceRange->getCurrencySymbol();
+            $boxes = [
+                'min' => [__('Min'), __('Minimum price'), $priceRange->getMin()],
+                'max' => [__('Max'), __('Maximum price'), $priceRange->getMax()],
+            ];
+            ?>
+            <form class="b2b-price" data-mage-init="<?= $escaper->escapeHtmlAttr(
+                json_encode(['B2B_Marketplace/js/price-range' => $config], JSON_UNESCAPED_SLASHES)
+            ) ?>">
+                <strong class="b2b-price__title"><?= $escaper->escapeHtml(__('Price')) ?></strong>
+                <div class="b2b-price__row">
+                    <?php foreach ($boxes as $name => [$placeholder, $label, $value]): ?>
+                        <span class="b2b-price__box">
+                            <span aria-hidden="true"><?= $escaper->escapeHtml($symbol) ?></span>
+                            <input type="number" name="<?= $escaper->escapeHtmlAttr($name) ?>" min="0" step="any"
+                                   value="<?= $escaper->escapeHtmlAttr($value) ?>"
+                                   placeholder="<?= $escaper->escapeHtmlAttr($placeholder) ?>"
+                                   aria-label="<?= $escaper->escapeHtmlAttr($label) ?>">
+                        </span>
+                    <?php endforeach; ?>
+                </div>
+                <button type="submit" class="action primary b2b-price__apply">
+                    <span><?= $escaper->escapeHtml(__('Apply')) ?></span>
+                </button>
+            </form>
+        <?php endif; ?>
+        <?php if ($filters): ?>
+            <strong role="heading" aria-level="2" class="block-subtitle filter-subtitle"><?= $escaper->escapeHtml(__('Shopping Options')) ?></strong>
+            <div class="filter-options" id="narrow-by-list" data-role="content" data-mage-init='
+            {
+                "accordion":
+                {
+                    "openedState": "active",
+                    "collapsible": true,
+                    "active": false,
+                    "multipleCollapsible": false
+                }
+            }'>
+                <?php foreach ($filters as $filter): ?>
+                    <div data-role="collapsible" class="filter-options-item">
+                        <div data-role="title" class="filter-options-title"><?= $escaper->escapeHtml(__($filter->getName())) ?></div>
+                        <div data-role="content" class="filter-options-content"><?= /* @noEscape */ $block->getChildBlock('renderer')->render($filter) ?></div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>

@@ -6,6 +6,11 @@
                 <argument name="card" xsi:type="object">B2B\Marketplace\ViewModel\ProductCard</argument>
             </arguments>
         </referenceBlock>
+        <referenceBlock name="catalogsearch.leftnav">
+            <arguments>
+                <argument name="price_range" xsi:type="object">B2B\Marketplace\ViewModel\PriceRange</argument>
+            </arguments>
+        </referenceBlock>
         <referenceBlock name="catalogsearch.product.addto.compare" remove="true"/>
         <referenceBlock name="catalog.compare.sidebar" remove="true"/>
         <referenceBlock name="wishlist_sidebar" remove="true"/>
