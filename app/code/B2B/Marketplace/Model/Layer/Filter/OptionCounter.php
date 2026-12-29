@@ -93,7 +93,9 @@ class OptionCounter
                 continue;
             }
             $field = $filter->getRequestVar();
-            if ($filter instanceof MultiSelect) {
+            if ($filter instanceof Flag) {
+                $conditions[$filter->getSearchField() . '.from'] = $filter->getSearchFrom();
+            } elseif ($filter instanceof MultiSelect) {
                 $conditions[$field] = $filter->getSearchValues();
             } elseif ($filter instanceof Price) {
                 [$from, $to] = $item->getValue();

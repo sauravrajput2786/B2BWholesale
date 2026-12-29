@@ -10,6 +10,7 @@ use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\Product\Type;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
+use Magento\ProductAlert\Model\Observer;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 
@@ -42,6 +43,14 @@ class ProductCard implements ArgumentInterface
             ScopeInterface::SCOPE_WEBSITE,
             $websiteId
         ) && $this->minQtyRule->getWholesaleGroupId($websiteId) !== null;
+    }
+
+    /**
+     * "Allow Alert When Product Comes Back in Stock" in Stores > Configuration > Catalog > Product Alerts.
+     */
+    public function canNotify(): bool
+    {
+        return $this->scopeConfig->isSetFlag(Observer::XML_PATH_STOCK_ALLOW, ScopeInterface::SCOPE_STORE);
     }
 
     /**

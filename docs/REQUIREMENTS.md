@@ -145,11 +145,16 @@ The Marketplace is the existing All Products page, improved on both websites, to
 6. Brand filter with checkboxes; several brands at once. Other list-type attributes work the same way.
 7. On phones: compact cards, and all filters inside the "Shop By" panel.
    Done — 2026-12-29: points 1 to 7, both websites. Brand and price filters also tested by the user as a signed-in wholesale customer.
-8. Stock filter: show only products that are in stock. Not built.
-9. Quick filter chips above the products: In stock, New, On offer, Best seller. Not built.
-10. "Newest" sorting and a rating filter. Not built.
+8. Stock filter: show only products that are in stock. Sold-out products stay visible but pale.
+   Done — 2026-12-29: filter and sold-out cards, both websites.
+9. Quick filter chips above the products: In stock, New, On offer, Best seller, Top rated. A chip without products is hidden.
+   Done — 2026-12-29: On offer is for Retail only. Best seller shows after Reports > Refresh Statistics and a Catalog Search reindex. "Top rated" (4 stars and up) tested on both sites.
+10. "Newest" sorting and a rating filter.
+   Done — 2026-12-29: both websites.
 11. Recently viewed products and Quick view. Not built.
-12. Back in stock email for sold-out products. Not built.
+12. Back in stock email for sold-out products: a "Notify me" button on the card, for signed-in customers. Uses Magento's own stock alert, sent once a day. The Wish List heart also works on sold-out products.
+   Button, heart, Wish List page and cart messages: Done — 2026-12-29, tested by the user on Wholesale. The email itself is not tested yet.
+   Sold-out rows in the cart are pale too, and the Featured Products slider shows only in-stock products (2026-12-29).
 13. Spec filters such as RAM and storage. Needs product attributes and values in admin. Not built.
 14. Wholesale free shipping with its own rule and amount (see FR-9). Not built.
 15. Bulk Search link to the bulk order page (FR-4). Comes with `BulkOrder`.

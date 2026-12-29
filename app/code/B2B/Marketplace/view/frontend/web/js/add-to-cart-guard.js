@@ -6,7 +6,7 @@ define([
     'use strict';
 
     /**
-     * Guests who press "Add to Cart" or the wishlist heart are asked to sign in. Same popup as the Featured Products slider.
+     * Guests who press "Add to Cart", "Notify me" or the wishlist heart are asked to sign in. Same popup as the Featured Products slider.
      */
     return function (config, element) {
         function askForAccount() {
@@ -54,7 +54,7 @@ define([
             stopGuest(event, '[data-role="tocart-form"]');
         }, true);
         element.addEventListener('click', function (event) {
-            stopGuest(event, '[data-action="add-to-wishlist"]');
+            stopGuest(event, '[data-action="add-to-wishlist"], [data-role="notify-me"]');
         }, true);
     };
 });

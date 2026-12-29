@@ -1,6 +1,6 @@
 <?php
 /**
- * Filter options. Multi-select filters (brand) show checkboxes, other filters keep Magento's links.
+ * Filter options. Marketplace filters (brand, availability, rating) show checkboxes, other filters keep Magento's links.
  * Based on Magento_LayeredNavigation::layer/filter.phtml (2.4.6).
  *
  * @var \Magento\LayeredNavigation\Block\Navigation\FilterRenderer $block
@@ -9,7 +9,7 @@
  * @var \Magento\Catalog\Model\Layer\Filter\Item[] $filterItems
  */
 
-use B2B\Marketplace\Model\Layer\Filter\MultiSelectItem;
+use B2B\Marketplace\Model\Layer\Filter\SelectableItemInterface;
 
 /** @var \Magento\LayeredNavigation\ViewModel\Layer\Filter $viewModel */
 $viewModel = $block->getData('product_layer_view_model');
@@ -18,22 +18,30 @@ $showCount = $viewModel->shouldDisplayProductCountOnLayer();
 <ol class="items">
     <?php foreach ($filterItems as $filterItem): ?>
         <?php
-        $isMulti = $filterItem instanceof MultiSelectItem;
+        $isMulti = $filterItem instanceof SelectableItemInterface;
+        // Some filters have no product count.
+        $hasCount = $filterItem->getCount() !== null;
         $isSelected = $isMulti && $filterItem->isSelected();
         $class = $isMulti ? 'b2b-check' . ($isSelected ? ' b2b-check--on' : '') : '';
-        $hasLink = $filterItem->getCount() > 0 || $isSelected;
+        // Rating options show stars; the label stays for screen readers.
+        $stars = $isMulti && $filterItem->getFilter()->getRequestVar() === 'rating' ? (int)$filterItem->getValue() : 0;
+        $hasLink = !$hasCount || $filterItem->getCount() > 0 || $isSelected;
         ?>
         <li class="item">
             <?php if ($hasLink): ?>
                 <a class="<?= $escaper->escapeHtmlAttr($class) ?>"
                    href="<?= $escaper->escapeUrl($filterItem->getUrl()) ?>" rel="nofollow">
             <?php endif; ?>
+            <?php if ($stars): ?>
+                <span class="b2b-check__stars" aria-hidden="true"><?= $escaper->escapeHtml(str_repeat('★', $stars)) ?><i><?= $escaper->escapeHtml(str_repeat('★', 5 - $stars)) ?></i></span>
+                <span aria-hidden="true"><?= $escaper->escapeHtml(__('& up')) ?></span>
+            <?php endif; ?>
             <?php // Price labels of other filters contain Magento's own HTML. ?>
-            <span><?= $isMulti ? $escaper->escapeHtml($filterItem->getLabel()) : /* @noEscape */ $filterItem->getLabel() ?></span>
+            <span<?= $stars ? ' class="b2b-check__hint"' : '' ?>><?= $isMulti ? $escaper->escapeHtml($filterItem->getLabel()) : /* @noEscape */ $filterItem->getLabel() ?></span>
             <?php if ($isSelected): ?>
                 <span class="b2b-check__hint"><?= $escaper->escapeHtml(__('(selected, click to remove)')) ?></span>
             <?php endif; ?>
-            <?php if ($showCount): ?>
+            <?php if ($showCount && $hasCount): ?>
                 <span class="count"><?= $escaper->escapeHtml($localeFormatter->formatNumber((int)$filterItem->getCount())) ?><span class="filter-count-label"><?= $escaper->escapeHtml(__('item')) ?></span></span>
             <?php endif; ?>
             <?php if ($hasLink): ?>

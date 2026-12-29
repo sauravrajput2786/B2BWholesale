@@ -4,6 +4,8 @@
         <catalog>
             <b2b_marketplace>
                 <low_stock_qty>10</low_stock_qty>
+                <new_days>30</new_days>
+                <best_seller_count>10</best_seller_count>
                 <all_products_path>all-products.html</all_products_path>
             </b2b_marketplace>
         </catalog>

@@ -2616,3 +2616,248 @@
         }
     }
 }
+
+// ---- Quick filter chips and sold-out cards (2026-12-29) ----
+.b2b-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+
+    &__item {
+        background: @b2b-surface;
+        border: 1px dashed @b2b-accent;
+        border-radius: 999px;
+        color: @b2b-forest;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 14px;
+
+        &:visited {
+            color: @b2b-forest;
+        }
+
+        &:hover {
+            border-style: solid;
+            color: @b2b-forest;
+            text-decoration: none;
+        }
+
+        &--on,
+        &--on:visited,
+        &--on:hover {
+            background: @b2b-forest;
+            border-color: @b2b-forest;
+            border-style: solid;
+            color: #ffffff;
+        }
+
+        &--on:after {
+            content: '\2715';
+            font-size: 11px;
+            margin-left: 6px;
+        }
+    }
+}
+
+// Sold-out products stay visible but pale; the heart and "Notify me" still work.
+.b2b-mp__item--out {
+    .product-item-photo,
+    .b2b-mp__price,
+    .product-reviews-summary {
+        opacity: .45;
+    }
+
+    .product-item-photo {
+        filter: grayscale(1);
+    }
+
+    .product-item-link {
+        color: @b2b-muted;
+    }
+}
+
+.b2b-mp__status .b2b-mp__incart--out {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.b2b-mp__form .b2b-mp__notify {
+    background: #ffffff;
+    border: 1px solid @b2b-forest;
+    border-radius: 8px;
+    color: @b2b-forest;
+    flex: 1;
+    font-weight: 600;
+    min-height: 40px;
+
+    &:hover {
+        background: @b2b-surface;
+        border-color: @b2b-forest-dark;
+        color: @b2b-forest-dark;
+    }
+
+    &.is-waiting {
+        background: fade(@b2b-accent, 15%);
+    }
+}
+
+.b2b-check__stars {
+    color: #ff5501; // same orange as Luma's review stars
+    letter-spacing: 1px;
+
+    i {
+        color: @b2b-border;
+        font-style: normal;
+    }
+}
+
+// Wish List page: sold-out products look like the sold-out cards.
+.products-grid.wishlist .product-item-info:has(.stock.unavailable) {
+    .product-item-photo {
+        position: relative;
+
+        &:after {
+            background: fade(#ffffff, 92%);
+            border-radius: 6px;
+            color: #b91c1c;
+            content: 'Out of stock';
+            font-size: 13px;
+            font-weight: 700;
+            left: 50%;
+            padding: 6px 14px;
+            position: absolute;
+            text-transform: uppercase;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            z-index: 2;
+        }
+    }
+
+    .product-image-photo {
+        filter: grayscale(1);
+    }
+
+    .product-image-photo,
+    .price-box,
+    .product-reviews-summary {
+        opacity: .45;
+    }
+}
+
+// Cart: a sold-out row (marked by B2B_Marketplace::cart/sold-out-label.phtml) looks like the sold-out cards.
+// The error message, "Move to Wishlist" and the delete icon stay clear.
+.b2b-cart-soldout {
+    display: none;
+}
+
+.cart.table-wrapper .item-info:has(.b2b-cart-soldout) {
+    .product-image-container {
+        position: relative;
+
+        &:after {
+            background: fade(#ffffff, 92%);
+            border-radius: 6px;
+            color: #b91c1c;
+            content: 'Out of stock';
+            font-size: 12px;
+            font-weight: 700;
+            left: 50%;
+            padding: 5px 10px;
+            position: absolute;
+            text-transform: uppercase;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            z-index: 2;
+        }
+    }
+
+    .product-image-photo {
+        filter: grayscale(1);
+    }
+
+    .product-image-photo,
+    .col.price,
+    .col.qty,
+    .col.subtotal {
+        opacity: .45;
+    }
+
+    .product-item-name a {
+        color: @b2b-muted;
+    }
+}
+
+.b2b-mp__soldout {
+    background: fade(#ffffff, 92%);
+    border-radius: 6px;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 700;
+    left: 50%;
+    padding: 6px 14px;
+    pointer-events: none;
+    position: absolute;
+    text-transform: uppercase;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.b2b-mp__form .b2b-mp__soldout-button {
+    background: @b2b-border;
+    border-color: @b2b-border;
+    border-radius: 8px;
+    color: @b2b-muted;
+    cursor: not-allowed;
+    flex: 1;
+    min-height: 40px;
+    opacity: 1;
+}
+
+// Phones: one row of chips that scrolls sideways.
+@media (max-width: 767px) {
+    .b2b-quick {
+        flex-wrap: nowrap;
+        margin-bottom: 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &__item {
+            flex: 0 0 auto;
+        }
+    }
+
+    .b2b-mp__soldout {
+        font-size: 11px;
+        padding: 5px 10px;
+    }
+
+    // The Wish List photo is only 80px wide on phones.
+    .products-grid.wishlist .product-item-info:has(.stock.unavailable) .product-item-photo:after {
+        font-size: 9px;
+        padding: 3px 5px;
+    }
+
+    // The cart photo is 65px wide, so the label uses two lines.
+    .cart.table-wrapper .item-info:has(.b2b-cart-soldout) .product-image-container:after {
+        font-size: 9px;
+        line-height: 1.2;
+        padding: 3px 5px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .b2b-mp__form .b2b-mp__notify {
+        font-size: 13px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+}

@@ -86,10 +86,12 @@ Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 
 ## Later (do not forget)
 DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
+- [ ] Coding standard: `md5()` in `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 (found 2026-12-29).
 - [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter.
+    Done — 2026-12-29: both sites; sold-out products are shown pale.
   - Stage 2: Recently viewed, Quick view.
-  - Stage 3: Back in stock email.
+  - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Open: test the email and check its style.
   - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
   - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.

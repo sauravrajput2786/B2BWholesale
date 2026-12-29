@@ -3,6 +3,13 @@
     <type name="Magento\Wishlist\CustomerData\Wishlist">
         <plugin name="b2b_marketplace_wishlist_items" type="B2B\Marketplace\Plugin\AddItemsToWishlistSection"/>
     </type>
+    <type name="Magento\Customer\CustomerData\SectionPoolInterface">
+        <arguments>
+            <argument name="sectionSourceMap" xsi:type="array">
+                <item name="b2b-stock-alerts" xsi:type="string">B2B\Marketplace\CustomerData\StockAlerts</item>
+            </argument>
+        </arguments>
+    </type>
     <type name="Magento\Elasticsearch\Model\Adapter\FieldMapper\Product\FieldProvider\FieldName\Resolver\Price">
         <plugin name="b2b_marketplace_wholesale_price_in_filter" type="B2B\Marketplace\Plugin\UseWholesalePriceInFilter"/>
     </type>
@@ -15,6 +22,22 @@
         <arguments>
             <argument name="filterItemFactory" xsi:type="object">B2B\Marketplace\Model\Layer\Filter\VirtualMultiSelectItems</argument>
         </arguments>
+    </type>
+    <virtualType name="B2B\Marketplace\Model\Layer\Filter\VirtualFlagItems" type="Magento\Catalog\Model\Layer\Filter\ItemFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">B2B\Marketplace\Model\Layer\Filter\FlagItem</argument>
+        </arguments>
+    </virtualType>
+    <type name="B2B\Marketplace\Model\Layer\Filter\Flag">
+        <arguments>
+            <argument name="filterItemFactory" xsi:type="object">B2B\Marketplace\Model\Layer\Filter\VirtualFlagItems</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Model\Layer\FilterList">
+        <plugin name="b2b_marketplace_flag_filters" type="B2B\Marketplace\Plugin\AddFlagFilters"/>
+    </type>
+    <type name="Magento\Catalog\Model\Config">
+        <plugin name="b2b_marketplace_newest_sorting" type="B2B\Marketplace\Plugin\AddNewestSorting"/>
     </type>
     <!-- The frontend list replaces the global one, so all four filter types must be named. -->
     <virtualType name="categoryFilterList" type="Magento\Catalog\Model\Layer\FilterList">

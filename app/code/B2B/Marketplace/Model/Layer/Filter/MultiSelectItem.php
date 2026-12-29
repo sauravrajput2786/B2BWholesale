@@ -9,7 +9,7 @@ use Magento\Catalog\Model\Layer\Filter\Item;
 /**
  * One option of a multi-select filter. Its links add or remove only this option.
  */
-class MultiSelectItem extends Item
+class MultiSelectItem extends Item implements SelectableItemInterface
 {
     public function isSelected(): bool
     {

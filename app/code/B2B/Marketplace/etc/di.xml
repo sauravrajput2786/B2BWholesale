@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Elasticsearch\Elasticsearch5\Model\Adapter\FieldMapper\ProductFieldMapper">
+        <plugin name="b2b_marketplace_flag_field_types" type="B2B\Marketplace\Plugin\AddFlagFieldTypes"/>
+    </type>
+    <type name="Magento\Elasticsearch\Model\Adapter\BatchDataMapper\ProductDataMapper">
+        <plugin name="b2b_marketplace_flags_in_index" type="B2B\Marketplace\Plugin\AddFlagsToIndex"/>
+    </type>
+</config>

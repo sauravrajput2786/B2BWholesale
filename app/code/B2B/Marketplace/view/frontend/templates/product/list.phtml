@@ -29,9 +29,11 @@ $card = $block->getData('card');
     $isWholesale = $card->isWholesale();
     $startQty = $card->getStartQty();
     $lowStockIds = $card->getLowStockIds($products);
+    $canNotify = $card->canNotify();
     ?>
     <div class="products wrapper <?= /* @noEscape */ $viewMode ?> products-<?= /* @noEscape */ $viewMode ?> b2b-mp"
-         data-mage-init='{"B2B_Marketplace/js/add-to-cart-guard": {}, "B2B_Marketplace/js/wishlist-toast": {}, "B2B_Marketplace/js/cart-feedback": {}}'
+         data-mage-init='{"B2B_Marketplace/js/add-to-cart-guard": {}, "B2B_Marketplace/js/wishlist-toast": {}, "B2B_Marketplace/js/cart-feedback": {}, "B2B_Marketplace/js/notify-me": {}}'
+         data-notify-url="<?= $escaper->escapeUrl($block->getUrl('b2bmarketplace/alert/toggle')) ?>"
          data-login-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"
          data-register-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>">
         <ol class="products list items product-items">
@@ -41,8 +43,9 @@ $card = $block->getData('card');
                 $productId = (int)$product->getId();
                 $saving = $isWholesale ? $card->getSavingPercent($product) : 0;
                 $addToBlock = $block->getChildBlock('addto');
+                $isSaleable = $product->isSaleable();
                 ?>
-                <li class="item product product-item">
+                <li class="item product product-item<?= $isSaleable ? '' : ' b2b-mp__item--out' ?>">
                     <div class="product-item-info" id="product-item-info_<?= (int)$productId ?>"
                          data-container="product-<?= /* @noEscape */ $viewMode ?>">
                         <div class="b2b-mp__media">
@@ -50,6 +53,9 @@ $card = $block->getData('card');
                                class="product photo product-item-photo" tabindex="-1">
                                 <?= $block->getImage($product, $imageArea)->toHtml() ?>
                             </a>
+                            <?php if (!$isSaleable): ?>
+                                <span class="b2b-mp__soldout"><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                            <?php endif; ?>
                             <?php if ($addToBlock): ?>
                                 <div class="b2b-mp__wish" data-role="add-to-links">
                                     <?= $addToBlock->setProduct($product)->getChildHtml() ?>
@@ -81,8 +87,8 @@ $card = $block->getData('card');
                             </div>
                             <?= $block->getProductDetailsHtml($product) ?>
                             <div class="b2b-mp__status">
-                                <?php if (!$product->isSaleable()): ?>
-                                    <span class="b2b-mp__stock b2b-mp__stock--out"><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                                <?php if (!$isSaleable): ?>
+                                    <span class="b2b-mp__stock b2b-mp__stock--out"><?= $escaper->escapeHtml(__('Currently unavailable')) ?></span>
                                 <?php elseif (isset($lowStockIds[$productId])): ?>
                                     <span class="b2b-mp__stock b2b-mp__stock--low"><?= $escaper->escapeHtml(__('Low stock')) ?></span>
                                 <?php else: ?>
@@ -90,7 +96,7 @@ $card = $block->getData('card');
                                 <?php endif; ?>
                                 <span class="b2b-mp__incart" data-b2b-in-cart="<?= (int)$productId ?>" hidden></span>
                             </div>
-                            <?php if ($product->isSaleable()): ?>
+                            <?php if ($isSaleable): ?>
                                 <?php $postParams = $block->getAddToCartPostParams($product); ?>
                                 <form class="b2b-mp__form" data-role="tocart-form" method="post"
                                       data-product-sku="<?= $escaper->escapeHtmlAttr($product->getSku()) ?>"
@@ -115,6 +121,19 @@ $card = $block->getData('card');
                                 <?php if ($startQty > 1): ?>
                                     <small class="b2b-mp__note"><?= $escaper->escapeHtml(__('Min. %1 for wholesale price', $startQty)) ?></small>
                                 <?php endif; ?>
+                            <?php else: ?>
+                                <div class="b2b-mp__form">
+                                    <?php if ($canNotify): ?>
+                                        <button type="button" class="action b2b-mp__notify" data-role="notify-me"
+                                                data-product-id="<?= (int)$productId ?>" disabled>
+                                            <span><?= $escaper->escapeHtml(__('Notify me')) ?></span>
+                                        </button>
+                                    <?php else: ?>
+                                        <button type="button" class="action primary b2b-mp__soldout-button" disabled>
+                                            <span><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
                             <?php endif; ?>
                         </div>
                     </div>

@@ -14,6 +14,16 @@
                     <validate>required-entry</validate>
                     <comment>Page path without the domain, for example all-products.html. The Wholesale home banner opens it for signed-in customers.</comment>
                 </field>
+                <field id="new_days" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>New for (Days)</label>
+                    <validate>validate-digits</validate>
+                    <comment>The "New" quick filter shows products created in this many days. Use 0 to hide it.</comment>
+                </field>
+                <field id="best_seller_count" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Number of Best Sellers</label>
+                    <validate>validate-digits</validate>
+                    <comment>Taken from the Bestsellers report. Changes show after the Catalog Search index is rebuilt.</comment>
+                </field>
             </group>
         </section>
     </system>

@@ -22,10 +22,13 @@ define([
                 quantities[item['product_id']] = (quantities[item['product_id']] || 0) + Number(item.qty);
             });
             element.querySelectorAll('[data-b2b-in-cart]').forEach(function (label) {
-                var qty = quantities[label.dataset.b2bInCart] || 0;
+                var qty = quantities[label.dataset.b2bInCart] || 0,
+                    isSoldOut = !!label.closest('.b2b-mp__item--out'),
+                    text = isSoldOut ? $t('%1 in cart, now out of stock') : '\u2713 ' + $t('%1 in cart');
 
                 label.hidden = !qty;
-                label.textContent = qty ? '\u2713 ' + $t('%1 in cart').replace('%1', qty) : '';
+                label.classList.toggle('b2b-mp__incart--out', isSoldOut);
+                label.textContent = qty ? text.replace('%1', qty) : '';
             });
         }
 
