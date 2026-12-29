@@ -20,6 +20,11 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Shipping: Flat Rate, free above ₹5,000 (Cart Price Rule ID 2, Retailer + NOT LOGGED IN). Guest checkout off. Done — 2026-12-22.
 
 ## In progress
+- Marketplace (branch `b2b_marketplace`) — 2026-12-29: module enabled. Checked as a guest on desktop: grid (both sites), list view (Wholesale), search page content, sign-in popup. Coding standard check passed. Done — 2026-12-29: signed-in tests passed on both sites (tested by the user). Decided: improve the existing All Products page, no `/marketplace` page. New module `B2B_Marketplace` (depends on `B2B_HomeWidgets`, `B2B_WholesalePricing`): product card with quantity box (starts at 10 on Wholesale, 1 on Retail), "You save %" (Wholesale), stock label, heart, category chips, sign-in popup for guests; Compare removed. Applies to all category pages and search results. Styles at the end of `_extend.less`. Low stock limit: Stores > Configuration > Catalog > Catalog > Marketplace (default 10). Wholesale "All Products" category created (ID 56, not in the menu).
+- Marketplace additions — 2026-12-29: Done — 2026-12-29: tested by the user with real customers on both sites. Heart on the cards adds without leaving the page and shows a short message (`wishlist-toast.js`); wishlist count on the header heart (`b2b-header.phtml/js`, both sites); Wholesale home banner changes to "Shop Now" → All Products for signed-in customers (`wholesale-banner.js`, text in `wholesale-banner.phtml`, page path in Stores > Configuration > Catalog > Catalog > Marketplace). Heart on the cards fills with colour and a second click removes the product (plugin `AddItemsToWishlistSection` sends all wishlist items to the browser); Product page heart still opens the Wish List page.
+- Decided 2026-12-29: guests are NOT blocked from All Products on Wholesale (replaces the 2026-12-24 "approved customers only" idea). They can look; buying still needs an approved account.
+- Wholesale price filter and price sorting — 2026-12-29: they used the retail price for guests; plugin `UseWholesalePriceInFilter`. Done — 2026-12-29: tested as a guest on both sites (bands and sorting).
+- Add to Cart on the cards — 2026-12-29: green message and "✓ N in cart" label with the real cart quantity, both sites (`cart-feedback.js`, `toast.js`). Decided: the product stays in the Wish List; only Add to Cart on the Wish List page moves it. Done — 2026-12-29: tested by the user on both sites.
 - DevOps (`docs/DEVOPS_PLAN.md`): Step 1 Git and Step 2 Docker done (2026-12-28). Project is now `~/Magento/b2b-docker/src`; start with `docker compose up -d` in `b2b-docker/src` (Docker files moved there 2026-12-28); sites on port 8002, Mailpit on 8026; run Magento with `docker compose exec -u www-data web php bin/magento ...`. Docker checks done 2026-12-29. Docker files and cron are in `main` (2026-12-28). `setup.sh`, `README.md` and the Claude setup (Step 3) are in `main`; `setup.sh` is NOT tested. Step 4 CI (`.github/workflows/ci.yml`) is in `main` and tested on GitHub. Left: see "Later" below.
 - Phone hero banner: Done — 2026-12-25: 800×625 phone images (Mobile Image on each slide), height `78.125vw`, phone-only "Shop Now" slide button; user confirmed it looks fine. Button position of the first slide is tied to slide order (`_extend.less`).
 - Still to check: "Shop Now" opens Laptops on both websites; desktop painted "Shop Now" / "Explore More" work through the slide Link.
@@ -28,9 +33,9 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 
 ## Next task (start here)
 1. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
-2. Marketplace changes on All Products (ask permission for layout XML first): remove Compare/Wish List sidebar blocks, restyle filters, card additions via a copy of `product/list.phtml` + View Model in `B2B_WholesalePricing`.
-3. Brand attribute (admin steps given; user to map the 11 products), then link the brand strip "Shop now" buttons to filtered All Products.
-4. Banner button by login state ("Apply for Wholesale" CMS block ID 21 → "Browse Marketplace" when approved; JS/customer-data, FPC-safe).
+2. Marketplace. Done — 2026-12-29: desktop, both sites. Next: commit, PR from `b2b_marketplace`, then `B2B_BulkOrder`.
+3. Brand attribute `brand`. Done — 2026-12-29: 7 brands on the 11 products (example brands for test data), Brand filter tested on both sites. Option IDs in this database: Dell 212, Lenovo 213, HP 214, Samsung 215, Acer 216, Asus 217, Portronics 218. Logos in CMS block `brand_strip` (ID 24) link to `/all-products.html?brand=<ID>`. Done — 2026-12-29: all 7 tested on both sites. The IDs belong to this database, so check the links again on another server.
+4. Banner by login state. Done — 2026-12-29: tested by the user.
 5. Write FR-12 (Marketplace), FR-13 (dashboard = restyled My Account), FR-14 (Brands) into `docs/REQUIREMENTS.md` (needs user OK); fix REQUIREMENTS section 1 wording and FR-9 shipping wording.
 6. Step D `B2B_BulkOrder`; later Quotes (Phase 3), Wallet (Phase 4).
 7. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
@@ -55,10 +60,11 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
   - 2026-12-25: phone account icon that dropped below the header is now placed at the right of the logo row (`_extend.less`). UNTESTED on both websites.
 
 ## Open errors
-- Responsive (phone) not OK yet; hero banner "Shop Now" button not working (see In progress; mobile notes are in Later). Untested: wholesale price at qty 10 (expect 630) and retail price (expect 900); special-price/configurable products; min-qty notice at checkout; `ShowWholesalePriceToVisitors` plugin; location picker with real addresses.
+- Responsive (phone) not OK yet; hero banner "Shop Now" button not working (see In progress; mobile notes are in Later). Wholesale cart price tested 2026-12-29 (630 at qty 10, 900 at qty 5). Untested: special-price/configurable products; min-qty notice at checkout; `ShowWholesalePriceToVisitors` plugin; location picker with real addresses.
 
 ## Commands the user still needs to run
 - For the header plugin and route: `bin/magento setup:di:compile` (or `sudo rm -rf generated/code generated/metadata`), then `bin/magento cache:flush`.
+- After LESS or JS changes also delete `pub/static/deployed_version.txt`: Magento then makes a new version number, so browsers stop using old cached files (found 2026-12-29).
 - After LESS changes: `rm -rf pub/static/frontend/B2B var/view_preprocessed/pub/static/frontend/B2B`, then `bin/magento cache:flush`.
 - New modules or patches only: `bin/magento setup:upgrade`.
 

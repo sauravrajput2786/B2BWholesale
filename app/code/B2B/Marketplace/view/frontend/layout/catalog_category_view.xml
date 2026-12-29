@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="columns.top">
+            <block class="B2B\HomeWidgets\Block\Widget\CategoryTiles" name="b2b.marketplace.chips" template="B2B_Marketplace::category-chips.phtml" after="-">
+                <arguments>
+                    <argument name="tile_count" xsi:type="number">24</argument>
+                    <argument name="current_category" xsi:type="object">B2B\Marketplace\ViewModel\CurrentCategory</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceBlock name="category.products.list" template="B2B_Marketplace::product/list.phtml">
+            <arguments>
+                <argument name="card" xsi:type="object">B2B\Marketplace\ViewModel\ProductCard</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="category.product.addto.compare" remove="true"/>
+        <referenceBlock name="catalog.compare.sidebar" remove="true"/>
+        <referenceBlock name="wishlist_sidebar" remove="true"/>
+    </body>
+</page>

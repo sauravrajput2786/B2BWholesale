@@ -67,6 +67,7 @@ Order rule: build backend logic first, frontend screens last. Backend does not w
 - [x] E5. Home page customer reviews slider, review auto-approve and customer profile photo (added 2026-12-23)
   Done — 2026-12-23: customer reviews on both sites, tested. Module `B2B_ReviewAutoApprove` (logged-in customers only; 5-star = auto-approved, other stars stay Pending), widget "B2B Customer Reviews" (dark section, continuous slider, per store view, registered customers only, photo or initial, Verified Buyer / Verified Customer tag), simple review form, customer attribute `profile_photo` (admin + My Account upload, served by `b2bphoto/view/index/id/<id>`). Photos must be JPG/PNG under 2 MB (server limit). Default customer group on Retail = Retailer (set in admin).
 - [ ] E6. Shop / marketplace page for Retail and Wholesale (filters, search and Bulk Search, sort, quick filters, grid and list view, quantity box with minimum quantity). Design discussion in progress, see `docs/SHOP_MARKETPLACE_DISCUSSION.md` (added 2026-12-23)
+  - 2026-12-29: decided to improve the existing All Products page on both sites. Done — 2026-12-29: module `B2B_Marketplace` tested by the user on both sites (desktop). Bulk Search comes with Step D; quick filters and mobile later. Bulk Order (Step D) comes after it.
 /home/elsner/Magento/B2BWholesale/generated/code/Symfony
 Updating modules:
 The "config.php" deployment config file isn't writable.

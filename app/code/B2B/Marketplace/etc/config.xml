@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <catalog>
+            <b2b_marketplace>
+                <low_stock_qty>10</low_stock_qty>
+                <all_products_path>all-products.html</all_products_path>
+            </b2b_marketplace>
+        </catalog>
+    </default>
+</config>

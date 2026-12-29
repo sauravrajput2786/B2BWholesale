@@ -2053,3 +2053,367 @@
         }
     }
 }
+
+// ---- Marketplace (2026-12-29): category and search pages, module B2B_Marketplace ----
+// Shared by both websites. Phone layout is planned for later; here it only gets the basic card.
+.b2b-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+
+    &__item {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 999px;
+        color: @b2b-navy;
+        font-weight: 500;
+        padding: 7px 16px;
+
+        &:visited {
+            color: @b2b-navy;
+        }
+
+        &:hover {
+            border-color: @b2b-forest;
+            color: @b2b-forest;
+            text-decoration: none;
+        }
+
+        &--current,
+        &--current:visited,
+        &--current:hover {
+            background: @b2b-forest;
+            border-color: @b2b-forest;
+            color: #ffffff;
+        }
+    }
+}
+
+.page-products .b2b-mp {
+    .product-items > .product-item {
+        margin: 0;
+        padding: 0;
+        width: auto;
+    }
+
+    .product-item-info {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        box-sizing: border-box;
+        height: 100%;
+        padding: 14px;
+        width: 100%;
+
+        // Luma grows the card on hover; keep it still.
+        &:hover,
+        &.active {
+            border-color: @b2b-accent;
+            margin: 0;
+            padding: 14px;
+        }
+    }
+
+    .product-item-photo {
+        display: block;
+        padding: 0;
+        text-align: center;
+        width: auto;
+    }
+
+    .price-box {
+        margin: 0;
+    }
+
+    .special-price,
+    .old-price {
+        display: inline-block;
+        margin: 0;
+    }
+
+    .special-price .price-label,
+    .old-price .price-label {
+        .lib-visually-hidden();
+    }
+
+    .old-price .price {
+        color: @b2b-muted;
+        text-decoration: line-through;
+    }
+
+    .special-price .price,
+    .price-box > .price-container .price {
+        color: @b2b-navy;
+        font-size: 18px;
+    }
+
+    .tocart {
+        border-radius: 8px;
+        flex: 1;
+        min-height: 40px;
+    }
+}
+
+.b2b-mp {
+    .product-items {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &.products-list .product-items {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &.products-grid {
+        .product-item-info,
+        .product-item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-item-details {
+            flex: 1;
+        }
+
+        // Keep the quantity row at the bottom of every card in a row.
+        .b2b-mp__status {
+            margin-bottom: auto;
+        }
+    }
+
+    &.products-list .product-item-info {
+        display: flex;
+        gap: 24px;
+    }
+
+    &.products-list .product-item-details {
+        display: block;
+        flex: 1;
+    }
+
+    &.products-list .b2b-mp__form {
+        max-width: 300px;
+    }
+
+    &__media {
+        position: relative;
+    }
+
+    &__wish {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        z-index: 2; // the Luma image wrapper has z-index 1
+
+        .action.towishlist {
+            background: #ffffff;
+            border: 1px solid @b2b-border;
+            border-radius: 50%;
+            box-sizing: border-box;
+            display: block;
+            height: 36px;
+            width: 36px;
+
+            // Same heart as the header; Luma's icon font has no heart.
+            &:before {
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-4.8-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.9-8 10.7-8 10.7z'/%3E%3C/svg%3E") center / 20px no-repeat;
+                content: '';
+                display: block;
+                height: 100%;
+                margin: 0;
+                width: 100%;
+            }
+
+            &:hover {
+                border-color: @b2b-forest;
+            }
+
+            // In the customer's Wish List (class set by wishlist-toast.js).
+            &.is-added:before {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e11d48' stroke='%23e11d48' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-4.8-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.9-8 10.7-8 10.7z'/%3E%3C/svg%3E");
+            }
+
+            > span {
+                .lib-visually-hidden();
+            }
+        }
+    }
+
+    &__price {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        margin: 8px 0;
+    }
+
+    &__saving {
+        background: fade(@b2b-accent, 15%);
+        border-radius: 6px;
+        color: @b2b-forest;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 8px;
+    }
+
+    &__status {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    &__incart {
+        background: @b2b-forest;
+        border-radius: 6px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 8px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__stock {
+        color: @b2b-forest;
+        font-size: 13px;
+        font-weight: 600;
+
+        &--low {
+            color: #b45309;
+        }
+
+        &--out {
+            color: @b2b-muted;
+        }
+    }
+
+    &__form {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    input&__qty {
+        border-color: @b2b-border;
+        border-radius: 8px;
+        flex: 0 0 64px;
+        height: 40px;
+        text-align: center;
+        width: 64px;
+    }
+
+    &__note {
+        color: @b2b-muted;
+        display: block;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+}
+
+@media (min-width: 768px) {
+    .b2b-mp.products-grid .product-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .page-products .sidebar .block.filter {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        padding: 16px;
+
+        .filter-options-item:last-child {
+            border-bottom: 0;
+        }
+
+        .filter-options-title {
+            text-transform: none;
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    .b2b-mp.products-grid .product-items {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+// ---- Wishlist count in the header and the "added" message (2026-12-29) ----
+.b2b-heart {
+    position: relative;
+
+    .b2b-heart__count {
+        background: @b2b-forest;
+        border-radius: 999px;
+        box-sizing: border-box;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+        height: 18px;
+        line-height: 18px;
+        min-width: 18px;
+        padding: 0 5px;
+        position: absolute;
+        right: -8px;
+        text-align: center;
+        top: -6px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
+
+.b2b-toast {
+    align-items: center;
+    background: #15803d;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .3);
+    box-sizing: border-box;
+    color: #ffffff;
+    display: flex;
+    font-size: 16px;
+    font-weight: 600;
+    gap: 12px;
+    max-width: calc(~'100vw - 32px');
+    opacity: 0;
+    padding: 16px 22px;
+    pointer-events: none;
+    position: fixed;
+    right: 16px;
+    top: 176px; // below the header, so the wishlist count stays visible
+    transform: translateY(-12px);
+    transition: opacity .2s, transform .2s;
+    visibility: hidden;
+    z-index: 1000;
+
+    &:before {
+        background: #ffffff;
+        border-radius: 50%;
+        color: #15803d;
+        content: '\2713';
+        flex: 0 0 24px;
+        height: 24px;
+        line-height: 24px;
+        text-align: center;
+    }
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+    }
+
+    &--error {
+        background: #b91c1c;
+
+        &:before {
+            color: #b91c1c;
+            content: '!';
+        }
+    }
+}

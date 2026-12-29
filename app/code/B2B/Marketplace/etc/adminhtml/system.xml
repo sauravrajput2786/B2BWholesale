@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="catalog">
+            <group id="b2b_marketplace" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Marketplace</label>
+                <field id="low_stock_qty" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Low Stock Quantity</label>
+                    <validate>validate-digits</validate>
+                    <comment>Products with this many pieces or fewer show "Low stock". Use 0 to turn the label off.</comment>
+                </field>
+                <field id="all_products_path" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>All Products Page</label>
+                    <validate>required-entry</validate>
+                    <comment>Page path without the domain, for example all-products.html. The Wholesale home banner opens it for signed-in customers.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
