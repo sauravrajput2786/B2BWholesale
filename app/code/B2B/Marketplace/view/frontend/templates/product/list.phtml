@@ -15,6 +15,8 @@ $output = $block->getData('outputHelper');
 /** @var \B2B\Marketplace\ViewModel\ProductCard $card */
 $card = $block->getData('card');
 ?>
+<?php // This part is replaced without a page reload when a filter, the sorting or the page changes. ?>
+<div class="b2b-list" data-role="b2b-list" tabindex="-1" data-mage-init='{"B2B_Marketplace/js/ajax-list": {}}'>
 <?php if (!$products->count()): ?>
     <div class="message info empty">
         <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
@@ -143,3 +145,4 @@ $card = $block->getData('card');
     </div>
     <?= $block->getChildBlock('toolbar')->setIsBottom(true)->toHtml() ?>
 <?php endif; ?>
+</div>

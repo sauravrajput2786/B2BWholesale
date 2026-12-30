@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace B2B\Marketplace\Plugin;
 
-use B2B\Marketplace\Model\Layer\Filter\Flag;
 use B2B\Marketplace\Model\Layer\Filter\FlagFactory;
+use B2B\Marketplace\Model\Layer\Filter\RatingFactory;
 use B2B\Marketplace\Model\Layer\FlagList;
 use Magento\Catalog\Model\Layer;
+use Magento\Catalog\Model\Layer\Filter\AbstractFilter;
 use Magento\Catalog\Model\Layer\FilterList;
 
 /**
@@ -16,13 +17,14 @@ use Magento\Catalog\Model\Layer\FilterList;
 class AddFlagFilters
 {
     /**
-     * @var \WeakMap<FilterList, Flag[]>
+     * @var \WeakMap<FilterList, AbstractFilter[]>
      */
     private \WeakMap $filters;
 
     public function __construct(
         private readonly FlagList $flagList,
-        private readonly FlagFactory $flagFactory
+        private readonly FlagFactory $flagFactory,
+        private readonly RatingFactory $ratingFactory
     ) {
         $this->filters = new \WeakMap();
     }
@@ -33,9 +35,9 @@ class AddFlagFilters
         if (!isset($this->filters[$subject])) {
             $filters = [];
             foreach ($this->flagList->getFlags() as $code => $definition) {
-                $filters[] = $this->flagFactory->create(
-                    ['layer' => $layer, 'code' => $code, 'definition' => $definition]
-                );
+                $filters[] = $code === FlagList::RATING
+                    ? $this->ratingFactory->create(['layer' => $layer, 'code' => $code])
+                    : $this->flagFactory->create(['layer' => $layer, 'code' => $code, 'definition' => $definition]);
             }
             $this->filters[$subject] = $filters;
         }

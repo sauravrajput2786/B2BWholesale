@@ -40,7 +40,7 @@ class OptionCounter
     /**
      * @return int[] Option value => number of products
      */
-    public function getCounts(Layer $layer, MultiSelect $countedFilter): array
+    public function getCounts(Layer $layer, MultiValueFilterInterface $countedFilter): array
     {
         $isSearch = $layer instanceof SearchLayer;
         $builder = $this->criteriaBuilderFactory->create();
@@ -57,7 +57,7 @@ class OptionCounter
 
         $aggregations = $this->search->search($criteria)->getAggregations();
         $bucket = $aggregations
-            ? $aggregations->getBucket($countedFilter->getRequestVar() . RequestGenerator::BUCKET_SUFFIX)
+            ? $aggregations->getBucket($countedFilter->getSearchField() . RequestGenerator::BUCKET_SUFFIX)
             : null;
         $counts = [];
         foreach ($bucket ? $bucket->getValues() : [] as $value) {
@@ -71,7 +71,7 @@ class OptionCounter
     /**
      * The same conditions as the product list of this page, without the counted filter.
      */
-    private function getConditions(Layer $layer, MultiSelect $countedFilter, bool $isSearch): array
+    private function getConditions(Layer $layer, MultiValueFilterInterface $countedFilter, bool $isSearch): array
     {
         $conditions = [
             'category_ids' => $layer->getCurrentCategory()->getId(),
@@ -95,8 +95,8 @@ class OptionCounter
             $field = $filter->getRequestVar();
             if ($filter instanceof Flag) {
                 $conditions[$filter->getSearchField() . '.from'] = $filter->getSearchFrom();
-            } elseif ($filter instanceof MultiSelect) {
-                $conditions[$field] = $filter->getSearchValues();
+            } elseif ($filter instanceof MultiValueFilterInterface) {
+                $conditions[$filter->getSearchField()] = $filter->getSearchValues();
             } elseif ($filter instanceof Price) {
                 [$from, $to] = $item->getValue();
                 $conditions[$field . '.from'] = $from;

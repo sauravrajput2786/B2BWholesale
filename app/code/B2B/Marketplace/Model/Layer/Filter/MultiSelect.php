@@ -15,7 +15,7 @@ use Magento\Store\Model\StoreManagerInterface;
 /**
  * Attribute filter that accepts several options at once, for example "brand=212,216" (Dell or Acer).
  */
-class MultiSelect extends Attribute
+class MultiSelect extends Attribute implements MultiValueFilterInterface
 {
     public const SEPARATOR = ',';
 
@@ -47,6 +47,14 @@ class MultiSelect extends Attribute
     public function getSelectedValues(): array
     {
         return $this->selectedValues;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getSearchField(): string
+    {
+        return $this->getRequestVar();
     }
 
     /**

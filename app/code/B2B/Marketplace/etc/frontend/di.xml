@@ -26,6 +26,11 @@
             <argument name="filterItemFactory" xsi:type="object">B2B\Marketplace\Model\Layer\Filter\VirtualMultiSelectItems</argument>
         </arguments>
     </type>
+    <type name="B2B\Marketplace\Model\Layer\Filter\Rating">
+        <arguments>
+            <argument name="filterItemFactory" xsi:type="object">B2B\Marketplace\Model\Layer\Filter\VirtualMultiSelectItems</argument>
+        </arguments>
+    </type>
     <virtualType name="B2B\Marketplace\Model\Layer\Filter\VirtualFlagItems" type="Magento\Catalog\Model\Layer\Filter\ItemFactory">
         <arguments>
             <argument name="instanceName" xsi:type="string">B2B\Marketplace\Model\Layer\Filter\FlagItem</argument>

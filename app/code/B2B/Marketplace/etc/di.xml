@@ -9,4 +9,7 @@
     <type name="Magento\Store\Model\App\Emulation">
         <plugin name="b2b_marketplace_alert_email_theme" type="B2B\Marketplace\Plugin\LoadThemeForAlertEmail"/>
     </type>
+    <type name="Magento\Review\Model\ResourceModel\Review">
+        <plugin name="b2b_marketplace_reindex_rating" type="B2B\Marketplace\Plugin\ReindexAfterRatingChange"/>
+    </type>
 </config>

@@ -92,7 +92,7 @@ DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter.
     Done — 2026-12-29: both sites; sold-out products are shown pale.
   - Stage 2: Recently viewed, Quick view.
-  - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Open: test the email and check its style.
+  - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Done — 2026-12-30: email tested on both sites.
   - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
   - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.

@@ -2344,6 +2344,84 @@
     }
 }
 
+// ---- Wide product lists: category and search pages (2026-12-30) ----
+// Only the product area gets wider. The header and the footer keep their 1280px.
+@media (min-width: 1300px) {
+    .page-products {
+        .page-main,
+        .breadcrumbs {
+            max-width: 1760px;
+        }
+
+        // The filter column keeps its old width, so the products get all the extra space.
+        .sidebar-main,
+        .sidebar-additional {
+            width: 258px;
+        }
+
+        .column.main {
+            width: ~"calc(100% - 258px)";
+        }
+    }
+}
+
+@media (min-width: 1600px) {
+    .page-products .b2b-mp.products-grid .product-items {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+// ---- Filters and "Sort By" stay visible while the products scroll (2026-12-30) ----
+@media (min-width: 768px) {
+    .page-products {
+        .sidebar-main {
+            position: sticky;
+            top: 16px;
+        }
+
+        // Taller than the window: the panel gets its own scrollbar.
+        .sidebar .block.filter {
+            max-height: ~"calc(100vh - 32px)";
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+
+        .toolbar-products {
+            background: #ffffff;
+            padding-bottom: 12px;
+            padding-top: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 3; // above the heart and the "Out of stock" label of the cards
+        }
+
+        // The bar with the page numbers under the products scrolls as before.
+        .products.wrapper ~ .toolbar-products {
+            position: static;
+        }
+    }
+}
+
+// ---- Product list that changes without a page reload (2026-12-30) ----
+.b2b-list {
+    outline: 0; // gets the focus from the script after a change
+
+    .products.wrapper {
+        transition: opacity .15s;
+    }
+
+    &.is-loading {
+        cursor: progress;
+
+        .products.wrapper,
+        .message.empty {
+            opacity: .4;
+            pointer-events: none;
+        }
+    }
+}
+
 // ---- Wishlist count in the header and the "added" message (2026-12-29) ----
 .b2b-heart {
     position: relative;
@@ -2525,6 +2603,17 @@
             top: 3px;
             transform: rotate(45deg);
             width: 4px;
+        }
+    }
+
+    // An option without products: visible, but it cannot be ticked.
+    &--off {
+        cursor: default;
+        display: block;
+        opacity: .45;
+
+        &:hover:before {
+            border-color: @b2b-muted;
         }
     }
 

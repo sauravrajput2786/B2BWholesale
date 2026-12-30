@@ -15,15 +15,19 @@ class FlagList
 {
     public const FIELD_CREATED_AT = 'b2b_created_at';
     public const FIELD_RATING = 'b2b_rating';
+    public const FIELD_STARS = 'b2b_stars';
     public const FIELD_ON_OFFER = 'b2b_on_offer';
     public const FIELD_BEST_SELLER = 'b2b_best_seller';
 
     public const INDEX_FIELDS = [
         self::FIELD_CREATED_AT,
         self::FIELD_RATING,
+        self::FIELD_STARS,
         self::FIELD_ON_OFFER,
         self::FIELD_BEST_SELLER,
     ];
+
+    public const RATING = 'rating';
 
     /**
      * Written by Magento_InventoryElasticsearch. In spite of its name, 1 means "can be bought".
@@ -66,15 +70,15 @@ class FlagList
         }
 
         $flags['best_seller'] = $this->flag(self::FIELD_BEST_SELLER, __('Show'), __('Best seller'), 1);
-        $flags['rating'] = [
+        // The filter column has one checkbox per star (Filter\Rating); the chip ticks 4 and 5 stars.
+        $flags[self::RATING] = [
             'field' => self::FIELD_RATING,
             'name' => __('Rating'),
             'options' => [
-                '4' => ['label' => __('4 stars and up'), 'from' => 80],
-                '3' => ['label' => __('3 stars and up'), 'from' => 60],
+                '4,5' => ['label' => __('Top rated'), 'from' => 80],
             ],
             'sidebar' => true,
-            'chip' => ['value' => '4', 'label' => __('Top rated')],
+            'chip' => ['value' => '4,5', 'label' => __('Top rated')],
         ];
 
         return $flags;

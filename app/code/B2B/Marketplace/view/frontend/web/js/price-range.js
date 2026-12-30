@@ -1,4 +1,4 @@
-define([], function () {
+define(['B2B_Marketplace/js/list-loader'], function (loader) {
     'use strict';
 
     /**
@@ -26,7 +26,7 @@ define([], function () {
             if (min || max) {
                 url.searchParams.set('price', (min || '') + '-' + (max ? (max + config.maxStep).toFixed(2) : ''));
             }
-            window.location.assign(url.toString());
+            loader.open(url.toString());
         });
     };
 });

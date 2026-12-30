@@ -1,4 +1,4 @@
-define([], function () {
+define(['B2B_Marketplace/js/list-loader'], function (loader) {
     'use strict';
 
     /**
@@ -6,7 +6,7 @@ define([], function () {
      */
     return function (config, element) {
         element.addEventListener('change', function () {
-            window.location.assign(element.options[element.selectedIndex].dataset.url);
+            loader.open(element.options[element.selectedIndex].dataset.url);
         });
     };
 });

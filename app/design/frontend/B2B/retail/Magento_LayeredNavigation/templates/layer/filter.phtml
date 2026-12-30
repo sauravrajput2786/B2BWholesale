@@ -31,10 +31,11 @@ $showCount = $viewModel->shouldDisplayProductCountOnLayer();
             <?php if ($hasLink): ?>
                 <a class="<?= $escaper->escapeHtmlAttr($class) ?>"
                    href="<?= $escaper->escapeUrl($filterItem->getUrl()) ?>" rel="nofollow">
+            <?php elseif ($isMulti): ?>
+                <span class="b2b-check b2b-check--off">
             <?php endif; ?>
             <?php if ($stars): ?>
                 <span class="b2b-check__stars" aria-hidden="true"><?= $escaper->escapeHtml(str_repeat('★', $stars)) ?><i><?= $escaper->escapeHtml(str_repeat('★', 5 - $stars)) ?></i></span>
-                <span aria-hidden="true"><?= $escaper->escapeHtml(__('& up')) ?></span>
             <?php endif; ?>
             <?php // Price labels of other filters contain Magento's own HTML. ?>
             <span<?= $stars ? ' class="b2b-check__hint"' : '' ?>><?= $isMulti ? $escaper->escapeHtml($filterItem->getLabel()) : /* @noEscape */ $filterItem->getLabel() ?></span>
@@ -46,6 +47,8 @@ $showCount = $viewModel->shouldDisplayProductCountOnLayer();
             <?php endif; ?>
             <?php if ($hasLink): ?>
                 </a>
+            <?php elseif ($isMulti): ?>
+                </span>
             <?php endif; ?>
         </li>
     <?php endforeach; ?>

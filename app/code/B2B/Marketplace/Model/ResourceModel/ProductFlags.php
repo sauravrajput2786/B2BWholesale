@@ -60,6 +60,48 @@ class ProductFlags
     }
 
     /**
+     * @return array<int, string> Average rating in percent by store ID
+     */
+    public function getRatingsByStore(int $productId): array
+    {
+        $connection = $this->resourceConnection->getConnection();
+        $select = $connection->select()
+            ->from(
+                ['summary' => $this->resourceConnection->getTableName('review_entity_summary')],
+                ['store_id', 'rating_summary']
+            )
+            ->join(
+                ['entity' => $this->resourceConnection->getTableName('review_entity')],
+                'entity.entity_id = summary.entity_type',
+                []
+            )
+            ->where('entity.entity_code = ?', Review::ENTITY_PRODUCT_CODE)
+            ->where('summary.entity_pk_value = ?', $productId)
+            ->order('summary.store_id');
+
+        return $connection->fetchPairs($select);
+    }
+
+    /**
+     * @return int[] Categories of the product and their parents
+     */
+    public function getCategoryIds(int $productId): array
+    {
+        $connection = $this->resourceConnection->getConnection();
+        $select = $connection->select()
+            ->from(['link' => $this->resourceConnection->getTableName('catalog_category_product')], [])
+            ->join(
+                ['category' => $this->resourceConnection->getTableName('catalog_category_entity')],
+                'category.entity_id = link.category_id',
+                ['path']
+            )
+            ->where('link.product_id = ?', $productId);
+        $ids = explode('/', implode('/', $connection->fetchCol($select)));
+
+        return array_values(array_unique(array_filter(array_map('intval', $ids))));
+    }
+
+    /**
      * Products that cost less than their regular price for every visitor (special price or catalog price rule).
      *
      * @param int[] $productIds

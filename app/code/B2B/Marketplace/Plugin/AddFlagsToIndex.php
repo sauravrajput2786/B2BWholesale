@@ -54,6 +54,8 @@ class AddFlagsToIndex
         foreach (array_keys($result) as $productId) {
             $result[$productId][FlagList::FIELD_CREATED_AT] = $createdAt[$productId] ?? 0;
             $result[$productId][FlagList::FIELD_RATING] = $ratings[$productId] ?? 0;
+            // 20 percent per star: 60 to 79 is "3 stars", 0 is "no reviews".
+            $result[$productId][FlagList::FIELD_STARS] = intdiv($ratings[$productId] ?? 0, 20);
             $result[$productId][FlagList::FIELD_ON_OFFER] = (int) isset($onOffer[$productId]);
             $result[$productId][FlagList::FIELD_BEST_SELLER] = (int) isset($bestSellers[$productId]);
         }
