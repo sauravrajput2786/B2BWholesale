@@ -2093,7 +2093,8 @@
 }
 
 .page-products .b2b-mp,
-.b2b-recent .b2b-mp {
+.b2b-recent .b2b-mp,
+.b2b-qv .b2b-mp {
     .product-items > .product-item {
         margin: 0;
         padding: 0;
@@ -3079,5 +3080,214 @@
 @media (min-width: 1600px) {
     .b2b-recent .b2b-mp.products-grid .product-items {
         grid-auto-columns: ~"calc((100% - 80px) / 5)";
+    }
+}
+
+// ---- "Quick view" button and popup (2026-12-30) ----
+.b2b-mp .b2b-mp__quick {
+    background: #ffffff;
+    border: 1px solid @b2b-forest;
+    border-radius: 999px;
+    bottom: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .15);
+    color: @b2b-forest;
+    font-size: 14px;
+    font-weight: 600;
+    left: 50%;
+    line-height: 1.2;
+    padding: 10px 20px;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 2; // above the photo
+
+    &:hover,
+    &:focus {
+        background: @b2b-forest;
+        color: #ffffff;
+    }
+
+    &.is-loading {
+        cursor: progress;
+        opacity: .6;
+    }
+}
+
+// The product is drawn by the list template; the popup only makes it bigger and removes the card border.
+.b2b-qv .b2b-mp.products-list {
+    margin: 0;
+
+    .product-items {
+        margin: 0;
+    }
+
+    // Luma draws list items as a table, which gets wider than the popup.
+    .product-item {
+        display: block;
+    }
+
+    .b2b-mp__media {
+        min-width: 0; // the photo shrinks to the popup
+    }
+
+    .product-item-info,
+    .product-item-info:hover,
+    .product-item-info.active {
+        align-items: flex-start;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .product-item-photo {
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .product-image-container {
+        max-width: 100%;
+    }
+
+    .product-item-details {
+        min-width: 0;
+        width: auto;
+    }
+
+    .product-item-name {
+        display: block;
+        margin: 0 0 6px;
+    }
+
+    .product-item-link {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .special-price .price,
+    .price-box > .price-container .price {
+        font-size: 26px;
+    }
+
+    .product-item-description {
+        border-top: 1px solid @b2b-border;
+        margin: 14px 0;
+        padding-top: 14px;
+    }
+
+    .b2b-mp__form {
+        max-width: none;
+    }
+}
+
+.b2b-qv__link,
+.b2b-qv__link:visited {
+    color: @b2b-forest;
+    display: inline-block;
+    font-weight: 700;
+    margin-top: 18px;
+    text-decoration: underline;
+}
+
+// Options are chosen on the product page.
+.b2b-qv--options .b2b-mp__form,
+.b2b-qv--options .b2b-mp__note {
+    display: none;
+}
+
+.b2b-qv-modal {
+    .modal-header {
+        padding: 0;
+    }
+
+    .action-close {
+        z-index: 3;
+    }
+}
+
+// With a mouse the button appears on the card under the pointer. Touch screens always show it.
+@media (min-width: 768px) and (hover: hover) {
+    .b2b-mp .b2b-mp__quick {
+        opacity: 0;
+        transition: opacity .15s;
+
+        &:focus {
+            opacity: 1;
+        }
+    }
+
+    .b2b-mp .product-item-info:hover .b2b-mp__quick {
+        opacity: 1;
+    }
+}
+
+@media (min-width: 768px) {
+    .b2b-qv-modal .modal-inner-wrap {
+        border-radius: 14px;
+        max-width: 900px;
+        width: 92%;
+    }
+
+    .b2b-qv-modal .modal-content {
+        padding: 32px;
+    }
+
+    .b2b-qv .b2b-mp.products-list {
+        .product-item-info,
+        .product-item-info:hover,
+        .product-item-info.active {
+            gap: 32px;
+        }
+
+        .b2b-mp__media {
+            flex: 0 0 ~"calc(50% - 16px)";
+        }
+
+        .product-item-details {
+            padding-right: 16px; // free space for the close button
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .b2b-mp .b2b-mp__quick {
+        bottom: 6px;
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    // Almost full screen, from the bottom.
+    .b2b-qv-modal .modal-inner-wrap {
+        border-radius: 16px 16px 0 0;
+        box-sizing: border-box;
+        margin: 36px 0 0;
+        min-height: ~"calc(100% - 36px)";
+        width: 100%;
+    }
+
+    .b2b-qv-modal .modal-content {
+        padding: 50px 16px 24px;
+    }
+
+    .b2b-qv .b2b-mp.products-list {
+        .product-item-info {
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .b2b-mp__media,
+        .product-item-details {
+            width: 100%;
+        }
+
+        .b2b-mp__media {
+            margin: 0 auto;
+            max-width: 300px;
+        }
+
+        .product-item-link {
+            font-size: 20px;
+        }
     }
 }

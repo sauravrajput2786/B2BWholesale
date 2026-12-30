@@ -42,13 +42,16 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Quick view (Marketplace Stage 2, second part): button on each card; popup with photo, price, stock, quantity, Add to Cart and heart. Show the plan first.
+0. Marketplace Stage 2 is built; commit it, then choose the next step: Stage 4 (admin work) or `B2B_BulkOrder`.
+   - Quick view — 2026-12-30: button on every card (mouse-over on desktop, always on phones); popup with photo, price, stock, quantity, Add to Cart, heart, Notify me, "View full details". `Controller/Product/Quickview.php`, `js/quick-view.js`, `templates/quick-view.phtml`; the product is drawn by `product/list.phtml` (`is_quick_view`). `Model/CardProducts.php` and `js/card-response.js` are shared with Recently viewed. Done — 2026-12-30: tested as a guest at 320–1880 px. Not committed.
+   - To check by the user: signed-in Add to Cart, heart and Notify me in the popup; a real sold-out product. Laptop Pro 15 and Wireless Mouse have no short description, so the popup leaves it out (optional: add the text in admin).
+   - If Recently viewed stays empty after pulling: delete `generated/code/B2B/Marketplace/Controller/Recent/Index/Interceptor.php` (old copy), then `cache:flush`.
    - Recently viewed — 2026-12-30: one-row slider, up to 10 products, newest first, hidden below 2; product pages and All Products, both sites. The browser keeps only product IDs for 30 days (`recent-storage.js`), cleared on sign out; `Controller/Recent/Index.php` sends the cards with today's price and stock, not cached; same card template (`product/list.phtml`); styles `.b2b-recent`. Done — 2026-12-30: tested as a guest at 375–1880 px. Not committed.
    - Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
    - Rating filter, wide layout, sticky filters, list without reload: Done — 2026-12-30: committed (542497b). Rating uses index field `b2b_stars` (3 stars = 3.0 to 3.9); after pulling: `cache:clean`, then `indexer:reindex catalogsearch_fulltext`. List scripts: `js/list-loader.js`, `js/ajax-list.js`.
    - Still to test: post a 3-star review, approve it in admin; the "3 stars" checkbox must work without a reindex (`Plugin/ReindexAfterRatingChange.php`).
 1. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
-2. Marketplace. Done — 2026-12-29: main part, both sites, pushed to `b2b_marketplace` (not merged to `main` yet). Next: Stage 2 (see Later), then `B2B_BulkOrder`.
+2. Marketplace. Done — 2026-12-29: main part, both sites, pushed to `b2b_marketplace` (not merged to `main` yet). Stage 2: see point 0. Then `B2B_BulkOrder`.
 3. Brand attribute `brand`. Done — 2026-12-29: 7 brands on the 11 products (example brands for test data), Brand filter tested on both sites. Option IDs in this database: Dell 212, Lenovo 213, HP 214, Samsung 215, Acer 216, Asus 217, Portronics 218. Logos in CMS block `brand_strip` (ID 24) link to `/all-products.html?brand=<ID>`. Done — 2026-12-29: all 7 tested on both sites. The IDs belong to this database, so check the links again on another server.
 4. Banner by login state. Done — 2026-12-29: tested by the user.
 5. FR-12 (Marketplace) and section 1 wording in `docs/REQUIREMENTS.md`. Done — 2026-12-29. Still to write (needs user OK): FR-13 (dashboard = restyled My Account), FR-14 (Brands), FR-9 shipping wording.
@@ -59,7 +62,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 - [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter. Done — 2026-12-29.
-  - Stage 2: Recently viewed (Done — 2026-12-30), Quick view (next).
+  - Stage 2: Recently viewed (Done — 2026-12-30), Quick view (Done — 2026-12-30).
   - Stage 3: Back in stock email. Done — 2026-12-30: button and email. SMS / WhatsApp messages: later (needs a paid service).
   - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
   - Bulk Search link: with `B2B_BulkOrder`.

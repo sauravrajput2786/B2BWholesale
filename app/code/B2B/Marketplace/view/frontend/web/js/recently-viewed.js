@@ -1,36 +1,12 @@
 define([
     'jquery',
     'B2B_Marketplace/js/recent-storage',
-    'mage/cookies'
-], function ($, storage) {
+    'B2B_Marketplace/js/card-response'
+], function ($, storage, readCards) {
     'use strict';
 
     var MAX_PRODUCTS = 10,
         MIN_PRODUCTS = 2;
-
-    /**
-     * The cards were made for another address: "Add to Cart" must come back to this page after a problem.
-     */
-    function prepareCards(cards) {
-        var formKey = $.mage.cookies.get('form_key');
-
-        cards.querySelectorAll('form[data-role="tocart-form"]').forEach(function (form) {
-            var returnField = form.querySelector('input[name="uenc"]');
-
-            // Without this value Magento uses the page the customer is on.
-            form.setAttribute('action', form.getAttribute('action').replace(/\/uenc\/[^\/]+/, ''));
-            if (returnField) {
-                returnField.remove();
-            }
-        });
-        cards.querySelectorAll('input[name="form_key"]').forEach(function (input) {
-            input.value = formKey || input.value;
-        });
-        // The same product can also be in the list above.
-        cards.querySelectorAll('.product-item-info[id]').forEach(function (card) {
-            card.removeAttribute('id');
-        });
-    }
 
     function startSlider(element, track) {
         var prev = element.querySelector('[data-role="prev"]'),
@@ -76,16 +52,13 @@ define([
             }).slice(0, MAX_PRODUCTS);
 
         function show(html) {
-            var page = new DOMParser().parseFromString(html, 'text/html'),
-                cards = page.querySelector('.b2b-mp'),
+            var cards = readCards(html, '.b2b-mp'),
                 place = element.querySelector('[data-role="cards"]'),
                 track;
 
             if (!cards || cards.querySelectorAll('.product-item').length < MIN_PRODUCTS) {
                 return;
             }
-            cards = document.importNode(cards, true);
-            prepareCards(cards);
             track = cards.querySelector('.product-items');
             place.appendChild(cards);
             element.hidden = false;

@@ -27,14 +27,20 @@ $card = $block->getData('card');
     <?php
     $isGrid = $block->getMode() === 'grid';
     $viewMode = $isGrid ? 'grid' : 'list';
+    // The "Quick view" popup shows one product with this template in list mode.
+    $isQuickView = (bool)$block->getData('is_quick_view');
     $imageArea = $isGrid ? 'category_page_grid' : 'category_page_list';
+    if ($isQuickView) {
+        $imageArea = 'product_page_image_medium';
+    }
     $isWholesale = $card->isWholesale();
     $startQty = $card->getStartQty();
     $lowStockIds = $card->getLowStockIds($products);
     $canNotify = $card->canNotify();
     ?>
     <div class="products wrapper <?= /* @noEscape */ $viewMode ?> products-<?= /* @noEscape */ $viewMode ?> b2b-mp"
-         data-mage-init='{"B2B_Marketplace/js/add-to-cart-guard": {}, "B2B_Marketplace/js/wishlist-toast": {}, "B2B_Marketplace/js/cart-feedback": {}, "B2B_Marketplace/js/notify-me": {}}'
+         data-mage-init='{"B2B_Marketplace/js/add-to-cart-guard": {}, "B2B_Marketplace/js/wishlist-toast": {}, "B2B_Marketplace/js/cart-feedback": {}, "B2B_Marketplace/js/notify-me": {}, "B2B_Marketplace/js/quick-view": {}}'
+         data-quick-view-url="<?= $escaper->escapeUrl($block->getUrl('b2bmarketplace/product/quickview')) ?>"
          data-notify-url="<?= $escaper->escapeUrl($block->getUrl('b2bmarketplace/alert/toggle')) ?>"
          data-login-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"
          data-register-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>">
@@ -57,6 +63,13 @@ $card = $block->getData('card');
                             </a>
                             <?php if (!$isSaleable): ?>
                                 <span class="b2b-mp__soldout"><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                            <?php endif; ?>
+                            <?php if (!$isQuickView): ?>
+                                <button type="button" class="b2b-mp__quick" data-role="quick-view"
+                                        data-product-id="<?= (int)$productId ?>"
+                                        aria-label="<?= $escaper->escapeHtmlAttr(__('Quick view of %1', $product->getName())) ?>">
+                                    <?= $escaper->escapeHtml(__('Quick view')) ?>
+                                </button>
                             <?php endif; ?>
                             <?php if ($addToBlock): ?>
                                 <div class="b2b-mp__wish" data-role="add-to-links">

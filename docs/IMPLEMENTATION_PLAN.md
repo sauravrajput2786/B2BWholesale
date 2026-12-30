@@ -92,7 +92,8 @@ DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter.
     Done — 2026-12-29: both sites; sold-out products are shown pale.
   - Stage 2: Recently viewed, Quick view.
-    Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row. Quick view is next.
+    Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
+    Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in buttons and a real sold-out product still to be checked by the user.
   - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Done — 2026-12-30: email tested on both sites.
   - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
   - Bulk Search link: with `B2B_BulkOrder`.
