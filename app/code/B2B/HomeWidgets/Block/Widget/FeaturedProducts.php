@@ -10,6 +10,7 @@ use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\Catalog\Model\Product\Visibility;
 use Magento\Catalog\Model\ResourceModel\Product\Collection;
 use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory;
+use Magento\CatalogInventory\Model\ResourceModel\Stock\Status as StockStatus;
 use Magento\Customer\Model\Context as CustomerContext;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Http\Context as HttpContext;
@@ -65,6 +66,7 @@ class FeaturedProducts extends Template implements BlockInterface, IdentityInter
         private readonly PriceCurrencyInterface $priceCurrency,
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly HttpContext $httpContext,
+        private readonly StockStatus $stockStatus,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -254,6 +256,9 @@ class FeaturedProducts extends Template implements BlockInterface, IdentityInter
             ->setVisibility($this->visibility->getVisibleInCatalogIds())
             ->addUrlRewrite()
             ->addPriceData();
+        // Always in stock only, also when "Display Out of Stock Products" is on. The flag stops a second stock join.
+        $this->stockStatus->addStockDataToCollection($collection, true);
+        $collection->setFlag('has_stock_status_filter', true);
         $this->summaryFactory->create()->appendSummaryFieldsToCollection($collection, $storeId, 'product');
         if ($fiveStarOnly) {
             $collection->getSelect()->where('review_summary.rating_summary >= ?', self::FIVE_STAR_PERCENT);

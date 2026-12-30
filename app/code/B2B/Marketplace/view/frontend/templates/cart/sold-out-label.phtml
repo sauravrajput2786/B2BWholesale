@@ -1,0 +1,13 @@
+<?php
+/**
+ * Marks a sold-out cart row; the theme makes the row pale and puts the label on the photo.
+ *
+ * @var \Magento\Checkout\Block\Cart\Additional\Info $block
+ */
+
+$item = $block->getItem();
+if (!$item || !$block->getData('view_model')->isSoldOut($item)) {
+    return;
+}
+?>
+<span class="b2b-cart-soldout" aria-hidden="true"></span>

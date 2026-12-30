@@ -1,0 +1,20 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\Marketplace\ViewModel\QuickFilters $quickFilters */
+$quickFilters = $block->getData('quick_filters');
+$chips = $quickFilters->getChips();
+if (!$chips) {
+    return;
+}
+?>
+<nav class="b2b-quick" aria-label="<?= $escaper->escapeHtmlAttr(__('Quick filters')) ?>">
+    <?php foreach ($chips as $chip): ?>
+        <a class="b2b-quick__item<?= $chip['active'] ? ' b2b-quick__item--on' : '' ?>" rel="nofollow"
+           href="<?= $escaper->escapeUrl($chip['url']) ?>"
+            <?= $chip['active'] ? 'aria-current="true"' : '' ?>><?= $escaper->escapeHtml($chip['label']) ?></a>
+    <?php endforeach; ?>
+</nav>

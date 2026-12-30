@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="additional.product.info">
+            <block class="Magento\Checkout\Block\Cart\Additional\Info" name="b2b.marketplace.cart.soldout"
+                   template="B2B_Marketplace::cart/sold-out-label.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">B2B\Marketplace\ViewModel\CartItemStock</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

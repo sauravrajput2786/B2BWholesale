@@ -26,6 +26,7 @@ $initConfig = [
        title="<?= $escaper->escapeHtmlAttr(__('Wish List')) ?>" data-b2b-user hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-8-4.800-8-10.700A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 8 2.800c0 5.900-8 10.700-8 10.700z"/></svg>
         <span class="b2b-sr"><?= $escaper->escapeHtml(__('Wish List')) ?></span>
+        <span class="b2b-heart__count" data-b2b-wish-count hidden></span>
     </a>
 
     <div class="b2b-account b2b-menu" data-b2b-user hidden>

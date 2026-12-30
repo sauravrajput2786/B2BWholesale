@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="before.body.end">
+            <!-- "Require Approval" is on only for the Wholesale website. -->
+            <block class="Magento\Framework\View\Element\Template" name="b2b.marketplace.wholesale.banner" template="B2B_Marketplace::wholesale-banner.phtml" ifconfig="customer/b2b_wholesale/require_approval">
+                <arguments>
+                    <argument name="banner" xsi:type="object">B2B\Marketplace\ViewModel\WholesaleBanner</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

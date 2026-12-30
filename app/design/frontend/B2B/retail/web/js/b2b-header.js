@@ -10,7 +10,8 @@ define([
         var $root = $(element),
             $location = $root.find('.b2b-loc'),
             phone = window.matchMedia('(max-width: 767px)'),
-            customer = customerData.get('customer');
+            customer = customerData.get('customer'),
+            wishlist = customerData.get('wishlist');
 
         // On phones the location picker lives in the slide-out menu, under the Home link.
         function placeLocation() {
@@ -58,6 +59,13 @@ define([
             renderAddresses(data.b2b_addresses);
         }
 
+        // Magento sends the count as text: "1 item", "2 items" or nothing.
+        function renderWishCount(data) {
+            var count = parseInt(data && data.counter, 10) || 0;
+
+            $root.find('[data-b2b-wish-count]').text(count).prop('hidden', !count);
+        }
+
         // Bound on both, because the location picker can sit outside the header.
         $root.add($location).on('click', '[data-b2b-toggle]', function (event) {
             var $menu = $(this).closest('.b2b-menu'),
@@ -90,9 +98,19 @@ define([
             }
         });
 
+        // The browser keeps an old copy of the cart, so a product can sell out unnoticed: ask the server
+        // once per page, when the cart dropdown is opened for the first time.
+        $('[data-block="minicart"]').one('dropdowndialogopen', function () {
+            if ((customerData.get('cart')().items || []).length) {
+                customerData.reload(['cart'], false);
+            }
+        });
+
         placeLocation();
         phone.addEventListener('change', placeLocation);
         render(customer());
         customer.subscribe(render);
+        renderWishCount(wishlist());
+        wishlist.subscribe(renderWishCount);
     };
 });

@@ -1,0 +1,47 @@
+<?php
+/**
+ * One sorting list with the direction included, instead of Magento's list plus arrow.
+ * Based on Magento_Catalog::product/list/toolbar/sorter.phtml (2.4.6).
+ *
+ * @var \Magento\Catalog\Block\Product\ProductList\Toolbar $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Magento\Catalog\Model\Product\ProductList\Toolbar as ToolbarParams;
+
+$labels = [
+    'position' => ['asc' => __('Featured')],
+    'relevance' => ['desc' => __('Best match')],
+    'b2b_created_at' => ['desc' => __('Newest')],
+    'price' => ['asc' => __('Price: Low to High'), 'desc' => __('Price: High to Low')],
+    'name' => ['asc' => __('Name: A to Z'), 'desc' => __('Name: Z to A')],
+];
+$available = $block->getAvailableOrders();
+// Known options first, in the order above; then any other attribute the admin made sortable.
+$orders = array_intersect_key($labels, $available);
+foreach (array_diff_key($available, $labels) as $order => $label) {
+    $orders[$order] = ['asc' => __($label)];
+}
+$currentDirection = strtolower((string)$block->getCurrentDirection());
+?>
+<div class="toolbar-sorter sorter">
+    <label class="sorter-label" for="sorter"><?= $escaper->escapeHtml(__('Sort By')) ?></label>
+    <select id="sorter" class="sorter-options" data-mage-init='{"B2B_Marketplace/js/sort-select": {}}'>
+        <?php foreach ($orders as $order => $directions): ?>
+            <?php foreach ($directions as $direction => $label): ?>
+                <?php
+                $isCurrent = $block->isOrderCurrent($order)
+                    && (count($directions) === 1 || $direction === $currentDirection);
+                $url = $block->getPagerUrl([
+                    ToolbarParams::ORDER_PARAM_NAME => $order,
+                    ToolbarParams::DIRECTION_PARAM_NAME => $direction,
+                    ToolbarParams::PAGE_PARM_NAME => null,
+                ]);
+                ?>
+                <option value="<?= $escaper->escapeHtmlAttr($order . '-' . $direction) ?>"
+                        data-url="<?= $escaper->escapeUrl($url) ?>"
+                    <?= $isCurrent ? 'selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </select>
+</div>

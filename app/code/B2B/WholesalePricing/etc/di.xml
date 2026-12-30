@@ -6,4 +6,10 @@
     <type name="Magento\OfflineShipping\Model\Carrier\Flatrate">
         <plugin name="b2b_wholesale_pricing_free_shipping_label" type="B2B\WholesalePricing\Plugin\FreeShippingLabel"/>
     </type>
+    <type name="Magento\ProductAlert\Model\Mailing\Consumer">
+        <plugin name="b2b_wholesale_pricing_mark_alert_email" type="B2B\WholesalePricing\Plugin\MarkAlertEmailSending"/>
+    </type>
+    <type name="Magento\CatalogRule\Pricing\Price\CatalogRulePrice">
+        <plugin name="b2b_wholesale_pricing_alert_email_price" type="B2B\WholesalePricing\Plugin\WholesalePriceInAlertEmail"/>
+    </type>
 </config>

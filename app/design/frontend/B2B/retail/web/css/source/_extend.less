@@ -579,6 +579,7 @@
         background: @b2b-surface;
         border: 1px solid @b2b-border;
         border-radius: 12px;
+        box-sizing: border-box; // full height includes the padding, so the bottom is not cut off
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -680,6 +681,7 @@
         align-items: center;
         border-top: 1px solid @b2b-border;
         display: flex;
+        gap: 8px;
         justify-content: space-between;
         margin-top: auto;
         padding-top: 10px;
@@ -690,9 +692,9 @@
 
         s {
             color: #94a3b8;
+            display: block; // above the price, so long prices do not touch the cart button
             font-size: 12px;
             font-weight: 400;
-            margin-right: 4px;
         }
     }
 
@@ -2050,6 +2052,1242 @@
             input {
                 width: 100%;
             }
+        }
+    }
+}
+
+// ---- Marketplace (2026-12-29): category and search pages, module B2B_Marketplace ----
+// Shared by both websites. Phone layout is planned for later; here it only gets the basic card.
+.b2b-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+
+    &__item {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 999px;
+        color: @b2b-navy;
+        font-weight: 500;
+        padding: 7px 16px;
+
+        &:visited {
+            color: @b2b-navy;
+        }
+
+        &:hover {
+            border-color: @b2b-forest;
+            color: @b2b-forest;
+            text-decoration: none;
+        }
+
+        &--current,
+        &--current:visited,
+        &--current:hover {
+            background: @b2b-forest;
+            border-color: @b2b-forest;
+            color: #ffffff;
+        }
+    }
+}
+
+.page-products .b2b-mp,
+.b2b-recent .b2b-mp,
+.b2b-qv .b2b-mp {
+    .product-items > .product-item {
+        margin: 0;
+        padding: 0;
+        width: auto;
+    }
+
+    .product-item-info {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        box-sizing: border-box;
+        height: 100%;
+        padding: 14px;
+        width: 100%;
+
+        // Luma grows the card on hover; keep it still.
+        &:hover,
+        &.active {
+            border-color: @b2b-accent;
+            margin: 0;
+            padding: 14px;
+        }
+    }
+
+    .product-item-photo {
+        display: block;
+        padding: 0;
+        text-align: center;
+        width: auto;
+    }
+
+    .price-box {
+        margin: 0;
+    }
+
+    .special-price,
+    .old-price {
+        display: inline-block;
+        margin: 0;
+    }
+
+    .special-price .price-label,
+    .old-price .price-label {
+        .lib-visually-hidden();
+    }
+
+    .old-price .price {
+        color: @b2b-muted;
+        text-decoration: line-through;
+    }
+
+    .special-price .price,
+    .price-box > .price-container .price {
+        color: @b2b-navy;
+        font-size: 18px;
+    }
+
+    .tocart {
+        border-radius: 8px;
+        flex: 1;
+        min-height: 40px;
+    }
+}
+
+.b2b-mp {
+    .product-items {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &.products-list .product-items {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &.products-grid {
+        .product-item-info,
+        .product-item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-item-details {
+            flex: 1;
+        }
+
+        // Keep the quantity row at the bottom of every card in a row.
+        .b2b-mp__status {
+            margin-bottom: auto;
+        }
+    }
+
+    &.products-list .product-item-info {
+        display: flex;
+        gap: 24px;
+    }
+
+    &.products-list .product-item-details {
+        display: block;
+        flex: 1;
+    }
+
+    &.products-list .b2b-mp__form {
+        max-width: 300px;
+    }
+
+    &__media {
+        position: relative;
+    }
+
+    &__wish {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        z-index: 2; // the Luma image wrapper has z-index 1
+
+        .action.towishlist {
+            background: #ffffff;
+            border: 1px solid @b2b-border;
+            border-radius: 50%;
+            box-sizing: border-box;
+            display: block;
+            height: 36px;
+            width: 36px;
+
+            // Same heart as the header; Luma's icon font has no heart.
+            &:before {
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-4.8-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.9-8 10.7-8 10.7z'/%3E%3C/svg%3E") center / 20px no-repeat;
+                content: '';
+                display: block;
+                height: 100%;
+                margin: 0;
+                width: 100%;
+            }
+
+            &:hover {
+                border-color: @b2b-forest;
+            }
+
+            // In the customer's Wish List (class set by wishlist-toast.js).
+            &.is-added:before {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e11d48' stroke='%23e11d48' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-8-4.8-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.9-8 10.7-8 10.7z'/%3E%3C/svg%3E");
+            }
+
+            > span {
+                .lib-visually-hidden();
+            }
+        }
+    }
+
+    &__price {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        margin: 8px 0;
+    }
+
+    &__saving {
+        background: fade(@b2b-accent, 15%);
+        border-radius: 6px;
+        color: @b2b-forest;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 8px;
+    }
+
+    &__status {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    &__incart {
+        background: @b2b-forest;
+        border-radius: 6px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 8px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__stock {
+        color: @b2b-forest;
+        font-size: 13px;
+        font-weight: 600;
+
+        &--low {
+            color: #b45309;
+        }
+
+        &--out {
+            color: @b2b-muted;
+        }
+    }
+
+    &__form {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    input&__qty {
+        border-color: @b2b-border;
+        border-radius: 8px;
+        flex: 0 0 64px;
+        height: 40px;
+        text-align: center;
+        width: 64px;
+    }
+
+    &__note {
+        color: @b2b-muted;
+        display: block;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+}
+
+@media (min-width: 768px) {
+    .b2b-mp.products-grid .product-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .page-products .sidebar .block.filter {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        padding: 16px;
+
+        .filter-options-item:last-child {
+            border-bottom: 0;
+        }
+
+        .filter-options-title {
+            text-transform: none;
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    .b2b-mp.products-grid .product-items {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+// ---- Wide product lists: category and search pages (2026-12-30) ----
+// Only the product area gets wider. The header and the footer keep their 1280px.
+@media (min-width: 1300px) {
+    .page-products {
+        .page-main,
+        .breadcrumbs {
+            max-width: 1760px;
+        }
+
+        // The filter column keeps its old width, so the products get all the extra space.
+        .sidebar-main,
+        .sidebar-additional {
+            width: 258px;
+        }
+
+        .column.main {
+            width: ~"calc(100% - 258px)";
+        }
+    }
+}
+
+@media (min-width: 1600px) {
+    .page-products .b2b-mp.products-grid .product-items {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+// ---- Filters and "Sort By" stay visible while the products scroll (2026-12-30) ----
+@media (min-width: 768px) {
+    .page-products {
+        .sidebar-main {
+            position: sticky;
+            top: 16px;
+        }
+
+        // Taller than the window: the panel gets its own scrollbar.
+        .sidebar .block.filter {
+            max-height: ~"calc(100vh - 32px)";
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+
+        .toolbar-products {
+            background: #ffffff;
+            padding-bottom: 12px;
+            padding-top: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 3; // above the heart and the "Out of stock" label of the cards
+        }
+
+        // The bar with the page numbers under the products scrolls as before.
+        .products.wrapper ~ .toolbar-products {
+            position: static;
+        }
+    }
+}
+
+// ---- Product list that changes without a page reload (2026-12-30) ----
+.b2b-list {
+    outline: 0; // gets the focus from the script after a change
+
+    .products.wrapper {
+        transition: opacity .15s;
+    }
+
+    &.is-loading {
+        cursor: progress;
+
+        .products.wrapper,
+        .message.empty {
+            opacity: .4;
+            pointer-events: none;
+        }
+    }
+}
+
+// ---- Wishlist count in the header and the "added" message (2026-12-29) ----
+.b2b-heart {
+    position: relative;
+
+    .b2b-heart__count {
+        background: @b2b-forest;
+        border-radius: 999px;
+        box-sizing: border-box;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+        height: 18px;
+        line-height: 18px;
+        min-width: 18px;
+        padding: 0 5px;
+        position: absolute;
+        right: -8px;
+        text-align: center;
+        top: -6px;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
+
+.b2b-toast {
+    align-items: center;
+    background: #15803d;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .3);
+    box-sizing: border-box;
+    color: #ffffff;
+    display: flex;
+    font-size: 16px;
+    font-weight: 600;
+    gap: 12px;
+    max-width: calc(~'100vw - 32px');
+    opacity: 0;
+    padding: 16px 22px;
+    pointer-events: none;
+    position: fixed;
+    right: 16px;
+    top: 176px; // below the header, so the wishlist count stays visible
+    transform: translateY(-12px);
+    transition: opacity .2s, transform .2s;
+    visibility: hidden;
+    z-index: 1000;
+
+    &:before {
+        background: #ffffff;
+        border-radius: 50%;
+        color: #15803d;
+        content: '\2713';
+        flex: 0 0 24px;
+        height: 24px;
+        line-height: 24px;
+        text-align: center;
+    }
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+    }
+
+    &--error {
+        background: #b91c1c;
+
+        &:before {
+            color: #b91c1c;
+            content: '!';
+        }
+    }
+}
+
+// ---- Min / Max price boxes in the filter column (2026-12-29) ----
+.b2b-price {
+    padding: 10px;
+
+    &__title {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    &__row {
+        display: flex;
+        gap: 8px;
+    }
+
+    &__box {
+        align-items: center;
+        border: 1px solid @b2b-border;
+        border-radius: 8px;
+        color: @b2b-muted;
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        padding-left: 8px;
+
+        &:focus-within {
+            border-color: @b2b-forest;
+        }
+
+        input[type='number'] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            height: 38px;
+            min-width: 0;
+            padding: 0 6px;
+            width: 100%;
+
+            &::-webkit-inner-spin-button,
+            &::-webkit-outer-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+        }
+    }
+
+    &__apply {
+        margin-top: 10px;
+        width: 100%;
+    }
+}
+
+// Phones: the boxes open together with the other filters ("Shop By").
+@media (max-width: 767px) {
+    .filter:not(.active) .b2b-price {
+        display: none;
+    }
+}
+
+// ---- Checkboxes for filters with several choices, e.g. Brand (2026-12-29) ----
+.b2b-check {
+    position: relative;
+
+    // Stronger than Luma's own link spacing in the filter column.
+    .filter-options .filter-options-content & {
+        margin-left: 0;
+        padding-left: 26px;
+    }
+
+    &:before {
+        border: 1px solid @b2b-muted;
+        border-radius: 4px;
+        box-sizing: border-box;
+        content: '';
+        height: 18px;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 18px;
+    }
+
+    &:hover:before {
+        border-color: @b2b-forest;
+    }
+
+    &--on {
+        font-weight: 600;
+
+        &:before {
+            background: @b2b-forest;
+            border-color: @b2b-forest;
+        }
+
+        &:after {
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            content: '';
+            height: 9px;
+            left: 6px;
+            position: absolute;
+            top: 3px;
+            transform: rotate(45deg);
+            width: 4px;
+        }
+    }
+
+    // An option without products: visible, but it cannot be ticked.
+    &--off {
+        cursor: default;
+        display: block;
+        opacity: .45;
+
+        &:hover:before {
+            border-color: @b2b-muted;
+        }
+    }
+
+    &__hint {
+        .lib-visually-hidden();
+    }
+}
+
+// ---- Phones only: product cards and the "Shop By" panel (2026-12-29) ----
+@media (max-width: 767px) {
+    // Compact cards. The button moves under the quantity box only when the card is too narrow for both.
+    .page-products .b2b-mp.products-grid,
+    .b2b-recent .b2b-mp.products-grid {
+        .product-items {
+            gap: 10px;
+        }
+
+        .product-item-info,
+        .product-item-info:hover,
+        .product-item-info.active {
+            padding: 10px;
+        }
+
+        .b2b-mp__form {
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .b2b-mp__qty {
+            flex: 1 0 42px;
+            padding: 0 4px;
+            width: 42px;
+        }
+
+        .tocart {
+            flex: 999 0 auto;
+            font-size: 13px;
+            padding: 0 8px;
+        }
+
+        .b2b-mp__price {
+            gap: 2px 8px;
+            margin: 4px 0;
+        }
+
+        .b2b-mp__note {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+    }
+
+    // Luma puts only the option lists in the full-screen panel and hides the rest behind it.
+    // Make the whole filter content the panel, so the price boxes are inside too.
+    .page-products .block.filter.active {
+        .filter-title {
+            z-index: 11;
+        }
+
+        .filter-content {
+            background: #ffffff;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            position: fixed;
+            right: 0;
+            top: 50px;
+            z-index: 10;
+        }
+
+        // Same height as the title bar, so it does not cover the price boxes.
+        .filter-subtitle {
+            border-bottom: 0;
+            box-sizing: border-box;
+            height: 48px;
+        }
+
+        .filter-options {
+            overflow: visible;
+            position: static;
+        }
+
+        .filter-current {
+            margin: 0;
+        }
+
+        .filter-actions {
+            margin-left: 0;
+            margin-right: 0;
+        }
+    }
+}
+
+// ---- Quick filter chips and sold-out cards (2026-12-29) ----
+.b2b-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+
+    &__item {
+        background: @b2b-surface;
+        border: 1px dashed @b2b-accent;
+        border-radius: 999px;
+        color: @b2b-forest;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 14px;
+
+        &:visited {
+            color: @b2b-forest;
+        }
+
+        &:hover {
+            border-style: solid;
+            color: @b2b-forest;
+            text-decoration: none;
+        }
+
+        &--on,
+        &--on:visited,
+        &--on:hover {
+            background: @b2b-forest;
+            border-color: @b2b-forest;
+            border-style: solid;
+            color: #ffffff;
+        }
+
+        &--on:after {
+            content: '\2715';
+            font-size: 11px;
+            margin-left: 6px;
+        }
+    }
+}
+
+// Sold-out products stay visible but pale; the heart and "Notify me" still work.
+.b2b-mp__item--out {
+    .product-item-photo,
+    .b2b-mp__price,
+    .product-reviews-summary {
+        opacity: .45;
+    }
+
+    .product-item-photo {
+        filter: grayscale(1);
+    }
+
+    .product-item-link {
+        color: @b2b-muted;
+    }
+}
+
+.b2b-mp__status .b2b-mp__incart--out {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.b2b-mp__form .b2b-mp__notify {
+    background: #ffffff;
+    border: 1px solid @b2b-forest;
+    border-radius: 8px;
+    color: @b2b-forest;
+    flex: 1;
+    font-weight: 600;
+    min-height: 40px;
+
+    &:hover {
+        background: @b2b-surface;
+        border-color: @b2b-forest-dark;
+        color: @b2b-forest-dark;
+    }
+
+    &.is-waiting {
+        background: fade(@b2b-accent, 15%);
+    }
+}
+
+.b2b-check__stars {
+    color: #ff5501; // same orange as Luma's review stars
+    letter-spacing: 1px;
+
+    i {
+        color: @b2b-border;
+        font-style: normal;
+    }
+}
+
+// Wish List page: sold-out products look like the sold-out cards.
+.products-grid.wishlist .product-item-info:has(.stock.unavailable) {
+    .product-item-photo {
+        position: relative;
+
+        &:after {
+            background: fade(#ffffff, 92%);
+            border-radius: 6px;
+            color: #b91c1c;
+            content: 'Out of stock';
+            font-size: 13px;
+            font-weight: 700;
+            left: 50%;
+            padding: 6px 14px;
+            position: absolute;
+            text-transform: uppercase;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            z-index: 2;
+        }
+    }
+
+    .product-image-photo {
+        filter: grayscale(1);
+    }
+
+    .product-image-photo,
+    .price-box,
+    .product-reviews-summary {
+        opacity: .45;
+    }
+}
+
+// Cart dropdown: a sold-out product (class from Magento_Checkout/web/template/minicart/item/default.html).
+// The message, the edit and the delete icon stay clear. The photo is 75px wide, so the label uses two lines.
+.minicart-items .b2b-minicart-soldout {
+    .product-item-photo {
+        position: relative;
+
+        &:after {
+            background: fade(#ffffff, 92%);
+            border-radius: 6px;
+            color: #b91c1c;
+            content: 'Out of stock';
+            font-size: 9px;
+            font-weight: 700;
+            left: 50%;
+            line-height: 1.2;
+            padding: 3px 5px;
+            position: absolute;
+            text-align: center;
+            text-transform: uppercase;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+    }
+
+    .product-image-photo {
+        filter: grayscale(1);
+    }
+
+    .product-image-photo,
+    .product-item-pricing {
+        opacity: .45;
+    }
+
+    .product-item-name a {
+        color: @b2b-muted;
+    }
+}
+
+// Cart: a sold-out row (marked by B2B_Marketplace::cart/sold-out-label.phtml) looks like the sold-out cards.
+// The error message, "Move to Wishlist" and the delete icon stay clear.
+.b2b-cart-soldout {
+    display: none;
+}
+
+.cart.table-wrapper .item-info:has(.b2b-cart-soldout) {
+    .product-image-container {
+        position: relative;
+
+        &:after {
+            background: fade(#ffffff, 92%);
+            border-radius: 6px;
+            color: #b91c1c;
+            content: 'Out of stock';
+            font-size: 12px;
+            font-weight: 700;
+            left: 50%;
+            padding: 5px 10px;
+            position: absolute;
+            text-transform: uppercase;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            z-index: 2;
+        }
+    }
+
+    .product-image-photo {
+        filter: grayscale(1);
+    }
+
+    .product-image-photo,
+    .col.price,
+    .col.qty,
+    .col.subtotal {
+        opacity: .45;
+    }
+
+    .product-item-name a {
+        color: @b2b-muted;
+    }
+}
+
+.b2b-mp__soldout {
+    background: fade(#ffffff, 92%);
+    border-radius: 6px;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 700;
+    left: 50%;
+    padding: 6px 14px;
+    pointer-events: none;
+    position: absolute;
+    text-transform: uppercase;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.b2b-mp__form .b2b-mp__soldout-button {
+    background: @b2b-border;
+    border-color: @b2b-border;
+    border-radius: 8px;
+    color: @b2b-muted;
+    cursor: not-allowed;
+    flex: 1;
+    min-height: 40px;
+    opacity: 1;
+}
+
+// Phones: one row of chips that scrolls sideways.
+@media (max-width: 767px) {
+    .b2b-quick {
+        flex-wrap: nowrap;
+        margin-bottom: 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        &__item {
+            flex: 0 0 auto;
+        }
+    }
+
+    .b2b-mp__soldout {
+        font-size: 11px;
+        padding: 5px 10px;
+    }
+
+    // The Wish List photo is only 80px wide on phones.
+    .products-grid.wishlist .product-item-info:has(.stock.unavailable) .product-item-photo:after {
+        font-size: 9px;
+        padding: 3px 5px;
+    }
+
+    // The cart photo is 65px wide, so the label uses two lines.
+    .cart.table-wrapper .item-info:has(.b2b-cart-soldout) .product-image-container:after {
+        font-size: 9px;
+        line-height: 1.2;
+        padding: 3px 5px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .b2b-mp__form .b2b-mp__notify {
+        font-size: 13px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+}
+
+// ---- "Recently viewed" row on product pages and All Products (2026-12-30) ----
+// The cards are the ones of the product list; only the grid becomes one row that scrolls sideways.
+.b2b-recent {
+    clear: both;
+    margin: 40px 0 30px;
+
+    &__body {
+        position: relative;
+    }
+
+    .products.wrapper {
+        margin: 0;
+    }
+
+    .b2b-mp.products-grid .product-items {
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        margin: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 0;
+        position: relative; // keeps the hidden price labels inside, or the page scrolls sideways
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .product-item {
+        scroll-snap-align: start;
+    }
+
+    // Same arrows as the Featured Products slider.
+    &__nav {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 50%;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+        font-size: 22px;
+        height: 36px;
+        line-height: 1;
+        margin-top: -18px;
+        padding: 0;
+        position: absolute;
+        top: 50%;
+        width: 36px;
+        z-index: 3; // above the heart of the cards
+
+        &--prev {
+            left: -12px;
+        }
+
+        &--next {
+            right: -12px;
+        }
+
+        &[hidden],
+        &[disabled] {
+            display: none;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    // Two cards and a part of the third, so people see that the row scrolls.
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 20px) / 2.25)";
+    }
+}
+
+@media (min-width: 768px) {
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 40px) / 3)";
+    }
+}
+
+@media (min-width: 1200px) {
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 60px) / 4)";
+    }
+}
+
+@media (min-width: 1600px) {
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 80px) / 5)";
+    }
+}
+
+// ---- "Quick view" button and popup (2026-12-30) ----
+.b2b-mp .b2b-mp__quick {
+    background: #ffffff;
+    border: 1px solid @b2b-forest;
+    border-radius: 999px;
+    bottom: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .15);
+    color: @b2b-forest;
+    font-size: 14px;
+    font-weight: 600;
+    left: 50%;
+    line-height: 1.2;
+    padding: 10px 20px;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 2; // above the photo
+
+    &:hover,
+    &:focus {
+        background: @b2b-forest;
+        color: #ffffff;
+    }
+
+    &.is-loading {
+        cursor: progress;
+        opacity: .6;
+    }
+}
+
+// The product is drawn by the list template; the popup only makes it bigger and removes the card border.
+.b2b-qv .b2b-mp.products-list {
+    margin: 0;
+
+    .product-items {
+        margin: 0;
+    }
+
+    // Luma draws list items as a table, which gets wider than the popup.
+    .product-item {
+        display: block;
+    }
+
+    .b2b-mp__media {
+        min-width: 0; // the photo shrinks to the popup
+    }
+
+    .product-item-info,
+    .product-item-info:hover,
+    .product-item-info.active {
+        align-items: flex-start;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .product-item-photo {
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .product-image-container {
+        max-width: 100%;
+    }
+
+    .product-item-details {
+        min-width: 0;
+        width: auto;
+    }
+
+    .product-item-name {
+        display: block;
+        margin: 0 0 6px;
+    }
+
+    .product-item-link {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .special-price .price,
+    .price-box > .price-container .price {
+        font-size: 26px;
+    }
+
+    .product-item-description {
+        border-top: 1px solid @b2b-border;
+        margin: 14px 0;
+        padding-top: 14px;
+    }
+
+    .b2b-mp__form {
+        max-width: none;
+    }
+}
+
+.b2b-qv__link,
+.b2b-qv__link:visited {
+    color: @b2b-forest;
+    display: inline-block;
+    font-weight: 700;
+    margin-top: 18px;
+    text-decoration: underline;
+}
+
+// Options are chosen on the product page.
+.b2b-qv--options .b2b-mp__form,
+.b2b-qv--options .b2b-mp__note {
+    display: none;
+}
+
+.b2b-qv-modal {
+    .modal-header {
+        padding: 0;
+    }
+
+    .action-close {
+        z-index: 3;
+    }
+}
+
+// With a mouse the button appears on the card under the pointer. Touch screens always show it.
+@media (min-width: 768px) and (hover: hover) {
+    .b2b-mp .b2b-mp__quick {
+        opacity: 0;
+        transition: opacity .15s;
+
+        &:focus {
+            opacity: 1;
+        }
+    }
+
+    .b2b-mp .product-item-info:hover .b2b-mp__quick {
+        opacity: 1;
+    }
+}
+
+@media (min-width: 768px) {
+    .b2b-qv-modal .modal-inner-wrap {
+        border-radius: 14px;
+        max-width: 900px;
+        width: 92%;
+    }
+
+    .b2b-qv-modal .modal-content {
+        padding: 32px;
+    }
+
+    .b2b-qv .b2b-mp.products-list {
+        .product-item-info,
+        .product-item-info:hover,
+        .product-item-info.active {
+            gap: 32px;
+        }
+
+        .b2b-mp__media {
+            flex: 0 0 ~"calc(50% - 16px)";
+        }
+
+        .product-item-details {
+            padding-right: 16px; // free space for the close button
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .b2b-mp .b2b-mp__quick {
+        bottom: 6px;
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    // Almost full screen, from the bottom.
+    .b2b-qv-modal .modal-inner-wrap {
+        border-radius: 16px 16px 0 0;
+        box-sizing: border-box;
+        margin: 36px 0 0;
+        min-height: ~"calc(100% - 36px)";
+        width: 100%;
+    }
+
+    .b2b-qv-modal .modal-content {
+        padding: 50px 16px 24px;
+    }
+
+    .b2b-qv .b2b-mp.products-list {
+        .product-item-info {
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .b2b-mp__media,
+        .product-item-details {
+            width: 100%;
+        }
+
+        .b2b-mp__media {
+            margin: 0 auto;
+            max-width: 300px;
+        }
+
+        .product-item-link {
+            font-size: 20px;
         }
     }
 }

@@ -1,0 +1,19 @@
+<?php
+/**
+ * @var \B2B\HomeWidgets\Block\Widget\CategoryTiles $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$categories = $block->getCategories();
+if (!$categories) {
+    return;
+}
+$currentId = $block->getData('current_category')->getId();
+?>
+<nav class="b2b-chips" aria-label="<?= $escaper->escapeHtmlAttr(__('Product categories')) ?>">
+    <?php foreach ($categories as $category): ?>
+        <?php $isCurrent = (int)$category->getId() === $currentId; ?>
+        <a class="b2b-chips__item<?= $isCurrent ? ' b2b-chips__item--current' : '' ?>"
+           href="<?= $escaper->escapeUrl($category->getUrl()) ?>"
+            <?= $isCurrent ? 'aria-current="page"' : '' ?>><?= $escaper->escapeHtml($category->getName()) ?></a>
+    <?php endforeach; ?>
+</nav>

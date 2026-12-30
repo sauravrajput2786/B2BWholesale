@@ -1,0 +1,20 @@
+<?php
+/**
+ * "Quick view" popup. The product itself is drawn by product/list.phtml.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Magento\Catalog\Model\Product|null $product */
+$product = $block->getData('product');
+if (!$product) {
+    return;
+}
+// Size, colour and other options are chosen on the product page.
+$hasOptions = !in_array($product->getTypeId(), ['simple', 'virtual'], true) || (int)$product->getData('required_options');
+?>
+<div class="b2b-qv<?= $hasOptions ? ' b2b-qv--options' : '' ?>">
+    <?= $block->getChildHtml('list') ?>
+    <a class="b2b-qv__link" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"><?= $escaper->escapeHtml(__('View full details')) ?></a>
+</div>

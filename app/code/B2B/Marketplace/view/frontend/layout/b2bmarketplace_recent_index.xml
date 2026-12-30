@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- Answer for recently-viewed.js: only the product cards, with the same template as the product list. -->
+<layout xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <block class="Magento\Framework\Pricing\Render" name="product.price.render.default">
+        <arguments>
+            <argument name="price_render_handle" xsi:type="string">catalog_product_prices</argument>
+            <argument name="use_link_for_as_low_as" xsi:type="boolean">true</argument>
+        </arguments>
+    </block>
+    <block class="Magento\Framework\View\Element\FormKey" name="formkey"/>
+    <container name="root">
+        <block class="Magento\Catalog\Block\Product\ListProduct" name="b2b.marketplace.recent.list" template="B2B_Marketplace::product/list.phtml">
+            <arguments>
+                <argument name="mode" xsi:type="string">grid</argument>
+                <argument name="card" xsi:type="object">B2B\Marketplace\ViewModel\ProductCard</argument>
+                <argument name="viewModel" xsi:type="object">Magento\Catalog\ViewModel\Product\OptionsData</argument>
+            </arguments>
+            <block class="Magento\Framework\View\Element\RendererList" name="b2b.marketplace.recent.details.renderers" as="details.renderers">
+                <block class="Magento\Framework\View\Element\Template" name="b2b.marketplace.recent.details.renderers.default" as="default"/>
+            </block>
+            <block class="Magento\Catalog\Block\Product\ProductList\Item\Container" name="b2b.marketplace.recent.addto" as="addto">
+                <block class="Magento\Wishlist\Block\Catalog\Product\ProductList\Item\AddTo\Wishlist"
+                       name="b2b.marketplace.recent.addto.wishlist" as="wishlist"
+                       template="Magento_Wishlist::catalog/product/list/addto/wishlist.phtml"/>
+            </block>
+        </block>
+    </container>
+</layout>

@@ -8,7 +8,7 @@ Goals:
 - Deliver a working B2B and retail store.
 - Practise Magento development: multi-website scope, custom modules, service contracts, plugins and observers, UI components, REST and GraphQL, cron jobs and message queues.
 
-**Out of scope for v1:** ERP integration, marketplace features, mobile app.
+**Out of scope for v1:** ERP integration, multi-vendor marketplace (outside sellers), mobile app. The "Marketplace" in FR-12 is our own All Products page.
 
 **In scope (added):** multi-warehouse inventory using Magento MSI (see FR-6).
 
@@ -134,6 +134,34 @@ Rules:
 2. GraphQL (optional) for the customer's quote list and approval status.
 3. All endpoints have ACL, and customer endpoints check ownership.
 
+### FR-12 Marketplace (All Products page): `Marketplace`
+The Marketplace is the existing All Products page, improved on both websites, together with the category and search pages. There is no separate `/marketplace` page. (Added 2026-12-29.)
+
+1. Grid and list view with category chips. Guests can look; buying needs an account (Wholesale: an approved one).
+2. Each card shows the stock label, a quantity box (Retail starts at 1, Wholesale at the minimum quantity), Add to Cart with a "✓ N in cart" label, and a Wish List heart. No Compare.
+3. Wholesale cards show the wholesale price, the struck-out retail price and the saving.
+4. Sorting: Featured / Best match, price up and down, name A–Z and Z–A.
+5. Price filter with Min and Max boxes, both included in the range. Each website uses its own prices.
+6. Brand filter with checkboxes; several brands at once. Other list-type attributes work the same way.
+7. On phones: compact cards, and all filters inside the "Shop By" panel.
+   Done — 2026-12-29: points 1 to 7, both websites. Brand and price filters also tested by the user as a signed-in wholesale customer.
+8. Stock filter: show only products that are in stock. Sold-out products stay visible but pale.
+   Done — 2026-12-29: filter and sold-out cards, both websites.
+9. Quick filter chips above the products: In stock, New, On offer, Best seller, Top rated. A chip without products is hidden.
+   Done — 2026-12-29: On offer is for Retail only. Best seller shows after Reports > Refresh Statistics and a Catalog Search reindex. "Top rated" (4 stars and up) tested on both sites.
+10. "Newest" sorting and a rating filter.
+   Done — 2026-12-29: both websites.
+11. Recently viewed products and Quick view.
+    Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
+    Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in buttons and a real sold-out product still to be checked by the user.
+12. Back in stock email for sold-out products: a "Notify me" button on the card, for signed-in customers. Uses Magento's own stock alert, sent once a day. The Wish List heart also works on sold-out products.
+   Button, heart, Wish List page and cart messages: Done — 2026-12-29, tested by the user on Wholesale. The email itself is not tested yet.
+   Sold-out rows in the cart are pale too, and the Featured Products slider shows only in-stock products (2026-12-29).
+13. Spec filters such as RAM and storage. Needs product attributes and values in admin. Done — 2026-12-30: RAM (`ram_size`) and Storage (`storage_capacity`), made in admin, no code; tested as a guest on both sites.
+14. Wholesale free shipping with its own rule and amount (see FR-9). Done — 2026-12-30: free from ₹10,000; only products with 10 or more pieces count, all of them added together.
+15. Bulk Search link to the bulk order page (FR-4). Comes with `BulkOrder`.
+16. Points 8 to 15 must also work on phones and tablets.
+
 ## 5. Non-functional requirements
 - **Performance:** Full Page Cache stays on. Personalised prices load through customer-data sections or AJAX. No model loads inside loops.
 - **Security:** Form keys on POST actions, ACL on admin controllers, input validation, escaped output, no IDOR, and no personal data in logs.
@@ -148,6 +176,7 @@ Rules:
 |---|---|
 | `WholesaleCustomer` | Customer |
 | `WholesalePricing` | Catalog, `WholesaleCustomer` |
+| `Marketplace` | Catalog, CatalogSearch, Wishlist, Inventory, `HomeWidgets`, `WholesaleCustomer`, `WholesalePricing` |
 | `BulkOrder` | Checkout, `WholesaleCustomer` |
 | `QuoteManagement` | Quote, `WholesalePricing`, `WholesaleCustomer` |
 | `StockAlert` | Inventory |

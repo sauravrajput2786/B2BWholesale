@@ -67,6 +67,7 @@ Order rule: build backend logic first, frontend screens last. Backend does not w
 - [x] E5. Home page customer reviews slider, review auto-approve and customer profile photo (added 2026-12-23)
   Done — 2026-12-23: customer reviews on both sites, tested. Module `B2B_ReviewAutoApprove` (logged-in customers only; 5-star = auto-approved, other stars stay Pending), widget "B2B Customer Reviews" (dark section, continuous slider, per store view, registered customers only, photo or initial, Verified Buyer / Verified Customer tag), simple review form, customer attribute `profile_photo` (admin + My Account upload, served by `b2bphoto/view/index/id/<id>`). Photos must be JPG/PNG under 2 MB (server limit). Default customer group on Retail = Retailer (set in admin).
 - [ ] E6. Shop / marketplace page for Retail and Wholesale (filters, search and Bulk Search, sort, quick filters, grid and list view, quantity box with minimum quantity). Design discussion in progress, see `docs/SHOP_MARKETPLACE_DISCUSSION.md` (added 2026-12-23)
+  - 2026-12-29: decided to improve the existing All Products page on both sites. Done — 2026-12-29: module `B2B_Marketplace` tested by the user on both sites (desktop). Bulk Search comes with Step D; quick filters and mobile later. Bulk Order (Step D) comes after it.
 /home/elsner/Magento/B2BWholesale/generated/code/Symfony
 Updating modules:
 The "config.php" deployment config file isn't writable.
@@ -84,9 +85,21 @@ Payment and shipping per website, REST and GraphQL with ACL. Not started.
 Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 
 ## Later (do not forget)
+- "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
+- [ ] Coding standard: `md5()` in `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 (found 2026-12-29).
+- [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
+  - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter.
+    Done — 2026-12-29: both sites; sold-out products are shown pale.
+  - Stage 2: Recently viewed, Quick view.
+    Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
+    Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in buttons and a real sold-out product still to be checked by the user.
+  - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Done — 2026-12-30: email tested on both sites.
+  - Stage 4 (admin work): spec filters RAM and Storage (Done — 2026-12-30: tested as a guest on both sites); Wholesale free shipping rule (Done — 2026-12-30: free from ₹10,000, only products with 10 or more pieces count).
+  - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
-- [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+- [x] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+  Done — 2026-12-30: ₹525 shows.
 - [x] Finish the Docker checks: customer login, one order, email, admin.
   Done — 2026-12-29: pages, images, search, login, one order, email and admin all work in Docker (tested by the user).
 - [x] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).

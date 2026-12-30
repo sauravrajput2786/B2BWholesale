@@ -1,0 +1,19 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+$config = [
+    'url' => $block->getData('banner')->getAllProductsUrl(),
+    'label' => (string)__('WELCOME BACK'),
+    'heading' => (string)__('Your wholesale prices are ready'),
+    'text' => (string)__('Buy 10 or more of the same product and save 30%.'),
+    'button' => (string)__('Shop Now'),
+];
+?>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "B2B_Marketplace/js/wholesale-banner": <?= /* @noEscape */ json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>
+    }
+}
+</script>

@@ -1,0 +1,164 @@
+<?php
+/**
+ * Marketplace product list. Based on Magento_Catalog::product/list.phtml (2.4.6): compare it after a Magento upgrade.
+ *
+ * @var \Magento\Catalog\Block\Product\ListProduct $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Magento\Framework\App\Action\Action;
+
+$products = $block->getLoadedProductCollection();
+/** @var \Magento\Catalog\Helper\Output $output */
+$output = $block->getData('outputHelper');
+/** @var \B2B\Marketplace\ViewModel\ProductCard $card */
+$card = $block->getData('card');
+?>
+<?php // This part is replaced without a page reload when a filter, the sorting or the page changes. ?>
+<div class="b2b-list" data-role="b2b-list" tabindex="-1" data-mage-init='{"B2B_Marketplace/js/ajax-list": {}}'>
+<?php if (!$products->count()): ?>
+    <div class="message info empty">
+        <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
+    </div>
+<?php else: ?>
+    <?= $block->getToolbarHtml() ?>
+    <?= $block->getAdditionalHtml() ?>
+    <?php
+    $isGrid = $block->getMode() === 'grid';
+    $viewMode = $isGrid ? 'grid' : 'list';
+    // The "Quick view" popup shows one product with this template in list mode.
+    $isQuickView = (bool)$block->getData('is_quick_view');
+    $imageArea = $isGrid ? 'category_page_grid' : 'category_page_list';
+    if ($isQuickView) {
+        $imageArea = 'product_page_image_medium';
+    }
+    $isWholesale = $card->isWholesale();
+    $startQty = $card->getStartQty();
+    $lowStockIds = $card->getLowStockIds($products);
+    $canNotify = $card->canNotify();
+    ?>
+    <div class="products wrapper <?= /* @noEscape */ $viewMode ?> products-<?= /* @noEscape */ $viewMode ?> b2b-mp"
+         data-mage-init='{"B2B_Marketplace/js/add-to-cart-guard": {}, "B2B_Marketplace/js/wishlist-toast": {}, "B2B_Marketplace/js/cart-feedback": {}, "B2B_Marketplace/js/notify-me": {}, "B2B_Marketplace/js/quick-view": {}}'
+         data-quick-view-url="<?= $escaper->escapeUrl($block->getUrl('b2bmarketplace/product/quickview')) ?>"
+         data-notify-url="<?= $escaper->escapeUrl($block->getUrl('b2bmarketplace/alert/toggle')) ?>"
+         data-login-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>"
+         data-register-url="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>">
+        <ol class="products list items product-items">
+            <?php /** @var \Magento\Catalog\Model\Product $product */ ?>
+            <?php foreach ($products as $product): ?>
+                <?php
+                $productId = (int)$product->getId();
+                $saving = $isWholesale ? $card->getSavingPercent($product) : 0;
+                $addToBlock = $block->getChildBlock('addto');
+                $isSaleable = $product->isSaleable();
+                ?>
+                <li class="item product product-item<?= $isSaleable ? '' : ' b2b-mp__item--out' ?>">
+                    <div class="product-item-info" id="product-item-info_<?= (int)$productId ?>"
+                         data-container="product-<?= /* @noEscape */ $viewMode ?>">
+                        <div class="b2b-mp__media">
+                            <a href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"
+                               class="product photo product-item-photo" tabindex="-1">
+                                <?= $block->getImage($product, $imageArea)->toHtml() ?>
+                            </a>
+                            <?php if (!$isSaleable): ?>
+                                <span class="b2b-mp__soldout"><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                            <?php endif; ?>
+                            <?php if (!$isQuickView): ?>
+                                <button type="button" class="b2b-mp__quick" data-role="quick-view"
+                                        data-product-id="<?= (int)$productId ?>"
+                                        aria-label="<?= $escaper->escapeHtmlAttr(__('Quick view of %1', $product->getName())) ?>">
+                                    <?= $escaper->escapeHtml(__('Quick view')) ?>
+                                </button>
+                            <?php endif; ?>
+                            <?php if ($addToBlock): ?>
+                                <div class="b2b-mp__wish" data-role="add-to-links">
+                                    <?= $addToBlock->setProduct($product)->getChildHtml() ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="product details product-item-details">
+                            <strong class="product name product-item-name">
+                                <a class="product-item-link"
+                                   href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                                    <?= /* @noEscape */ $output->productAttribute($product, $product->getName(), 'name') ?>
+                                </a>
+                            </strong>
+                            <?= $block->getReviewsSummaryHtml($product, ReviewRendererInterface::SHORT_VIEW) ?>
+                            <?php if (!$isGrid): ?>
+                                <div class="product description product-item-description">
+                                    <?= /* @noEscape */ $output->productAttribute(
+                                        $product,
+                                        $product->getShortDescription(),
+                                        'short_description'
+                                    ) ?>
+                                </div>
+                            <?php endif; ?>
+                            <div class="b2b-mp__price">
+                                <?= /* @noEscape */ $block->getProductPrice($product) ?>
+                                <?php if ($saving > 0): ?>
+                                    <span class="b2b-mp__saving"><?= $escaper->escapeHtml(__('You save %1%', $saving)) ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <?= $block->getProductDetailsHtml($product) ?>
+                            <div class="b2b-mp__status">
+                                <?php if (!$isSaleable): ?>
+                                    <span class="b2b-mp__stock b2b-mp__stock--out"><?= $escaper->escapeHtml(__('Currently unavailable')) ?></span>
+                                <?php elseif (isset($lowStockIds[$productId])): ?>
+                                    <span class="b2b-mp__stock b2b-mp__stock--low"><?= $escaper->escapeHtml(__('Low stock')) ?></span>
+                                <?php else: ?>
+                                    <span class="b2b-mp__stock"><?= $escaper->escapeHtml(__('In stock')) ?></span>
+                                <?php endif; ?>
+                                <span class="b2b-mp__incart" data-b2b-in-cart="<?= (int)$productId ?>" hidden></span>
+                            </div>
+                            <?php if ($isSaleable): ?>
+                                <?php $postParams = $block->getAddToCartPostParams($product); ?>
+                                <form class="b2b-mp__form" data-role="tocart-form" method="post"
+                                      data-product-sku="<?= $escaper->escapeHtmlAttr($product->getSku()) ?>"
+                                      action="<?= $escaper->escapeUrl($postParams['action']) ?>"
+                                      data-mage-init='{"catalogAddToCart": {}}'>
+                                    <?php foreach ($block->getData('viewModel')->getOptionsData($product) as $option): ?>
+                                        <input type="hidden" name="<?= $escaper->escapeHtmlAttr($option['name']) ?>"
+                                               value="<?= $escaper->escapeHtmlAttr($option['value']) ?>">
+                                    <?php endforeach; ?>
+                                    <input type="hidden" name="product" value="<?= (int)$postParams['data']['product'] ?>">
+                                    <input type="hidden" name="<?= $escaper->escapeHtmlAttr(Action::PARAM_NAME_URL_ENCODED) ?>"
+                                           value="<?= $escaper->escapeHtmlAttr($postParams['data'][Action::PARAM_NAME_URL_ENCODED]) ?>">
+                                    <?= $block->getBlockHtml('formkey') ?>
+                                    <input class="b2b-mp__qty" type="number" name="qty" min="1" step="1" required
+                                           value="<?= (int)$startQty ?>"
+                                           aria-label="<?= $escaper->escapeHtmlAttr(__('Quantity')) ?>">
+                                    <button type="submit" class="action tocart primary" disabled
+                                            title="<?= $escaper->escapeHtmlAttr(__('Add to Cart')) ?>">
+                                        <span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span>
+                                    </button>
+                                </form>
+                                <?php if ($startQty > 1): ?>
+                                    <small class="b2b-mp__note"><?= $escaper->escapeHtml(__('Min. %1 for wholesale price', $startQty)) ?></small>
+                                <?php endif; ?>
+                            <?php else: ?>
+                                <div class="b2b-mp__form">
+                                    <?php if ($canNotify): ?>
+                                        <button type="button" class="action b2b-mp__notify" data-role="notify-me"
+                                                data-product-id="<?= (int)$productId ?>" disabled>
+                                            <span><?= $escaper->escapeHtml(__('Notify me')) ?></span>
+                                        </button>
+                                    <?php else: ?>
+                                        <button type="button" class="action primary b2b-mp__soldout-button" disabled>
+                                            <span><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+    <?php // The "Recently viewed" row has no toolbar. ?>
+    <?php if ($block->getChildBlock('toolbar')): ?>
+        <?= $block->getChildBlock('toolbar')->setIsBottom(true)->toHtml() ?>
+    <?php endif; ?>
+<?php endif; ?>
+</div>

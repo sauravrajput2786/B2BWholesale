@@ -349,9 +349,10 @@ return [
         'Magento_WishlistGraphQl' => 1,
         'Magento_WishlistSampleData' => 1,
         'B2B_HomeWidgets' => 1,
-        'B2B_ReviewAutoApprove' => 1,
         'B2B_WholesaleCustomer' => 1,
+        'B2B_ReviewAutoApprove' => 1,
         'B2B_WholesalePricing' => 1,
+        'B2B_Marketplace' => 1,
         'PayPal_Braintree' => 1,
         'PayPal_BraintreeGraphQl' => 1,
         'Temando_ShippingRemover' => 1

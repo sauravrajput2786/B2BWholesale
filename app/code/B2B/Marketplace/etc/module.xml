@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="B2B_Marketplace">
+        <sequence>
+            <module name="Magento_Catalog"/>
+            <module name="Magento_CatalogSearch"/>
+            <module name="Magento_Elasticsearch"/>
+            <module name="Magento_Wishlist"/>
+            <module name="Magento_ProductAlert"/>
+            <module name="Magento_InventoryIndexer"/>
+            <module name="Magento_InventorySalesApi"/>
+            <module name="B2B_HomeWidgets"/>
+            <module name="B2B_WholesaleCustomer"/>
+            <module name="B2B_WholesalePricing"/>
+        </sequence>
+    </module>
+</config>
