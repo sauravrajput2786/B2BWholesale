@@ -61,7 +61,7 @@ define([
 
         // Magento sends the count as text: "1 item", "2 items" or nothing.
         function renderWishCount(data) {
-            var count = parseInt(data && data.counter, 10) || 0;
+            var count = Number.parseInt(data && data.counter, 10) || 0;
 
             $root.find('[data-b2b-wish-count]').text(count).prop('hidden', !count);
         }

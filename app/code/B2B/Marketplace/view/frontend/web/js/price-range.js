@@ -6,7 +6,7 @@ define(['B2B_Marketplace/js/list-loader'], function (loader) {
      */
     return function (config, form) {
         function read(name) {
-            var value = parseFloat(form.elements[name].value);
+            var value = Number.parseFloat(form.elements[name].value);
 
             return value > 0 ? value : 0;
         }
