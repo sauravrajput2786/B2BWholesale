@@ -42,13 +42,11 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Rating filter — 2026-12-30: one checkbox per star with counts (`Model/Layer/Filter/Rating.php`, index field `b2b_stars`; 3 stars = 3.0 to 3.9); "Top rated" ticks 4 and 5; a changed rating updates the filter right away (`Plugin/ReindexAfterRatingChange.php`). "New" chip stays always visible (user, 2026-12-30). Filter tested as a guest on both sites. Not committed. After pulling this code: `cache:clean`, then `indexer:reindex catalogsearch_fulltext`.
-   All five star rows are always listed; stars without products are grey (user, 2026-12-30).
-   Wide product lists (`_extend.less`, category and search pages, both sites): up to 1760px from 1300px screens, 5 per row from 1600px; header and footer unchanged. Checked on the real site 2026-12-30. Not committed.
-   Sticky filters and "Sort By" bar on desktop (`_extend.less`). Filters, chips, price, sorting, view, items per page and page numbers work without a page reload, with Back / Forward (`js/list-loader.js`, `js/ajax-list.js`, wrapper `data-role="b2b-list"` in `product/list.phtml`); on any problem the page loads normally. Tested 2026-12-30 as a guest on the real pages, desktop and simulated phone (375px); still to be tested signed in. Not committed.
-   1. Still to test: post a 3-star review, approve it in admin, then the "3 stars" checkbox must appear without a reindex.
-   2. Commit and push, then Stage 2 (Recently viewed first, then Quick view).
-   "Notify me" and sold-out cart: Done — 2026-12-30, committed and pushed (c3e6f35).
+0. Quick view (Marketplace Stage 2, second part): button on each card; popup with photo, price, stock, quantity, Add to Cart and heart. Show the plan first.
+   - Recently viewed — 2026-12-30: one-row slider, up to 10 products, newest first, hidden below 2; product pages and All Products, both sites. The browser keeps only product IDs for 30 days (`recent-storage.js`), cleared on sign out; `Controller/Recent/Index.php` sends the cards with today's price and stock, not cached; same card template (`product/list.phtml`); styles `.b2b-recent`. Done — 2026-12-30: tested as a guest at 375–1880 px. Not committed.
+   - Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
+   - Rating filter, wide layout, sticky filters, list without reload: Done — 2026-12-30: committed (542497b). Rating uses index field `b2b_stars` (3 stars = 3.0 to 3.9); after pulling: `cache:clean`, then `indexer:reindex catalogsearch_fulltext`. List scripts: `js/list-loader.js`, `js/ajax-list.js`.
+   - Still to test: post a 3-star review, approve it in admin; the "3 stars" checkbox must work without a reindex (`Plugin/ReindexAfterRatingChange.php`).
 1. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
 2. Marketplace. Done — 2026-12-29: main part, both sites, pushed to `b2b_marketplace` (not merged to `main` yet). Next: Stage 2 (see Later), then `B2B_BulkOrder`.
 3. Brand attribute `brand`. Done — 2026-12-29: 7 brands on the 11 products (example brands for test data), Brand filter tested on both sites. Option IDs in this database: Dell 212, Lenovo 213, HP 214, Samsung 215, Acer 216, Asus 217, Portronics 218. Logos in CMS block `brand_strip` (ID 24) link to `/all-products.html?brand=<ID>`. Done — 2026-12-29: all 7 tested on both sites. The IDs belong to this database, so check the links again on another server.
@@ -61,13 +59,13 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 - [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter. Done — 2026-12-29.
-  - Stage 2: Recently viewed, Quick view.
+  - Stage 2: Recently viewed (Done — 2026-12-30), Quick view (next).
   - Stage 3: Back in stock email. Done — 2026-12-30: button and email. SMS / WhatsApp messages: later (needs a paid service).
   - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
   - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Coding standard: `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 uses `md5()`, which the check forbids (found 2026-12-29, older code).
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
-- [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+- [x] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525). Done — 2026-12-30.
 - [x] Finish the Docker checks: customer login, one order, email, admin.
   Done — 2026-12-29: pages, images, search, login, one order, email and admin all work in Docker (tested by the user).
 - [x] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).

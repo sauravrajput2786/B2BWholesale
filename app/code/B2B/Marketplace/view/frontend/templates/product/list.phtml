@@ -143,6 +143,9 @@ $card = $block->getData('card');
             <?php endforeach; ?>
         </ol>
     </div>
-    <?= $block->getChildBlock('toolbar')->setIsBottom(true)->toHtml() ?>
+    <?php // The "Recently viewed" row has no toolbar. ?>
+    <?php if ($block->getChildBlock('toolbar')): ?>
+        <?= $block->getChildBlock('toolbar')->setIsBottom(true)->toHtml() ?>
+    <?php endif; ?>
 <?php endif; ?>
 </div>

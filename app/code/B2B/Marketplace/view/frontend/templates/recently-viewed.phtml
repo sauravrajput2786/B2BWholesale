@@ -1,0 +1,28 @@
+<?php
+/**
+ * "Recently viewed" row. Stays hidden until recently-viewed.js has at least two products to show.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\Marketplace\ViewModel\RecentlyViewed $viewModel */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->isVisible()) {
+    return;
+}
+?>
+<section class="b2b-recent" hidden aria-labelledby="b2b-recent-title"
+         data-mage-init='{"B2B_Marketplace/js/recently-viewed": {}}'
+         data-url="<?= $escaper->escapeUrl($block->getUrl('b2bmarketplace/recent/index')) ?>"
+         data-website-id="<?= (int)$viewModel->getWebsiteId() ?>"
+         data-product-id="<?= (int)$viewModel->getProductId() ?>">
+    <h2 class="b2b-section-title" id="b2b-recent-title"><?= $escaper->escapeHtml(__('Recently viewed')) ?></h2>
+    <div class="b2b-recent__body">
+        <button type="button" class="b2b-recent__nav b2b-recent__nav--prev" data-role="prev"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Previous')) ?>">&#8249;</button>
+        <div data-role="cards"></div>
+        <button type="button" class="b2b-recent__nav b2b-recent__nav--next" data-role="next"
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Next')) ?>">&#8250;</button>
+    </div>
+</section>

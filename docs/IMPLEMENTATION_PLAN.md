@@ -92,11 +92,13 @@ DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter.
     Done — 2026-12-29: both sites; sold-out products are shown pale.
   - Stage 2: Recently viewed, Quick view.
+    Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row. Quick view is next.
   - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Done — 2026-12-30: email tested on both sites.
   - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
   - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
-- [ ] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+- [x] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
+  Done — 2026-12-30: ₹525 shows.
 - [x] Finish the Docker checks: customer login, one order, email, admin.
   Done — 2026-12-29: pages, images, search, login, one order, email and admin all work in Docker (tested by the user).
 - [x] Claude setup: rules, skills, settings (`docs/DEVOPS_PLAN.md` Step 3).

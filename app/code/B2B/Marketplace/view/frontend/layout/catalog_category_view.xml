@@ -14,6 +14,14 @@
                 </arguments>
             </block>
         </referenceContainer>
+        <!-- Shown only on the "All Products" page; the template checks it. -->
+        <referenceContainer name="content.aside">
+            <block name="b2b.marketplace.recently.viewed" template="B2B_Marketplace::recently-viewed.phtml" after="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">B2B\Marketplace\ViewModel\RecentlyViewed</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
         <referenceBlock name="category.products.list" template="B2B_Marketplace::product/list.phtml">
             <arguments>
                 <argument name="card" xsi:type="object">B2B\Marketplace\ViewModel\ProductCard</argument>

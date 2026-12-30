@@ -2092,7 +2092,8 @@
     }
 }
 
-.page-products .b2b-mp {
+.page-products .b2b-mp,
+.b2b-recent .b2b-mp {
     .product-items > .product-item {
         margin: 0;
         padding: 0;
@@ -2625,7 +2626,8 @@
 // ---- Phones only: product cards and the "Shop By" panel (2026-12-29) ----
 @media (max-width: 767px) {
     // Compact cards. The button moves under the quantity box only when the card is too narrow for both.
-    .page-products .b2b-mp.products-grid {
+    .page-products .b2b-mp.products-grid,
+    .b2b-recent .b2b-mp.products-grid {
         .product-items {
             gap: 10px;
         }
@@ -2987,5 +2989,95 @@
         font-size: 13px;
         padding-left: 4px;
         padding-right: 4px;
+    }
+}
+
+// ---- "Recently viewed" row on product pages and All Products (2026-12-30) ----
+// The cards are the ones of the product list; only the grid becomes one row that scrolls sideways.
+.b2b-recent {
+    clear: both;
+    margin: 40px 0 30px;
+
+    &__body {
+        position: relative;
+    }
+
+    .products.wrapper {
+        margin: 0;
+    }
+
+    .b2b-mp.products-grid .product-items {
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        margin: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 0;
+        position: relative; // keeps the hidden price labels inside, or the page scrolls sideways
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .product-item {
+        scroll-snap-align: start;
+    }
+
+    // Same arrows as the Featured Products slider.
+    &__nav {
+        background: #ffffff;
+        border: 1px solid @b2b-border;
+        border-radius: 50%;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+        font-size: 22px;
+        height: 36px;
+        line-height: 1;
+        margin-top: -18px;
+        padding: 0;
+        position: absolute;
+        top: 50%;
+        width: 36px;
+        z-index: 3; // above the heart of the cards
+
+        &--prev {
+            left: -12px;
+        }
+
+        &--next {
+            right: -12px;
+        }
+
+        &[hidden],
+        &[disabled] {
+            display: none;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    // Two cards and a part of the third, so people see that the row scrolls.
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 20px) / 2.25)";
+    }
+}
+
+@media (min-width: 768px) {
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 40px) / 3)";
+    }
+}
+
+@media (min-width: 1200px) {
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 60px) / 4)";
+    }
+}
+
+@media (min-width: 1600px) {
+    .b2b-recent .b2b-mp.products-grid .product-items {
+        grid-auto-columns: ~"calc((100% - 80px) / 5)";
     }
 }

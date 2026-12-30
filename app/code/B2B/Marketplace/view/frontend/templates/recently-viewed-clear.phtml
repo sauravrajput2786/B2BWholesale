@@ -1,0 +1,11 @@
+<?php
+/**
+ * After signing out: the next person on this computer must not see the list.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+
+/** @var \B2B\Marketplace\ViewModel\RecentlyViewed $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<div data-mage-init='{"B2B_Marketplace/js/recently-viewed-clear": {"websiteId": <?= (int)$viewModel->getWebsiteId() ?>}}'></div>

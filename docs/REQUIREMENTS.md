@@ -151,7 +151,9 @@ The Marketplace is the existing All Products page, improved on both websites, to
    Done — 2026-12-29: On offer is for Retail only. Best seller shows after Reports > Refresh Statistics and a Catalog Search reindex. "Top rated" (4 stars and up) tested on both sites.
 10. "Newest" sorting and a rating filter.
    Done — 2026-12-29: both websites.
-11. Recently viewed products and Quick view. Not built.
+11. Recently viewed products and Quick view.
+    Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
+    Quick view: not built.
 12. Back in stock email for sold-out products: a "Notify me" button on the card, for signed-in customers. Uses Magento's own stock alert, sent once a day. The Wish List heart also works on sold-out products.
    Button, heart, Wish List page and cart messages: Done — 2026-12-29, tested by the user on Wholesale. The email itself is not tested yet.
    Sold-out rows in the cart are pale too, and the Featured Products slider shows only in-stock products (2026-12-29).
