@@ -4,7 +4,7 @@
  * See COPYING.txt for license details.
  */
 -->
-<!-- Copy of the Magento_Checkout file; the only change is the sold-out class on the next line. -->
+<!-- Copy of the Magento_Checkout file. Changes: the sold-out class on the next line, and the "for", "id" and text of the Qty field (Knockout replaces them for each product). -->
 <li class="item product product-item" data-role="product-item" data-bind="css: {'b2b-minicart-soldout': $data.b2b_sold_out}">
     <div class="product">
         <!-- ko if: product_has_url -->
@@ -73,9 +73,9 @@
                 <!-- /ko -->
 
                 <div class="details-qty qty">
-                    <label class="label" data-bind="i18n: 'Qty', attr: {
-                           for: 'cart-item-'+item_id+'-qty'}"></label>
-                    <input data-bind="attr: {
+                    <label class="label" for="cart-item-qty" data-bind="i18n: 'Qty', attr: {
+                           for: 'cart-item-'+item_id+'-qty'}">Qty</label>
+                    <input id="cart-item-qty" data-bind="attr: {
                            id: 'cart-item-'+item_id+'-qty',
                            'data-cart-item': item_id,
                            'data-item-qty': qty,

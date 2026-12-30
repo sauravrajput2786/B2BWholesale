@@ -33,7 +33,7 @@ define([
         });
 
         if (!pairs[0][0] || pairs.some(function (pair) {
-            return !pair[0] !== !pair[1];
+            return Boolean(pair[0]) !== Boolean(pair[1]);
         })) {
             return null;
         }
