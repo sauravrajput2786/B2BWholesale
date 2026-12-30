@@ -42,7 +42,9 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Marketplace Stage 2 is committed (6ce85b9, be7f175). Next: Wholesale free shipping rule (Stage 4, admin; the user picks the amount), then `B2B_BulkOrder`.
+0. Marketplace Stage 2 is committed (6ce85b9, be7f175). Stage 4 is done. Next: merge `b2b_marketplace` to `main`, then `B2B_BulkOrder` on its own branch.
+   - Wholesale free shipping — 2026-12-30: Cart Price Rule ID 6 (Wholesale website and group): products with 10 or more pieces must add up to ₹10,000; then the whole cart ships free. A single expensive item bought below 10 pieces does not count. Cart message: `ViewModel/FreeShippingProgress.php`, `free-shipping-message.phtml` (`B2B_WholesalePricing`); Retail counts the whole cart as before. Done — 2026-12-30: cart tested by the user, signed in, on both sites; Wholesale checkout also shows ₹0.
+   - Admin settings for it (database, not in Git): Free Shipping > Minimum Order Amount = 10000 on the Wholesale website (method stays off; used only for the message); CMS block ID 25 `top_announcement` for Wholesale EN (block 18 stays for Retail). If the minimum quantity (10) or the amount changes, change rule 6, this setting and block 25 too.
    - Spec filters — 2026-12-30: dropdown attributes `ram_size` (8, 16, 32 GB) and `storage_capacity` (64, 256, 512 GB, 1 TB) in attribute set Default; admin only, no code, so they are in the database and not in Git. Filled in on 6 products (LAP-001, LAP-002, COM-001, STO-001, STO-002, STO-003); RAM, and storage of the laptops and desktop, are example values. Done — 2026-12-30: tested as a guest on category and search pages, both sites, 320–1880 px; guest prices unchanged. Signed in: confirmed by the user, 2026-12-30. Open: on category pages Storage and RAM show above Brand (all have Position 0).
    - Quick view — 2026-12-30: button on every card (mouse-over on desktop, always on phones); popup with photo, price, stock, quantity, Add to Cart, heart, Notify me, "View full details". `Controller/Product/Quickview.php`, `js/quick-view.js`, `templates/quick-view.phtml`; the product is drawn by `product/list.phtml` (`is_quick_view`). `Model/CardProducts.php` and `js/card-response.js` are shared with Recently viewed. Done — 2026-12-30: tested as a guest at 320–1880 px.
    - Signed-in Add to Cart and heart in the popup: confirmed by the user, 2026-12-30. Still to check: Notify me in the popup with a real sold-out product. Laptop Pro 15 and Wireless Mouse have no short description, so the popup leaves it out (optional: add the text in admin).
@@ -65,7 +67,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter. Done — 2026-12-29.
   - Stage 2: Recently viewed (Done — 2026-12-30), Quick view (Done — 2026-12-30).
   - Stage 3: Back in stock email. Done — 2026-12-30: button and email. SMS / WhatsApp messages: later (needs a paid service).
-  - Stage 4 (admin work): spec filters RAM and Storage (Done — 2026-12-30: tested as a guest on both sites); Wholesale free shipping rule: not done.
+  - Stage 4 (admin work): spec filters RAM and Storage (Done — 2026-12-30: tested as a guest on both sites); Wholesale free shipping rule (Done — 2026-12-30: free from ₹10,000, only products with 10 or more pieces count).
   - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Coding standard: `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 uses `md5()`, which the check forbids (found 2026-12-29, older code).
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
