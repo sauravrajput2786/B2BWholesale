@@ -157,7 +157,7 @@ The Marketplace is the existing All Products page, improved on both websites, to
 12. Back in stock email for sold-out products: a "Notify me" button on the card, for signed-in customers. Uses Magento's own stock alert, sent once a day. The Wish List heart also works on sold-out products.
    Button, heart, Wish List page and cart messages: Done — 2026-12-29, tested by the user on Wholesale. The email itself is not tested yet.
    Sold-out rows in the cart are pale too, and the Featured Products slider shows only in-stock products (2026-12-29).
-13. Spec filters such as RAM and storage. Needs product attributes and values in admin. Not built.
+13. Spec filters such as RAM and storage. Needs product attributes and values in admin. Done — 2026-12-30: RAM (`ram_size`) and Storage (`storage_capacity`), made in admin, no code; tested as a guest on both sites.
 14. Wholesale free shipping with its own rule and amount (see FR-9). Not built.
 15. Bulk Search link to the bulk order page (FR-4). Comes with `BulkOrder`.
 16. Points 8 to 15 must also work on phones and tablets.

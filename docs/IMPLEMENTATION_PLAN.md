@@ -95,7 +95,7 @@ DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when
     Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
     Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in buttons and a real sold-out product still to be checked by the user.
   - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Done — 2026-12-30: email tested on both sites.
-  - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
+  - Stage 4 (admin work): spec filters RAM and Storage (Done — 2026-12-30: tested as a guest on both sites); Wholesale free shipping rule: not done.
   - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
 - [x] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).

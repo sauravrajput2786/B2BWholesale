@@ -42,11 +42,12 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Marketplace Stage 2 is built; commit it, then choose the next step: Stage 4 (admin work) or `B2B_BulkOrder`.
-   - Quick view — 2026-12-30: button on every card (mouse-over on desktop, always on phones); popup with photo, price, stock, quantity, Add to Cart, heart, Notify me, "View full details". `Controller/Product/Quickview.php`, `js/quick-view.js`, `templates/quick-view.phtml`; the product is drawn by `product/list.phtml` (`is_quick_view`). `Model/CardProducts.php` and `js/card-response.js` are shared with Recently viewed. Done — 2026-12-30: tested as a guest at 320–1880 px. Not committed.
-   - To check by the user: signed-in Add to Cart, heart and Notify me in the popup; a real sold-out product. Laptop Pro 15 and Wireless Mouse have no short description, so the popup leaves it out (optional: add the text in admin).
+0. Marketplace Stage 2 is committed (6ce85b9, be7f175). Next: Wholesale free shipping rule (Stage 4, admin; the user picks the amount), then `B2B_BulkOrder`.
+   - Spec filters — 2026-12-30: dropdown attributes `ram_size` (8, 16, 32 GB) and `storage_capacity` (64, 256, 512 GB, 1 TB) in attribute set Default; admin only, no code, so they are in the database and not in Git. Filled in on 6 products (LAP-001, LAP-002, COM-001, STO-001, STO-002, STO-003); RAM, and storage of the laptops and desktop, are example values. Done — 2026-12-30: tested as a guest on category and search pages, both sites, 320–1880 px; guest prices unchanged. Signed in: confirmed by the user, 2026-12-30. Open: on category pages Storage and RAM show above Brand (all have Position 0).
+   - Quick view — 2026-12-30: button on every card (mouse-over on desktop, always on phones); popup with photo, price, stock, quantity, Add to Cart, heart, Notify me, "View full details". `Controller/Product/Quickview.php`, `js/quick-view.js`, `templates/quick-view.phtml`; the product is drawn by `product/list.phtml` (`is_quick_view`). `Model/CardProducts.php` and `js/card-response.js` are shared with Recently viewed. Done — 2026-12-30: tested as a guest at 320–1880 px.
+   - Signed-in Add to Cart and heart in the popup: confirmed by the user, 2026-12-30. Still to check: Notify me in the popup with a real sold-out product. Laptop Pro 15 and Wireless Mouse have no short description, so the popup leaves it out (optional: add the text in admin).
    - If Recently viewed stays empty after pulling: delete `generated/code/B2B/Marketplace/Controller/Recent/Index/Interceptor.php` (old copy), then `cache:flush`.
-   - Recently viewed — 2026-12-30: one-row slider, up to 10 products, newest first, hidden below 2; product pages and All Products, both sites. The browser keeps only product IDs for 30 days (`recent-storage.js`), cleared on sign out; `Controller/Recent/Index.php` sends the cards with today's price and stock, not cached; same card template (`product/list.phtml`); styles `.b2b-recent`. Done — 2026-12-30: tested as a guest at 375–1880 px. Not committed.
+   - Recently viewed — 2026-12-30: one-row slider, up to 10 products, newest first, hidden below 2; product pages and All Products, both sites. The browser keeps only product IDs for 30 days (`recent-storage.js`), cleared on sign out; `Controller/Recent/Index.php` sends the cards with today's price and stock, not cached; same card template (`product/list.phtml`); styles `.b2b-recent`. Done — 2026-12-30: tested as a guest at 375–1880 px.
    - Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
    - Rating filter, wide layout, sticky filters, list without reload: Done — 2026-12-30: committed (542497b). Rating uses index field `b2b_stars` (3 stars = 3.0 to 3.9); after pulling: `cache:clean`, then `indexer:reindex catalogsearch_fulltext`. List scripts: `js/list-loader.js`, `js/ajax-list.js`.
    - Still to test: post a 3-star review, approve it in admin; the "3 stars" checkbox must work without a reindex (`Plugin/ReindexAfterRatingChange.php`).
@@ -64,7 +65,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter. Done — 2026-12-29.
   - Stage 2: Recently viewed (Done — 2026-12-30), Quick view (Done — 2026-12-30).
   - Stage 3: Back in stock email. Done — 2026-12-30: button and email. SMS / WhatsApp messages: later (needs a paid service).
-  - Stage 4 (admin work): spec filters (RAM, storage...), Wholesale free shipping rule.
+  - Stage 4 (admin work): spec filters RAM and Storage (Done — 2026-12-30: tested as a guest on both sites); Wholesale free shipping rule: not done.
   - Bulk Search link: with `B2B_BulkOrder`.
 - [ ] Coding standard: `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 uses `md5()`, which the check forbids (found 2026-12-29, older code).
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
