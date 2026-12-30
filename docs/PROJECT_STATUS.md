@@ -3,7 +3,7 @@
 Last updated: 2026-12-30
 
 ## Current phase
-Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is now final (header, banner, footer). Next: Marketplace (All Products) changes, then `B2B_BulkOrder`.
+Phase 2 — Custom modules. Marketplace is finished and in `main` (2026-12-30). Next: `B2B_BulkOrder` (FR-4), nothing built yet.
 
 ## Done (short)
 - Requirements v1.0 (`docs/REQUIREMENTS.md`); Phase 1 foundation: Retail + Wholesale websites, one catalog, MSI sources/stocks, customer groups. Done — 2026-12.
@@ -42,7 +42,18 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Marketplace Stage 2 is committed (6ce85b9, be7f175). Stage 4 is done. Next: merge `b2b_marketplace` to `main`, then `B2B_BulkOrder` on its own branch.
+0. **Start here: `B2B_BulkOrder`** on branch `b2b_bulk_order`, made from `main`.
+   - Plan proposed 2026-12-30, NOT approved yet by the user:
+     - One page, Wholesale website only, for signed-in customers of the Wholesale group; guests are sent to sign in. Retail gets no page and no links.
+     - Rows with product (type a name or SKU, pick a suggestion), quantity, price, total and stock. Also paste a list, one product per line: `LAP-001, 10`.
+     - One button adds the good rows to the cart; rows with a problem stay and show the reason.
+     - Below 10 pieces the row costs the retail price and shows a note, not an error (same as the cart today).
+     - Stock is checked for the Wholesale website. Uses Magento's own add to cart code and the normal cart, so free shipping works as it does now.
+     - Links: header, account menu, All Products ("Bulk Search"). CSV upload: not in v1 (decided 2026-12-24).
+   - Steps: 1) user approves or changes the plan; 2) picture of the page, desktop and phone, for approval; 3) list the files, then code; 4) test both sites, existing features must not break.
+   - Marketplace merge: Done — 2026-12-30: PR #6, then a second PR with 5 SonarQube reliability fixes (`price-range.js`, `list-loader.js`, `b2b-header.js`, minicart `default.html`); quality gate passed. Tested as a guest on both sites. In new code use `Number.parseInt` / `Number.parseFloat`, and wait for SonarQube before merging.
+
+Marketplace details (finished, for reference):
    - Wholesale free shipping — 2026-12-30: Cart Price Rule ID 6 (Wholesale website and group): products with 10 or more pieces must add up to ₹10,000; then the whole cart ships free. A single expensive item bought below 10 pieces does not count. Cart message: `ViewModel/FreeShippingProgress.php`, `free-shipping-message.phtml` (`B2B_WholesalePricing`); Retail counts the whole cart as before. Done — 2026-12-30: cart tested by the user, signed in, on both sites; Wholesale checkout also shows ₹0.
    - Admin settings for it (database, not in Git): Free Shipping > Minimum Order Amount = 10000 on the Wholesale website (method stays off; used only for the message); CMS block ID 25 `top_announcement` for Wholesale EN (block 18 stays for Retail). If the minimum quantity (10) or the amount changes, change rule 6, this setting and block 25 too.
    - Spec filters — 2026-12-30: dropdown attributes `ram_size` (8, 16, 32 GB) and `storage_capacity` (64, 256, 512 GB, 1 TB) in attribute set Default; admin only, no code, so they are in the database and not in Git. Filled in on 6 products (LAP-001, LAP-002, COM-001, STO-001, STO-002, STO-003); RAM, and storage of the laptops and desktop, are example values. Done — 2026-12-30: tested as a guest on category and search pages, both sites, 320–1880 px; guest prices unchanged. Signed in: confirmed by the user, 2026-12-30. Open: on category pages Storage and RAM show above Brand (all have Position 0).
@@ -54,14 +65,17 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
    - Rating filter, wide layout, sticky filters, list without reload: Done — 2026-12-30: committed (542497b). Rating uses index field `b2b_stars` (3 stars = 3.0 to 3.9); after pulling: `cache:clean`, then `indexer:reindex catalogsearch_fulltext`. List scripts: `js/list-loader.js`, `js/ajax-list.js`.
    - Still to test: post a 3-star review, approve it in admin; the "3 stars" checkbox must work without a reindex (`Plugin/ReindexAfterRatingChange.php`).
 1. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
-2. Marketplace. Done — 2026-12-29: main part, both sites, pushed to `b2b_marketplace` (not merged to `main` yet). Stage 2: see point 0. Then `B2B_BulkOrder`.
+2. Marketplace. Done — 2026-12-30: all stages, both sites, merged to `main`. Details above.
 3. Brand attribute `brand`. Done — 2026-12-29: 7 brands on the 11 products (example brands for test data), Brand filter tested on both sites. Option IDs in this database: Dell 212, Lenovo 213, HP 214, Samsung 215, Acer 216, Asus 217, Portronics 218. Logos in CMS block `brand_strip` (ID 24) link to `/all-products.html?brand=<ID>`. Done — 2026-12-29: all 7 tested on both sites. The IDs belong to this database, so check the links again on another server.
 4. Banner by login state. Done — 2026-12-29: tested by the user.
 5. FR-12 (Marketplace) and section 1 wording in `docs/REQUIREMENTS.md`. Done — 2026-12-29. Still to write (needs user OK): FR-13 (dashboard = restyled My Account), FR-14 (Brands), FR-9 shipping wording.
-6. Step D `B2B_BulkOrder`; later Quotes (Phase 3), Wallet (Phase 4).
+6. Step D `B2B_BulkOrder`: see point 0; later Quotes (Phase 3), Wallet (Phase 4).
 7. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
 
 ## Later (do not forget)
+- [ ] Marketplace, small checks: a new 3-star review and the "3 stars" filter; "Notify me" in Quick view and the Recently viewed row with a real sold-out product.
+- [ ] Optional (admin): Brand above RAM and Storage on category pages: Position 1 for `ram_size`, 2 for `storage_capacity`, then refresh Page Cache.
+- [ ] Before going live: replace the example RAM and Storage values with the real ones.
 - "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 - [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter. Done — 2026-12-29.

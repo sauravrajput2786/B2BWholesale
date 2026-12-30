@@ -52,6 +52,7 @@ Order rule: build backend logic first, frontend screens last. Backend does not w
   - Changed — 2026-12-22: replaced by "show Wholesale prices to everyone on the Wholesale website, require an account to buy". Prices are no longer hidden. Done so far: Featured Products slider reads the Wholesale group price from `catalogrule_product_price` for every visitor on a "Require Approval" website; guest checkout is off. Done — 2026-12-22 (code written, not yet tested): plugin `ShowWholesalePriceToVisitors` (after `CatalogRulePrice::getValue`, in `etc/frontend/di.xml`) shows the Wholesale rule price to visitors outside the Wholesale group on product, category and search pages; uses the existing per-website "Wholesale Customer Group" setting (`MinQtyRule::getWholesaleGroupId`). Still to do: an optional plugin to show the sign-in popup when a guest adds to cart on a product page.
 
 ### Step D — B2B_BulkOrder (backend)
+Next task. Plan proposed 2026-12-30, waiting for the user's OK: see `docs/PROJECT_STATUS.md`, "Next task". CSV upload is not in v1.
 - [ ] D1. Parse SKU and quantity rows, and CSV upload
 - [ ] D2. Validate against salable quantity
 - [ ] D3. Add valid rows to the cart, return errors for the rest
@@ -93,10 +94,14 @@ DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when
     Done — 2026-12-29: both sites; sold-out products are shown pale.
   - Stage 2: Recently viewed, Quick view.
     Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
-    Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in buttons and a real sold-out product still to be checked by the user.
+    Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in Add to Cart and heart: confirmed by the user, 2026-12-30. A real sold-out product: not tested.
   - Stage 3: Back in stock email. "Notify me" button Done — 2026-12-29: tested by the user. Done — 2026-12-30: email tested on both sites.
   - Stage 4 (admin work): spec filters RAM and Storage (Done — 2026-12-30: tested as a guest on both sites); Wholesale free shipping rule (Done — 2026-12-30: free from ₹10,000, only products with 10 or more pieces count).
+  - Merged to `main`: Done — 2026-12-30: PR #6 and a small PR with SonarQube fixes.
   - Bulk Search link: with `B2B_BulkOrder`.
+- [ ] Marketplace, small checks: a new 3-star review and the "3 stars" filter; "Notify me" in Quick view and the Recently viewed row with a real sold-out product.
+- [ ] Optional (admin): Brand above RAM and Storage on category pages (attribute Position).
+- [ ] Before going live: replace the example RAM and Storage values with the real ones.
 - [ ] Test `setup.sh` (merged to `main` untested, 2026-12-28). The first developer who pulls the project will test it.
 - [x] On 2026-12-30, check that Wholesale prices still show (Laptop Air 13 = ₹525).
   Done — 2026-12-30: ₹525 shows.

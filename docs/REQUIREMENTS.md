@@ -153,7 +153,7 @@ The Marketplace is the existing All Products page, improved on both websites, to
    Done — 2026-12-29: both websites.
 11. Recently viewed products and Quick view.
     Recently viewed: Done — 2026-12-30: slider on product pages and All Products, both sites; tested as a guest. Signed in: confirmed by the user, 2026-12-30. Not tested: a sold-out card in the row.
-    Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in buttons and a real sold-out product still to be checked by the user.
+    Quick view: Done — 2026-12-30: button on every product card and a popup, both sites; tested as a guest. Signed-in Add to Cart and heart: confirmed by the user, 2026-12-30. A real sold-out product: not tested.
 12. Back in stock email for sold-out products: a "Notify me" button on the card, for signed-in customers. Uses Magento's own stock alert, sent once a day. The Wish List heart also works on sold-out products.
    Button, heart, Wish List page and cart messages: Done — 2026-12-29, tested by the user on Wholesale. The email itself is not tested yet.
    Sold-out rows in the cart are pale too, and the Featured Products slider shows only in-stock products (2026-12-29).
