@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Current phase
 Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is now final (header, banner, footer). Next: Marketplace (All Products) changes, then `B2B_BulkOrder`.
@@ -30,9 +30,9 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Home page Featured Products cards — 2026-12-29: no longer cut off at the bottom; old price above the new price, clear of the cart button (`_extend.less`). Done — 2026-12-29: checked on both sites at 375–1440 px.
 - Marketplace Stage 1 — 2026-12-29: Stock and rating filters, quick filter chips (a chip without products is hidden), "Newest" sorting, pale sold-out cards. "Display Out of Stock Products" = Yes (database). Done — 2026-12-29: filters tested as a guest on both sites; sold-out card tested by the user as a signed-in wholesale customer. Open: "Best seller" needs Reports > Refresh Statistics and a Catalog Search reindex.
 - Old Magento sample products (IDs 1–2040) — disabled in admin, not deleted. Done — 2026-12-29: only our 11 products (IDs 2043–2053) show on both sites. To undo: Catalog > Products, filter ID 1–2040, Change status > Enable.
-- Notify me and sold-out improvements — 2026-12-29: "Notify me" button on sold-out cards (`Controller/Alert/Toggle.php`, `CustomerData/StockAlerts.php`, `notify-me.js`; saves Magento's own stock alert), heart works on sold-out cards, "N in cart, now out of stock" label, pale sold-out products on the Wish List page, clearer cart messages (theme `i18n/en_US.csv`), "Top rated" chip, stars in the rating filter. Done — 2026-12-29: tested by the user as a signed-in wholesale customer; also on both sites at desktop and phone size with a simulated login. Setting (database): "Allow Alert When Product Comes Back in Stock" = Yes, sent daily at 00:00 by cron. Open: the email.
+- Notify me and sold-out improvements — 2026-12-29: "Notify me" button on sold-out cards (`Controller/Alert/Toggle.php`, `CustomerData/StockAlerts.php`, `notify-me.js`; saves Magento's own stock alert), heart works on sold-out cards, "N in cart, now out of stock" label, pale sold-out products on the Wish List page, clearer cart messages (theme `i18n/en_US.csv`), "Top rated" chip, stars in the rating filter. Done — 2026-12-29: tested by the user as a signed-in wholesale customer; also on both sites at desktop and phone size with a simulated login. Setting (database): "Allow Alert When Product Comes Back in Stock" = Yes, sent daily at 00:00 by cron. Email: Done — 2026-12-30: sent on both sites (Mailpit), Wholesale shows ₹14 (was ₹20), Retail ₹20. New in `B2B_WholesalePricing`: `Model/AlertEmailState.php`, `Plugin/MarkAlertEmailSending.php`, `Plugin/WholesalePriceInAlertEmail.php` (work only while alert emails are sent; guest prices of all 11 products compared before/after: same). Retail email photo fixed 2026-12-30 (`B2B_Marketplace/Plugin/LoadThemeForAlertEmail.php`: Magento loaded no theme for the default store in the background); Done — 2026-12-30: photo is in the real Retail email. `notify-me.js` now refreshes an old "We'll email you" button. Done — 2026-12-30: checked by the user. Not committed.
 - Featured Products slider shows only in-stock products (`B2B_HomeWidgets/Block/Widget/FeaturedProducts.php`). Done — 2026-12-29: tested as a guest on both sites. A restocked product comes back after the page cache refreshes.
-- Sold-out rows in the cart are pale with an "Out of stock" label (`layout/checkout_cart_index.xml`, `templates/cart/sold-out-label.phtml`, `_extend.less`) — 2026-12-29: look tested with a mock row on desktop and phone; NOT yet checked in a real cart.
+- Sold-out rows in the cart are pale with an "Out of stock" label (`layout/checkout_cart_index.xml`, `templates/cart/sold-out-label.phtml`, `_extend.less`) — 2026-12-29: look tested with a mock row on desktop and phone. Fixed 2026-12-30: the label never showed in a real cart, because `isSaleable()` stays "yes" on cart products; new `ViewModel/CartItemStock.php` asks the inventory instead. Label tested with a script on two real carts (both sites); look in the browser still to be checked by the user. Not committed.
 - Sorting list — 2026-12-29: Featured / Best match, Price Low to High, Price High to Low, Name A to Z, Name Z to A; the arrow is gone (theme `Magento_Catalog/templates/product/list/toolbar/sorter.phtml`, `sort-select.js`). Tested as a guest on both sites. "Newest" was added in Stage 1.
 - Add to Cart on the cards — 2026-12-29: green message and "✓ N in cart" label with the real cart quantity, both sites (`cart-feedback.js`, `toast.js`). Decided: the product stays in the Wish List; only Add to Cart on the Wish List page moves it. Done — 2026-12-29: tested by the user on both sites.
 - DevOps (`docs/DEVOPS_PLAN.md`): Step 1 Git and Step 2 Docker done (2026-12-28). Project is now `~/Magento/b2b-docker/src`; start with `docker compose up -d` in `b2b-docker/src` (Docker files moved there 2026-12-28); sites on port 8002, Mailpit on 8026; run Magento with `docker compose exec -u www-data web php bin/magento ...`. Docker checks done 2026-12-29. Docker files and cron are in `main` (2026-12-28). `setup.sh`, `README.md` and the Claude setup (Step 3) are in `main`; `setup.sh` is NOT tested. Step 4 CI (`.github/workflows/ci.yml`) is in `main` and tested on GitHub. Left: see "Later" below.
@@ -42,13 +42,11 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. Finish "Notify me" (next session), then commit. Nothing since Stage 1 started is committed yet.
-   1. Wholesale cart: the Wireless Mouse row must be pale. The mouse (ACC-001) was set Out of Stock for testing.
-   2. Set the mouse back In Stock with its old quantity.
-   3. Email test: run the job `catalog_product_alert` (`Magento\ProductAlert\Model\Observer::process`) once by hand, or wait for 00:00. Then check Mailpit (port 8026).
-   4. Commit and push to `b2b_marketplace`, then Stage 2 (Recently viewed, Quick view).
+0. "Notify me" and sold-out cart. Done — 2026-12-30: emails on both sites (right price and photo), stale button, pale sold-out products in the cart dropdown (`Plugin/AddSoldOutToCartSection.php`, theme `Magento_Checkout/web/template/minicart/item/default.html`, `b2b-header.js`), label on the cart page. The mouse (ACC-001) is In Stock again. Guest prices of all 11 products compared before/after: same.
+   1. Commit and push these changes to `b2b_marketplace`.
+   2. Then Stage 2 (Recently viewed, Quick view).
 1. Header links still missing (modules not built): Bulk Order button, My Quotes, Company Profile, Dashboard restyle.
-2. Marketplace. Done — 2026-12-29: main part, both sites, pushed to `b2b_marketplace` (not merged to `main` yet). Next: test the "Notify me" email, then Stage 2 (see Later), then `B2B_BulkOrder`.
+2. Marketplace. Done — 2026-12-29: main part, both sites, pushed to `b2b_marketplace` (not merged to `main` yet). Next: Stage 2 (see Later), then `B2B_BulkOrder`.
 3. Brand attribute `brand`. Done — 2026-12-29: 7 brands on the 11 products (example brands for test data), Brand filter tested on both sites. Option IDs in this database: Dell 212, Lenovo 213, HP 214, Samsung 215, Acer 216, Asus 217, Portronics 218. Logos in CMS block `brand_strip` (ID 24) link to `/all-products.html?brand=<ID>`. Done — 2026-12-29: all 7 tested on both sites. The IDs belong to this database, so check the links again on another server.
 4. Banner by login state. Done — 2026-12-29: tested by the user.
 5. FR-12 (Marketplace) and section 1 wording in `docs/REQUIREMENTS.md`. Done — 2026-12-29. Still to write (needs user OK): FR-13 (dashboard = restyled My Account), FR-14 (Brands), FR-9 shipping wording.
@@ -56,6 +54,7 @@ Phase 2 — Custom modules done up to pricing/home widgets. Storefront look is n
 7. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
 
 ## Later (do not forget)
+- "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 - [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter. Done — 2026-12-29.
   - Stage 2: Recently viewed, Quick view.

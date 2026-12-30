@@ -95,8 +95,9 @@ define([
         alerts.subscribe(render);
         render();
 
+        // Emails are sent in the background, so a "waiting" button may be out of date: ask the server once.
         // Data saved in the browser before this feature existed has no list yet.
-        if (customer().firstname && !alerts().products) {
+        if (customer().firstname && (!alerts().products || element.querySelector('.b2b-mp__notify.is-waiting'))) {
             customerData.reload(['b2b-stock-alerts'], false);
         }
     };

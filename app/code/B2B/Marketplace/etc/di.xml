@@ -6,4 +6,7 @@
     <type name="Magento\Elasticsearch\Model\Adapter\BatchDataMapper\ProductDataMapper">
         <plugin name="b2b_marketplace_flags_in_index" type="B2B\Marketplace\Plugin\AddFlagsToIndex"/>
     </type>
+    <type name="Magento\Store\Model\App\Emulation">
+        <plugin name="b2b_marketplace_alert_email_theme" type="B2B\Marketplace\Plugin\LoadThemeForAlertEmail"/>
+    </type>
 </config>

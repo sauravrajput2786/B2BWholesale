@@ -6,7 +6,7 @@
  */
 
 $item = $block->getItem();
-if (!$item || $item->getProduct()->isSaleable()) {
+if (!$item || !$block->getData('view_model')->isSoldOut($item)) {
     return;
 }
 ?>

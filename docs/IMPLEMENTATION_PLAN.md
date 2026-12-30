@@ -85,6 +85,7 @@ Payment and shipping per website, REST and GraphQL with ACL. Not started.
 Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 
 ## Later (do not forget)
+- "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
 - [ ] Coding standard: `md5()` in `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 (found 2026-12-29).
 - [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.

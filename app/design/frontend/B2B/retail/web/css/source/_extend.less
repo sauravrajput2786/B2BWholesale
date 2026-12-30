@@ -2746,6 +2746,45 @@
     }
 }
 
+// Cart dropdown: a sold-out product (class from Magento_Checkout/web/template/minicart/item/default.html).
+// The message, the edit and the delete icon stay clear. The photo is 75px wide, so the label uses two lines.
+.minicart-items .b2b-minicart-soldout {
+    .product-item-photo {
+        position: relative;
+
+        &:after {
+            background: fade(#ffffff, 92%);
+            border-radius: 6px;
+            color: #b91c1c;
+            content: 'Out of stock';
+            font-size: 9px;
+            font-weight: 700;
+            left: 50%;
+            line-height: 1.2;
+            padding: 3px 5px;
+            position: absolute;
+            text-align: center;
+            text-transform: uppercase;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+    }
+
+    .product-image-photo {
+        filter: grayscale(1);
+    }
+
+    .product-image-photo,
+    .product-item-pricing {
+        opacity: .45;
+    }
+
+    .product-item-name a {
+        color: @b2b-muted;
+    }
+}
+
 // Cart: a sold-out row (marked by B2B_Marketplace::cart/sold-out-label.phtml) looks like the sold-out cards.
 // The error message, "Move to Wishlist" and the delete icon stay clear.
 .b2b-cart-soldout {

@@ -98,6 +98,14 @@ define([
             }
         });
 
+        // The browser keeps an old copy of the cart, so a product can sell out unnoticed: ask the server
+        // once per page, when the cart dropdown is opened for the first time.
+        $('[data-block="minicart"]').one('dropdowndialogopen', function () {
+            if ((customerData.get('cart')().items || []).length) {
+                customerData.reload(['cart'], false);
+            }
+        });
+
         placeLocation();
         phone.addEventListener('change', placeLocation);
         render(customer());

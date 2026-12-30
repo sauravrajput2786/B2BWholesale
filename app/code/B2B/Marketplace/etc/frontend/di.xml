@@ -3,6 +3,9 @@
     <type name="Magento\Wishlist\CustomerData\Wishlist">
         <plugin name="b2b_marketplace_wishlist_items" type="B2B\Marketplace\Plugin\AddItemsToWishlistSection"/>
     </type>
+    <type name="Magento\Checkout\CustomerData\DefaultItem">
+        <plugin name="b2b_marketplace_cart_sold_out" type="B2B\Marketplace\Plugin\AddSoldOutToCartSection"/>
+    </type>
     <type name="Magento\Customer\CustomerData\SectionPoolInterface">
         <arguments>
             <argument name="sectionSourceMap" xsi:type="array">
