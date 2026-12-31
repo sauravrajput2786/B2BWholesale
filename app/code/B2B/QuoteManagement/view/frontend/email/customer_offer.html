@@ -24,10 +24,10 @@
 <p><strong>{{trans "Message from our sales team:"}}</strong><br/>{{var comment|escape|nl2br}}</p>
 {{/depend}}
 
-<table class="button" width="100%" border="0" cellspacing="0" cellpadding="0">
+<table class="button" role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
         <td>
-            <table class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
+            <table class="inner-wrapper" role="presentation" border="0" cellspacing="0" cellpadding="0" align="center">
                 <tr>
                     <td align="center">
                         <a href="{{var this.getUrl($store,'quotes/quote/view',[id:$quote_id,_nosid:1])}}" target="_blank">{{trans "View Offer"}}</a>

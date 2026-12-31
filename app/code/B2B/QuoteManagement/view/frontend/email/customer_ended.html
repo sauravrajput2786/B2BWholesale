@@ -12,10 +12,10 @@
 <p>{{trans "The offer for quote %number was valid until %date and has ended. You can no longer order at these prices." number=$quote_number date=$valid_until}}</p>
 <p>{{trans "Do you still need the products? Send us a new request."}}</p>
 
-<table class="button" width="100%" border="0" cellspacing="0" cellpadding="0">
+<table class="button" role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
         <td>
-            <table class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
+            <table class="inner-wrapper" role="presentation" border="0" cellspacing="0" cellpadding="0" align="center">
                 <tr>
                     <td align="center">
                         <a href="{{var this.getUrl($store,'quotes/request',[_nosid:1])}}" target="_blank">{{trans "Request a Quote"}}</a>
