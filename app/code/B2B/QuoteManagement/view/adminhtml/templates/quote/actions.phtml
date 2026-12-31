@@ -1,0 +1,22 @@
+<?php
+/**
+ * Buttons above the quote. They send the form of view.phtml.
+ *
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\QuoteManagement\ViewModel\Adminhtml\QuoteAnswer $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<div class="page-actions">
+    <div class="page-actions-buttons">
+        <a class="action-back b2b-quote-back" href="<?= $escaper->escapeUrl($block->getUrl('*/*/')) ?>"><span><?= $escaper->escapeHtml(__('Back')) ?></span></a>
+        <?php if ($viewModel->canAnswer($block->getData('quote'))): ?>
+            <button type="submit" class="action-secondary" form="b2b-quote-form" name="reject_all" value="1" formnovalidate data-role="reject-all">
+                <span><?= $escaper->escapeHtml(__('Reject Quote')) ?></span>
+            </button>
+            <button type="submit" class="action-primary primary" form="b2b-quote-form"><span><?= $escaper->escapeHtml(__('Send Answer')) ?></span></button>
+        <?php endif; ?>
+    </div>
+</div>

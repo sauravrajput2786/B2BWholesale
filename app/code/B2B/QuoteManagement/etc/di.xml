@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Admin quote list -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="b2b_quote_listing_data_source" xsi:type="string">B2B\QuoteManagement\Model\ResourceModel\Quote\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="B2B\QuoteManagement\Model\ResourceModel\Quote\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">b2b_quote</argument>
+            <argument name="resourceModel" xsi:type="string">B2B\QuoteManagement\Model\ResourceModel\Quote</argument>
+            <argument name="identifierName" xsi:type="string">quote_id</argument>
+        </arguments>
+    </type>
+    <!-- The search box looks for number, customer, email and company. -->
+    <virtualType name="B2B\QuoteManagement\Ui\QuoteFilterPool" type="Magento\Framework\View\Element\UiComponent\DataProvider\FilterPool">
+        <arguments>
+            <argument name="appliers" xsi:type="array">
+                <item name="regular" xsi:type="object">Magento\Framework\View\Element\UiComponent\DataProvider\RegularFilter</item>
+                <item name="fulltext" xsi:type="object">B2B\QuoteManagement\Ui\Component\Listing\SearchFilter</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="B2B\QuoteManagement\Ui\QuoteReporting" type="Magento\Framework\View\Element\UiComponent\DataProvider\Reporting">
+        <arguments>
+            <argument name="filterPool" xsi:type="object">B2B\QuoteManagement\Ui\QuoteFilterPool</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="B2B\QuoteManagement\Ui\QuoteDataProvider" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+        <arguments>
+            <argument name="reporting" xsi:type="object">B2B\QuoteManagement\Ui\QuoteReporting</argument>
+        </arguments>
+    </virtualType>
+    <!-- Cart -->
+    <type name="Magento\Quote\Model\Quote">
+        <plugin name="b2b_quote_keep_quoted_line" type="B2B\QuoteManagement\Plugin\KeepQuotedLine"/>
+    </type>
+    <type name="Magento\SalesRule\Model\Validator\Pool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="discount" xsi:type="array">
+                    <item name="b2b_quoted_line" xsi:type="object">B2B\QuoteManagement\Model\QuotedLineDiscountValidator</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

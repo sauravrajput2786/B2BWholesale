@@ -3,7 +3,7 @@
 Last updated: 2026-12-31
 
 ## Current phase
-Phase 2 — Custom modules. Marketplace is finished and in `main` (2026-12-30). `B2B_BulkOrder` (FR-4): built and tested on desktop 2026-12-31, not committed yet.
+Phase 3 — Business logic. Marketplace (2026-12-30) and `B2B_BulkOrder` (2026-12-31) are finished and in `main`. Now: `B2B_QuoteManagement` (FR-5), parts 1 and 2 of 4 done and tested, part 3 (cart) is done and tested, part 4 (emails, daily expiry) is next.
 
 ## Done (short)
 - Requirements v1.0 (`docs/REQUIREMENTS.md`); Phase 1 foundation: Retail + Wholesale websites, one catalog, MSI sources/stocks, customer groups. Done — 2026-12.
@@ -42,7 +42,18 @@ Phase 2 — Custom modules. Marketplace is finished and in `main` (2026-12-30). 
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. **Start here: `B2B_BulkOrder`** on branch `b2b_bulk_order`. Plan, design and file list approved by the user 2026-12-31. Code written 2026-12-31; `setup:upgrade` done (module is on in `app/etc/config.php`). Partly tested, see below.
+**Start here: `B2B_QuoteManagement`** on branch `b2b_quote_management`. Flow, rules and design approved by the user 2026-12-31.
+- Design: https://claude.ai/artifact/LYDAqWuMzRqW3s7L9JyjoJ (private to the user).
+- Flow: the customer asks a price for each product, admin agrees, offers another price or rejects each one, the customer accepts or declines the whole offer (one round, no counter-offer), the agreed products go into the cart, the order closes the quote.
+- Rules: Wholesale only; 50 pieces or more per product (user decision 2026-12-31, was 10; admin setting "Minimum Quantity per Product" under Wholesale Quotes; quotes already sent stay valid; tested in the browser); 100 products per quote; fixed quantity; no discount on quoted products, but free shipping must still work (so do not use Magento's `no_discount`, it also stops free shipping); a quote does not reserve stock and can be ordered once.
+- Same product already in the cart: popup "Use quote only" or "Keep both"; quoted lines never merge with normal lines.
+- [x] Part 1: 3 tables (`b2b_quote`, `b2b_quote_item`, `b2b_quote_history`), Request a Quote (`/quotes/request`), My Quotes (`/quotes`), quote page with Accept and Decline, buttons on the product page and in the cart, menu links. Code written 2026-12-31; tables created (the first `setup:upgrade` with a new module skipped them, a second run created them: check with `setup:db:status`). Tested: guest access on both sites, list reading, prices, sending and owner checks, page script in a browser with sample answers. Also stock limits and the offer page with its buttons. Done — 2026-12-31: tested signed in on Wholesale with Claude in Chrome (request, prices, pasted list, sending Q-000003, cart button, 404 on Retail, narrow width). Fixed after it, to be looked at once more: page line under My Quotes, space under the Request Quote box. Not tested: a real phone, a signed-in Retail customer.
+- [x] Part 2: Sales > Quotes (list, search, filters), answer page (agree, new price or reject for each product, last day, comment), permissions View and Answer, setting "Offer Is Valid for (Days)" (default 7) under Customers > Customer Configuration > Wholesale Quotes. Done — 2026-12-31: tested in the admin and on Wholesale with Claude in Chrome (Q-000003 answered, then accepted). Small display fixes after that test (too-high price note, "Valid Until" without a time, quote number on one line) are not yet seen in the admin. Not checked: Reject Quote and Decline in a browser, "Sent" filter near midnight (time zone).
+- [x] Part 3: cart prices, popup, link to the order. Code written 2026-12-31. Tested in Magento with a rolled-back test: agreed prices, fixed quantity, separate lines, discount only on normal lines, ended offers, stock, free shipping, order (total, link to the quote, no second order). Done — 2026-12-31: tested on Wholesale and in the admin with Claude in Chrome (popup, "Keep both", cart, small cart, phone width, order 2000000006 from Q-000003). "View order" button and "Use quote only" tested in the browser with Q-000031. Not checked in a browser: an offer that ends while in the cart. Bulk Order page: quoted pieces in the cart no longer count for the price of new pieces, only for the stock (`RowChecker.php`, 2026-12-31; tested in the browser). Retail price warning in the cart: now checked per line, not on quoted lines (`B2B_WholesalePricing`, 2026-12-31; tested with both line orders and by the user in the browser).
+- [ ] Part 4: emails through a queue, daily expiry.
+
+Finished, for reference:
+0. `B2B_BulkOrder` on branch `b2b_bulk_order`. Merged to `main`: Done — 2026-12-31. Plan, design and file list approved by the user 2026-12-31. Code written 2026-12-31; `setup:upgrade` done (module is on in `app/etc/config.php`). Partly tested, see below.
    - Design: https://claude.ai/artifact/QVSxK2AbXBVfnaxfPbKJ7U (private to the user).
    - Bulk Search: button on All Products (Wholesale); the customer writes names and quantities (`wireless mouse, 20`), SKUs also work. It opens `/bulkorder` with the rows filled in. A guest signs in first.
    - Bulk Order page: add by name, paste a list, "Order again" (last bought products), one button adds the good rows; rows with a problem stay with the reason. Below 10 pieces: retail price with a note (replaces the "error" in FR-4 point 3).
@@ -53,7 +64,7 @@ Phase 2 — Custom modules. Marketplace is finished and in `main` (2026-12-30). 
    - Decided 2026-12-31 (user): a part of a name with one match is picked automatically ("laptop air" = Laptop Air 13); with several matches the customer chooses. Keep it.
    - Large catalog, 2026-12-31: best matches first, real number of matches, the name can be changed in the row, choices show SKU and price. One pass over the names for all lines (`ProductFinder`). Measured with made-up names, without the real product tables: 100 lines take about 1 s with 10,000 names and 5 s with 50,000. Above about 50,000 products: move the search to OpenSearch.
    - Done — 2026-12-31: tested by the user, signed in on Wholesale: Bulk Search, choosing between matches, retail price note, a real order (20 x Laptop Pro 15) and "Order again".
-   - Phone menu link (Wholesale) and Retail header (375 to 1920 px, no Bulk Order links): Done — 2026-12-31, checked in a browser with a simulated login. Next: commit, PR, wait for SonarQube, merge to `main`.
+   - Phone menu link (Wholesale) and Retail header (375 to 1920 px, no Bulk Order links): Done — 2026-12-31, checked in a browser with a simulated login.
    - Seen 2026-12-31 on the Retail home page at 375 px: the "Shop Now" button covers a part of the banner text. Not from this module; belongs to the phone layout work in "Later".
    - Open: guests on Wholesale have no clear link to All Products (option: "Include in Menu" for category 56, admin).
    - Marketplace merge: Done — 2026-12-30: PR #6, then a second PR with 5 SonarQube reliability fixes (`price-range.js`, `list-loader.js`, `b2b-header.js`, minicart `default.html`); quality gate passed. Tested as a guest on both sites. In new code use `Number.parseInt` / `Number.parseFloat`, and wait for SonarQube before merging.
@@ -74,7 +85,7 @@ Marketplace details (finished, for reference):
 3. Brand attribute `brand`. Done — 2026-12-29: 7 brands on the 11 products (example brands for test data), Brand filter tested on both sites. Option IDs in this database: Dell 212, Lenovo 213, HP 214, Samsung 215, Acer 216, Asus 217, Portronics 218. Logos in CMS block `brand_strip` (ID 24) link to `/all-products.html?brand=<ID>`. Done — 2026-12-29: all 7 tested on both sites. The IDs belong to this database, so check the links again on another server.
 4. Banner by login state. Done — 2026-12-29: tested by the user.
 5. FR-12 (Marketplace) and section 1 wording in `docs/REQUIREMENTS.md`. Done — 2026-12-29. Still to write (needs user OK): FR-13 (dashboard = restyled My Account), FR-14 (Brands), FR-9 shipping wording.
-6. Step D `B2B_BulkOrder`: see point 0; later Quotes (Phase 3), Wallet (Phase 4).
+6. Later: Wallet (Phase 4).
 7. Optional: rename "Pheripherals" → "Peripherals" (admin); real social icons in CMS block 19; Welcome Text "Default welcome msg!"; delete `docs/brand_strip.html`.
 
 ## Later (do not forget)
@@ -117,5 +128,5 @@ Marketplace details (finished, for reference):
 - New modules or patches only: `bin/magento setup:upgrade`.
 
 ## Open questions
-- Retail payment gateway; second language/currency; quote counter-offers; warehouse names and source priority.
+- Retail payment gateway; second language/currency; warehouse names and source priority.
 - Quick filters and mobile layout of All Products.

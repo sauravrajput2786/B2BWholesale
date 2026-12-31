@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <block class="Magento\Customer\Block\Account\SortLinkInterface" name="b2b-quotes-link" ifconfig="customer/b2b_wholesale/require_approval">
+                <arguments>
+                    <argument name="path" xsi:type="string">quotes</argument>
+                    <argument name="label" xsi:type="string" translate="true">My Quotes</argument>
+                    <argument name="sortOrder" xsi:type="number">234</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

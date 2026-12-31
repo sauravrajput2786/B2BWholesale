@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="B2B_QuoteManagement::quotes" title="Quotes" translate="title" module="B2B_QuoteManagement" sortOrder="15" parent="Magento_Sales::sales_operation" action="b2b_quotes/quote" resource="B2B_QuoteManagement::view"/>
+    </menu>
+</config>

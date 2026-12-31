@@ -3838,3 +3838,262 @@
         }
     }
 }
+
+// ---- Quotes (2026-12-31): Wholesale only, module B2B_QuoteManagement; the pages reuse the .b2b-bulk styles ----
+.b2b-chip {
+    background: #e8edf3;
+    border-radius: 6px;
+    color: #334155;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    white-space: nowrap;
+
+    &--info {
+        background: #dbe7f7;
+        color: #1e3a6e;
+    }
+
+    &--action {
+        background: #fdecc8;
+        color: #7a3a08;
+    }
+
+    &--good {
+        background: #dcefe2;
+        color: @b2b-forest;
+    }
+
+    &--bad {
+        background: #fde2e2;
+        color: #991b1b;
+    }
+}
+
+.b2b-quote-box {
+    border-top: 1px solid @b2b-border;
+    clear: both;
+    margin: 20px 0;
+    padding-top: 20px;
+
+    h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0 0 8px;
+    }
+
+    p {
+        margin: 0 0 12px;
+    }
+
+    .action.secondary {
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid @b2b-forest;
+        border-radius: 8px;
+        box-sizing: border-box;
+        color: @b2b-forest;
+        display: inline-flex;
+        font-weight: 600;
+        justify-content: center;
+        min-height: 48px;
+        min-width: 200px;
+        padding: 0 20px;
+
+        &:hover {
+            background: @b2b-surface;
+            text-decoration: none;
+        }
+    }
+}
+
+.b2b-quote {
+    .b2b-chip {
+        margin-right: 8px;
+    }
+
+    &__saving {
+        color: @b2b-forest;
+    }
+
+    &__asked input {
+        width: 96px;
+    }
+
+    &__items .table-caption {
+        display: none;
+    }
+
+    &__items small {
+        color: @b2b-muted;
+        display: block;
+    }
+
+    &__answer {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__error {
+        color: #991b1b;
+        margin: 0;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    // A link that looks like the other buttons of the side box.
+    .action.secondary.b2b-quote__order {
+        align-items: center;
+        border: 1px solid @b2b-forest;
+        box-sizing: border-box;
+        display: flex;
+        font-weight: 600;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 20px;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    &__messages {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            margin: 0 0 16px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        small {
+            color: @b2b-muted;
+            font-size: 13px;
+        }
+
+        p {
+            margin: 4px 0 0;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+    }
+}
+
+// "Already in your cart": the two choices are cards of the same size.
+.b2b-quote-same {
+    ul {
+        margin: 0 0 16px;
+        padding-left: 20px;
+    }
+
+    li {
+        margin-bottom: 6px;
+        overflow-wrap: anywhere;
+    }
+
+    &__choices {
+        display: grid;
+        gap: 12px;
+    }
+
+    &__choice {
+        border: 1px solid @b2b-border;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+
+        p {
+            flex: 1;
+            margin: 0;
+        }
+
+        .action {
+            min-height: 48px;
+            width: 100%;
+        }
+    }
+}
+
+// Quoted lines in the cart: the quantity is agreed, so it does not look like a field.
+.b2b-cart-line-note {
+    color: @b2b-forest;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+.cart.table-wrapper .b2b-cart-line-fixed .input-text.qty {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.b2b-minicart-fixed {
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .b2b-quote-same__choices {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .b2b-quote__table {
+        th:nth-child(5),
+        td:nth-child(5) {
+            text-align: right;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    // Card: name and remove, then quantity, asked price and total with small labels, then the wholesale price.
+    .b2b-bulk__row.b2b-quote__row {
+        > td[data-th]:before {
+            color: @b2b-muted;
+            content: attr(data-th);
+            display: block;
+            font-size: 13px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .b2b-bulk__qty {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .b2b-quote__asked {
+            grid-column: 2;
+        }
+
+        .b2b-bulk__sum {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .b2b-bulk__price {
+            grid-column: ~"1 / 4";
+            grid-row: 3;
+            text-align: left;
+
+            &[data-th]:before {
+                display: inline;
+                margin-right: 6px;
+            }
+        }
+    }
+
+    .b2b-quote-box .action.secondary {
+        width: 100%;
+    }
+}

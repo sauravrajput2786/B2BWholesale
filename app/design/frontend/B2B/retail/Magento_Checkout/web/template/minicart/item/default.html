@@ -4,7 +4,7 @@
  * See COPYING.txt for license details.
  */
 -->
-<!-- Copy of the Magento_Checkout file. Changes: the sold-out class on the next line, and the "for", "id" and text of the Qty field (Knockout replaces them for each product). -->
+<!-- Copy of the Magento_Checkout file. Changes: the sold-out class on the next line, and the "for", "id" and text of the Qty field (Knockout replaces them for each product). Quoted lines ("b2b_is_quoted") show their quantity as text and have no Edit link. -->
 <li class="item product product-item" data-role="product-item" data-bind="css: {'b2b-minicart-soldout': $data.b2b_sold_out}">
     <div class="product">
         <!-- ko if: product_has_url -->
@@ -72,6 +72,13 @@
                 <!-- /ko -->
                 <!-- /ko -->
 
+                <!-- ko if: $data.b2b_is_quoted -->
+                <div class="details-qty qty">
+                    <span class="label" data-bind="i18n: 'Qty'"></span>
+                    <span class="b2b-minicart-fixed" data-bind="text: qty"></span>
+                </div>
+                <!-- /ko -->
+                <!-- ko ifnot: $data.b2b_is_quoted -->
                 <div class="details-qty qty">
                     <label class="label" for="cart-item-qty" data-bind="i18n: 'Qty', attr: {
                            for: 'cart-item-'+item_id+'-qty'}">Qty</label>
@@ -95,10 +102,11 @@
                         <span data-bind="i18n: 'Update'"></span>
                     </button>
                 </div>
+                <!-- /ko -->
             </div>
 
             <div class="product actions">
-                <!-- ko if: is_visible_in_site_visibility -->
+                <!-- ko if: is_visible_in_site_visibility && !$data.b2b_is_quoted -->
                 <div class="primary">
                     <a data-bind="attr: {href: configure_url, title: $t('Edit item')}" class="action edit">
                         <span data-bind="i18n: 'Edit'"></span>

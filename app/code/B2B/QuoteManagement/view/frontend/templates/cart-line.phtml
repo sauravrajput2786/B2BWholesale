@@ -1,0 +1,15 @@
+<?php
+/**
+ * Note for a quoted line in the cart. The script turns its quantity field into plain text.
+ *
+ * @var \Magento\Checkout\Block\Cart\Additional\Info $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$item = $block->getItem();
+$note = $item ? $block->getData('view_model')->getNote($item) : '';
+if ($note === '') {
+    return;
+}
+?>
+<p class="b2b-cart-line-note" data-mage-init='{"B2B_QuoteManagement/js/cart-line": {}}'><?= $escaper->escapeHtml($note) ?></p>

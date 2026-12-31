@@ -87,12 +87,14 @@ Rules:
 
 ### FR-5 Quote management: `QuoteManagement`
 1. A wholesale customer clicks **Request Quote** from the cart or a product. A quote has items, quantities and a note.
+   Changed 2026-12-31: a customer needs at least 50 pieces of a product to ask for a price (admin setting). From 10 pieces they get the wholesale price without a quote.
 2. Status: Submitted → Under Review → Approved / Rejected / Countered → Accepted / Declined / Expired → Converted.
 3. Admin edits quoted prices, adds comments and sets an expiry date.
 4. The customer sees "My Quotes" in the account area. They can accept or decline, and can only see their own quotes.
 5. An accepted quote converts to a cart at the approved prices.
 6. Emails go out on submission and on each status change, sent through a message queue.
 7. A cron job expires old quotes.
+   Done — 2026-12-31: points 1 to 5, tested on Wholesale and in the admin. Points 6 and 7 are next.
 
 ### FR-6 Inventory and low-stock alerts: `StockAlert`
 1. Stock is managed by Magento's own inventory (MSI) with **multiple warehouses**:
@@ -210,6 +212,6 @@ Still to decide:
 3. ~~Local environment and domains~~ — Done: Apache on port 8001, `localhost:8001` (Retail) and `wholesale.localhost:8001` (Wholesale).
 4. Payment gateway for the retail site.
 5. Whether the wholesale site gets a second language or currency store view.
-6. Whether quotes allow customer counter-offers.
+6. ~~Whether quotes allow customer counter-offers~~ — Done, 2026-12-31: not in v1. The customer asks a price for each product and accepts or declines the whole offer.
 7. How many warehouses, their names and locations, and which website each one serves.
 8. Source selection rule: by priority or by distance (distance needs a geocoding provider).

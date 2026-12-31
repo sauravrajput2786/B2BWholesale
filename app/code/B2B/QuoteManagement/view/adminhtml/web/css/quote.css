@@ -1,0 +1,74 @@
+.b2b-quote .admin__table-wrapper {
+    margin: 0 0 24px;
+    overflow-x: auto;
+}
+
+.b2b-quote [data-role="price"] {
+    max-width: 110px;
+}
+
+.b2b-quote-number {
+    white-space: nowrap;
+}
+
+.b2b-quote__columns {
+    display: grid;
+    gap: 24px;
+}
+
+.b2b-quote__box {
+    border: 1px solid #d6d6d6;
+    margin: 0 0 24px;
+    padding: 20px;
+}
+
+.b2b-quote__box h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.b2b-quote__box label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.b2b-quote__box textarea {
+    width: 100%;
+}
+
+.b2b-quote__box dl {
+    display: grid;
+    gap: 8px 16px;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 0;
+}
+
+.b2b-quote__box dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.b2b-quote__entry {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.b2b-quote__entry small {
+    color: #595959;
+    display: block;
+}
+
+.page-actions .b2b-quote-back {
+    display: inline-block;
+    margin: 0 12px;
+    padding: 8px 0;
+}
+
+@media (min-width: 1024px) {
+    .b2b-quote__columns {
+        grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    }
+}

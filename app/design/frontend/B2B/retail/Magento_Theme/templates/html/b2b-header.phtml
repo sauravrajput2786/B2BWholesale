@@ -46,6 +46,7 @@ $initConfig = [
             <li><a href="<?= $escaper->escapeUrl($block->getUrl('sales/order/history')) ?>"><?= $escaper->escapeHtml(__('My Orders')) ?></a></li>
             <?php if ($isWholesale): ?>
                 <li><a href="<?= $escaper->escapeUrl($block->getUrl('bulkorder')) ?>"><?= $escaper->escapeHtml(__('Bulk Order')) ?></a></li>
+                <li><a href="<?= $escaper->escapeUrl($block->getUrl('quotes')) ?>"><?= $escaper->escapeHtml(__('My Quotes')) ?></a></li>
             <?php else: ?>
                 <li><a href="<?= $escaper->escapeUrl($block->getUrl('wishlist')) ?>"><?= $escaper->escapeHtml(__('Wish List')) ?></a></li>
             <?php endif; ?>

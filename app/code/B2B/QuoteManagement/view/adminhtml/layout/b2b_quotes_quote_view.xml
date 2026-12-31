@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="B2B_QuoteManagement::css/quote.css"/>
+    </head>
+    <body>
+        <referenceContainer name="page.main.actions">
+            <block class="Magento\Backend\Block\Template" name="b2b.quote.actions" template="B2B_QuoteManagement::quote/actions.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">B2B\QuoteManagement\ViewModel\Adminhtml\QuoteAnswer</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template" name="b2b.quote.view" template="B2B_QuoteManagement::quote/view.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">B2B\QuoteManagement\ViewModel\Adminhtml\QuoteAnswer</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
