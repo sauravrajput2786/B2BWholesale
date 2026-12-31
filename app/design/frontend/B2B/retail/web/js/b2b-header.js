@@ -49,7 +49,7 @@ define([
         function render(data) {
             var loggedIn = !!(data && data.fullname);
 
-            $root.find('[data-b2b-user]').add($location).prop('hidden', !loggedIn);
+            $root.find('[data-b2b-user]').add('.b2b-mobile-home [data-b2b-user]').add($location).prop('hidden', !loggedIn);
             $root.find('[data-b2b-guest]').prop('hidden', loggedIn);
             if (!loggedIn) {
                 return;

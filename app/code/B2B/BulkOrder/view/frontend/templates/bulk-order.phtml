@@ -1,0 +1,86 @@
+<?php
+/**
+ * Bulk order page. bulk-order.js fills the table, the summary and "Order again".
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\BulkOrder\ViewModel\BulkOrder $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<div class="b2b-bulk" data-mage-init='<?= $escaper->escapeHtmlAttr($viewModel->getJsConfig()) ?>'>
+    <p class="b2b-bulk__intro">
+        <?= $escaper->escapeHtml(__(
+            'Search by name, set the quantities, and add everything to your cart in one step. '
+            . 'Buy %1 or more pieces of a product to get the wholesale price.',
+            $viewModel->getMinQty()
+        )) ?>
+    </p>
+    <div class="b2b-bulk__columns">
+        <div class="b2b-bulk__main">
+            <div class="b2b-bulk__search" data-role="search">
+                <label for="b2b-bulk-term"><?= $escaper->escapeHtml(__('Add a product by name')) ?></label>
+                <input type="text" id="b2b-bulk-term" class="input-text" data-role="term" autocomplete="off" maxlength="100"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Type a product name')) ?>">
+                <ul class="b2b-bulk__suggestions" data-role="suggestions" hidden></ul>
+            </div>
+            <p class="b2b-bulk__status" data-role="status" role="status"></p>
+            <p class="b2b-bulk__empty" data-role="empty">
+                <?= $escaper->escapeHtml(__('Your list is empty. Add a product by name or paste a list.')) ?>
+            </p>
+            <table class="b2b-bulk__table" data-role="table" hidden>
+                <caption class="b2b-sr"><?= $escaper->escapeHtml(__('Products in this bulk order')) ?></caption>
+                <thead>
+                    <tr>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Quantity')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Price')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Total')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Stock')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Remove')) ?></th>
+                    </tr>
+                </thead>
+                <tbody data-role="rows"></tbody>
+            </table>
+            <section class="b2b-bulk__again" data-role="again" hidden>
+                <h2><?= $escaper->escapeHtml(__('Order again')) ?></h2>
+                <ul data-role="again-list"></ul>
+            </section>
+        </div>
+        <aside class="b2b-bulk__side">
+            <section class="b2b-bulk__box">
+                <h2><?= $escaper->escapeHtml(__('Summary')) ?></h2>
+                <dl>
+                    <div><dt><?= $escaper->escapeHtml(__('Products ready to add')) ?></dt><dd data-role="ready">0</dd></div>
+                    <div><dt><?= $escaper->escapeHtml(__('Pieces')) ?></dt><dd data-role="pieces">0</dd></div>
+                    <div class="b2b-bulk__problems" data-role="problems" hidden>
+                        <dt><?= $escaper->escapeHtml(__('Rows that need a fix')) ?></dt><dd data-role="errors">0</dd>
+                    </div>
+                    <div class="b2b-bulk__total"><dt><?= $escaper->escapeHtml(__('Total')) ?></dt><dd data-role="total">–</dd></div>
+                </dl>
+                <button type="button" class="action primary" data-role="add" disabled>
+                    <span data-role="add-label"><?= $escaper->escapeHtml(__('Add to cart')) ?></span>
+                </button>
+                <a class="b2b-bulk__cart" href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>">
+                    <?= $escaper->escapeHtml(__('View cart')) ?>
+                </a>
+                <p class="b2b-bulk__hint">
+                    <?= $escaper->escapeHtml(__('Rows that need a fix stay here, so you can correct them.')) ?>
+                </p>
+            </section>
+            <form class="b2b-bulk__box" data-role="paste">
+                <h2><?= $escaper->escapeHtml(__('Paste a list')) ?></h2>
+                <label for="b2b-bulk-list">
+                    <?= $escaper->escapeHtml(__('One product per line: name, then quantity. SKUs work too.')) ?>
+                </label>
+                <textarea id="b2b-bulk-list" rows="4" data-role="list"
+                          placeholder="<?= $escaper->escapeHtmlAttr(__('wireless mouse, 20')) ?>&#10;<?=
+                            $escaper->escapeHtmlAttr(__('laptop air, 10')) ?>"></textarea>
+                <button type="submit" class="action secondary">
+                    <span><?= $escaper->escapeHtml(__('Add to the order')) ?></span>
+                </button>
+            </form>
+        </aside>
+    </div>
+</div>

@@ -52,14 +52,16 @@ Order rule: build backend logic first, frontend screens last. Backend does not w
   - Changed — 2026-12-22: replaced by "show Wholesale prices to everyone on the Wholesale website, require an account to buy". Prices are no longer hidden. Done so far: Featured Products slider reads the Wholesale group price from `catalogrule_product_price` for every visitor on a "Require Approval" website; guest checkout is off. Done — 2026-12-22 (code written, not yet tested): plugin `ShowWholesalePriceToVisitors` (after `CatalogRulePrice::getValue`, in `etc/frontend/di.xml`) shows the Wholesale rule price to visitors outside the Wholesale group on product, category and search pages; uses the existing per-website "Wholesale Customer Group" setting (`MinQtyRule::getWholesaleGroupId`). Still to do: an optional plugin to show the sign-in popup when a guest adds to cart on a product page.
 
 ### Step D — B2B_BulkOrder (backend)
-Next task. Plan proposed 2026-12-30, waiting for the user's OK: see `docs/PROJECT_STATUS.md`, "Next task". CSV upload is not in v1.
-- [ ] D1. Parse SKU and quantity rows, and CSV upload
-- [ ] D2. Validate against salable quantity
-- [ ] D3. Add valid rows to the cart, return errors for the rest
+Plan and design approved 2026-12-31. Details in `docs/PROJECT_STATUS.md`, "Next task".
+- [x] D1. Parse name or SKU and quantity rows (CSV upload is not in v1)
+- [x] D2. Validate against salable quantity
+- [x] D3. Add valid rows to the cart, return errors for the rest
+  Done — 2026-12-31: module `B2B_BulkOrder`, tested by the user with a real order on Wholesale (desktop).
 
 ### Step E — Frontend screens (needs A1, A3 and the designs)
 - [ ] E1. Wholesale registration form and the pending-approval message
-- [ ] E2. Bulk order page
+- [x] E2. Bulk order page
+  Done — 2026-12-31: `/bulkorder`, with "Order again", and Bulk Search on All Products.
 - [ ] E3. Logged-in header: Welcome name, My Account and Sign Out visible and working on both sites (added 2026-12-22)
   Done — 2026-12-23: header arrow next to "Welcome, name!" fixed (LESS colour override on `.action.switch:before/:after` in `B2B/retail` `_extend.less`); tested on Retail, Sign Out works.
   - Found 2026-12-22: the Luma arrow (`.customer-welcome .action.switch`, white) was invisible on the white header panel. LESS fix written in `B2B/retail` `_extend.less`, not yet tested.

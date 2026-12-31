@@ -1,0 +1,30 @@
+<?php
+/**
+ * "Bulk Search" on All Products. The list travels in the browser to the bulk order page, which checks it.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\BulkOrder\ViewModel\BulkOrder $viewModel */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->isAllProductsPage()) {
+    return;
+}
+?>
+<div class="b2b-bulk-search" data-mage-init='{"B2B_BulkOrder/js/bulk-search": {}}'
+     data-page-url="<?= $escaper->escapeUrl($viewModel->getPageUrl()) ?>">
+    <button type="button" class="action primary" data-role="open">
+        <span><?= $escaper->escapeHtml(__('Bulk Search')) ?></span>
+    </button>
+    <form class="b2b-bulk-search__form" data-role="form" hidden>
+        <label for="b2b-bulk-search-list">
+            <?= $escaper->escapeHtml(__('Write what you need, one product per line: name, then quantity.')) ?>
+        </label>
+        <textarea id="b2b-bulk-search-list" rows="7" data-role="list"
+                  placeholder="<?= $escaper->escapeHtmlAttr(__('wireless mouse, 20')) ?>&#10;<?=
+                    $escaper->escapeHtmlAttr(__('laptop air, 10')) ?>"></textarea>
+        <p class="b2b-bulk__hint"><?= $escaper->escapeHtml(__('You can also paste from Excel. SKUs work too.')) ?></p>
+        <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Find products')) ?></span></button>
+    </form>
+</div>
