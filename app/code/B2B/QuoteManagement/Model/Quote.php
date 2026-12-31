@@ -19,7 +19,12 @@ class Quote extends AbstractModel
 
     public function getNumber(): string
     {
-        return sprintf('Q-%06d', (int) $this->getId());
+        return self::formatNumber((int) $this->getId());
+    }
+
+    public static function formatNumber(int $quoteId): string
+    {
+        return sprintf('Q-%06d', $quoteId);
     }
 
     public function getStatus(): string

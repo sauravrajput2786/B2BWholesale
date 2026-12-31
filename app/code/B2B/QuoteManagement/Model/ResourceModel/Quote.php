@@ -118,6 +118,23 @@ class Quote extends AbstractDb
     }
 
     /**
+     * Offers with a last day before the given day that are not marked as expired yet.
+     *
+     * @param string $day Y-m-d
+     * @return array<int, array<string, string|null>>
+     */
+    public function getOffersEndedBefore(string $day): array
+    {
+        $connection = $this->getConnection();
+        $select = $connection->select()
+            ->from($this->getMainTable(), ['quote_id', 'store_id', 'expires_at'])
+            ->where('status IN (?)', Status::CAN_EXPIRE)
+            ->where('expires_at < ?', $day);
+
+        return $connection->fetchAll($select);
+    }
+
+    /**
      * What was agreed for the quoted lines of a cart.
      *
      * @param int[] $itemIds

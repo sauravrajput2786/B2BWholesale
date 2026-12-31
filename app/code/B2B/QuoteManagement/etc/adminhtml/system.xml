@@ -14,6 +14,11 @@
                     <validate>required-entry validate-digits validate-greater-than-zero</validate>
                     <comment>The date that is filled in when you answer a quote. You can change it for each quote.</comment>
                 </field>
+                <field id="sales_email" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Sales Team Email</label>
+                    <validate>validate-email</validate>
+                    <comment>Gets an email for each new request and each answer of a customer. When empty, the emails go to the Sales Representative in Store Email Addresses.</comment>
+                </field>
             </group>
         </section>
     </system>

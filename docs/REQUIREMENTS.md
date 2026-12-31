@@ -94,7 +94,7 @@ Rules:
 5. An accepted quote converts to a cart at the approved prices.
 6. Emails go out on submission and on each status change, sent through a message queue.
 7. A cron job expires old quotes.
-   Done — 2026-12-31: points 1 to 5, tested on Wholesale and in the admin. Points 6 and 7 are next.
+   Done — 2026-12-31: points 1 to 5, tested on Wholesale and in the admin. Points 6 and 7: Done — 2026-12-31: tested with Mailpit; the customer gets no quote email when an order closes the quote, only Magento's order email.
 
 ### FR-6 Inventory and low-stock alerts: `StockAlert`
 1. Stock is managed by Magento's own inventory (MSI) with **multiple warehouses**:

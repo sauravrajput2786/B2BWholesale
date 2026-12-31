@@ -1,0 +1,43 @@
+<?php
+/**
+ * Products of a quote in an email. The rows come from the email variable "items".
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$items = (array) $block->getData('items');
+if (!$items) {
+    return;
+}
+// A new request has no offer yet.
+$hasOffer = isset($items[0]['offer']);
+?>
+<table class="email-items">
+    <thead>
+        <tr>
+            <th class="item-info"><?= $escaper->escapeHtml(__('Product')) ?></th>
+            <th class="item-qty"><?= $escaper->escapeHtml(__('Qty')) ?></th>
+            <th class="item-price"><?= $escaper->escapeHtml(__('Wholesale Price')) ?></th>
+            <th class="item-price"><?= $escaper->escapeHtml(__('Asked Price')) ?></th>
+            <?php if ($hasOffer): ?>
+                <th class="item-price"><?= $escaper->escapeHtml(__('Offer Price')) ?></th>
+            <?php endif; ?>
+        </tr>
+    </thead>
+    <?php foreach ($items as $item): ?>
+        <tbody>
+            <tr>
+                <td class="item-info">
+                    <p class="product-name"><?= $escaper->escapeHtml($item['name']) ?></p>
+                    <p class="sku"><?= $escaper->escapeHtml(__('SKU')) ?>: <?= $escaper->escapeHtml($item['sku']) ?></p>
+                </td>
+                <td class="item-qty"><?= (int) $item['qty'] ?></td>
+                <td class="item-price"><?= $escaper->escapeHtml($item['wholesale']) ?></td>
+                <td class="item-price"><?= $escaper->escapeHtml($item['asked']) ?></td>
+                <?php if ($hasOffer): ?>
+                    <td class="item-price"><strong><?= $escaper->escapeHtml($item['offer']) ?></strong></td>
+                <?php endif; ?>
+            </tr>
+        </tbody>
+    <?php endforeach; ?>
+</table>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace B2B\QuoteManagement\Model;
 
+use B2B\QuoteManagement\Model\Email\Queue;
 use B2B\QuoteManagement\Model\ResourceModel\Quote as QuoteResource;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Exception\LocalizedException;
@@ -21,7 +22,8 @@ class AdminQuotes
         private readonly QuoteFactory $quoteFactory,
         private readonly QuoteResource $quoteResource,
         private readonly ScopeConfigInterface $scopeConfig,
-        private readonly TimezoneInterface $timezone
+        private readonly TimezoneInterface $timezone,
+        private readonly Queue $emailQueue
     ) {
     }
 
@@ -96,6 +98,7 @@ class AdminQuotes
             $this->quoteResource->rollBack();
             throw $e;
         }
+        $this->emailQueue->add($quoteId, $status);
 
         return $status;
     }

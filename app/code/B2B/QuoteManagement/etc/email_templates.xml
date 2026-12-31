@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="b2b_quote_customer_received" label="Quote Request Received" file="customer_received.html" type="html" module="B2B_QuoteManagement" area="frontend"/>
+    <template id="b2b_quote_customer_offer" label="Quote Offer Ready" file="customer_offer.html" type="html" module="B2B_QuoteManagement" area="frontend"/>
+    <template id="b2b_quote_customer_rejected" label="Quote Rejected" file="customer_rejected.html" type="html" module="B2B_QuoteManagement" area="frontend"/>
+    <template id="b2b_quote_customer_ended" label="Quote Offer Ended" file="customer_ended.html" type="html" module="B2B_QuoteManagement" area="frontend"/>
+    <template id="b2b_quote_sales_new" label="New Quote Request (Sales Team)" file="sales_new.html" type="html" module="B2B_QuoteManagement" area="frontend"/>
+    <template id="b2b_quote_sales_answered" label="Quote Offer Answered (Sales Team)" file="sales_answered.html" type="html" module="B2B_QuoteManagement" area="frontend"/>
+</config>

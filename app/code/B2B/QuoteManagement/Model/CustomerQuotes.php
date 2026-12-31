@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace B2B\QuoteManagement\Model;
 
+use B2B\QuoteManagement\Model\Email\Queue;
 use B2B\QuoteManagement\Model\ResourceModel\Quote as QuoteResource;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Store\Model\StoreManagerInterface;
@@ -18,7 +19,8 @@ class CustomerQuotes
         private readonly QuoteResource $quoteResource,
         private readonly RequestChecker $requestChecker,
         private readonly StoreManagerInterface $storeManager,
-        private readonly TimezoneInterface $timezone
+        private readonly TimezoneInterface $timezone,
+        private readonly Queue $emailQueue
     ) {
     }
 
@@ -54,6 +56,7 @@ class CustomerQuotes
             $this->quoteResource->addItems($quoteId, $items);
             $this->quoteResource->addHistory($quoteId, Status::AUTHOR_CUSTOMER, Status::SUBMITTED, $note);
         });
+        $this->emailQueue->add((int) $quote->getId(), Status::SUBMITTED);
 
         return $quote;
     }
@@ -88,6 +91,9 @@ class CustomerQuotes
                 $this->quoteResource->addHistory($quoteId, Status::AUTHOR_CUSTOMER, $status);
             }
         });
+        if ($answered) {
+            $this->emailQueue->add($quoteId, $status);
+        }
 
         return $answered;
     }

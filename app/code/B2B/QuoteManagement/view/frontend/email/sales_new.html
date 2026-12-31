@@ -1,0 +1,29 @@
+<!--@subject {{trans "New quote request %number" number=$quote_number}} @-->
+<!--@vars {
+"var quote_number":"Quote Number",
+"var customer_name":"Customer Name",
+"var customer_email":"Customer Email",
+"var item_count":"Number of Products",
+"var asked_total":"Total the Customer Asked For",
+"var wholesale_total":"Total at Wholesale Prices",
+"var comment|escape|nl2br":"Comment",
+"layout handle=\"b2b_quote_email_items\" items=$items area=\"frontend\"":"Product Table"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p>{{trans "A customer sent the quote request %number." number=$quote_number}}</p>
+<p>
+    {{trans "Customer:"}} <strong>{{var customer_name}}</strong><br/>
+    {{trans "Email:"}} <strong>{{var customer_email}}</strong><br/>
+    {{trans "Products:"}} <strong>{{var item_count}}</strong><br/>
+    {{trans "Total at wholesale prices:"}} <strong>{{var wholesale_total}}</strong><br/>
+    {{trans "Total the customer asks for:"}} <strong>{{var asked_total}}</strong>
+</p>
+{{layout handle="b2b_quote_email_items" items=$items area="frontend"}}
+{{depend comment}}
+<p><strong>{{trans "Note from the customer:"}}</strong><br/>{{var comment|escape|nl2br}}</p>
+{{/depend}}
+<p>{{trans "To answer, open Sales > Quotes in the admin."}}</p>
+
+{{template config_path="design/email/footer_template"}}

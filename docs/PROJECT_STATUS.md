@@ -3,7 +3,7 @@
 Last updated: 2026-12-31
 
 ## Current phase
-Phase 3 — Business logic. Marketplace (2026-12-30) and `B2B_BulkOrder` (2026-12-31) are finished and in `main`. Now: `B2B_QuoteManagement` (FR-5), parts 1 and 2 of 4 done and tested, part 3 (cart) is done and tested, part 4 (emails, daily expiry) is next.
+Phase 3 — Business logic. Marketplace (2026-12-30) and `B2B_BulkOrder` (2026-12-31) are finished and in `main`. `B2B_QuoteManagement` (FR-5): all 4 parts done and tested (2026-12-31) on branch `b2b_quote_management`; next: commit and push part 4, then the PR to `main`.
 
 ## Done (short)
 - Requirements v1.0 (`docs/REQUIREMENTS.md`); Phase 1 foundation: Retail + Wholesale websites, one catalog, MSI sources/stocks, customer groups. Done — 2026-12.
@@ -42,15 +42,21 @@ Phase 3 — Business logic. Marketplace (2026-12-30) and `B2B_BulkOrder` (2026-1
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-**Start here: `B2B_QuoteManagement`** on branch `b2b_quote_management`. Flow, rules and design approved by the user 2026-12-31.
+**Start here: commit and push part 4 of `B2B_QuoteManagement`** (branch `b2b_quote_management`), then the PR to `main` and wait for the checks. After that: the next Phase 3 module. Flow, rules and design approved by the user 2026-12-31.
 - Design: https://claude.ai/artifact/LYDAqWuMzRqW3s7L9JyjoJ (private to the user).
 - Flow: the customer asks a price for each product, admin agrees, offers another price or rejects each one, the customer accepts or declines the whole offer (one round, no counter-offer), the agreed products go into the cart, the order closes the quote.
 - Rules: Wholesale only; 50 pieces or more per product (user decision 2026-12-31, was 10; admin setting "Minimum Quantity per Product" under Wholesale Quotes; quotes already sent stay valid; tested in the browser); 100 products per quote; fixed quantity; no discount on quoted products, but free shipping must still work (so do not use Magento's `no_discount`, it also stops free shipping); a quote does not reserve stock and can be ordered once.
 - Same product already in the cart: popup "Use quote only" or "Keep both"; quoted lines never merge with normal lines.
 - [x] Part 1: 3 tables (`b2b_quote`, `b2b_quote_item`, `b2b_quote_history`), Request a Quote (`/quotes/request`), My Quotes (`/quotes`), quote page with Accept and Decline, buttons on the product page and in the cart, menu links. Code written 2026-12-31; tables created (the first `setup:upgrade` with a new module skipped them, a second run created them: check with `setup:db:status`). Tested: guest access on both sites, list reading, prices, sending and owner checks, page script in a browser with sample answers. Also stock limits and the offer page with its buttons. Done — 2026-12-31: tested signed in on Wholesale with Claude in Chrome (request, prices, pasted list, sending Q-000003, cart button, 404 on Retail, narrow width). Fixed after it, to be looked at once more: page line under My Quotes, space under the Request Quote box. Not tested: a real phone, a signed-in Retail customer.
 - [x] Part 2: Sales > Quotes (list, search, filters), answer page (agree, new price or reject for each product, last day, comment), permissions View and Answer, setting "Offer Is Valid for (Days)" (default 7) under Customers > Customer Configuration > Wholesale Quotes. Done — 2026-12-31: tested in the admin and on Wholesale with Claude in Chrome (Q-000003 answered, then accepted). Small display fixes after that test (too-high price note, "Valid Until" without a time, quote number on one line) are not yet seen in the admin. Not checked: Reject Quote and Decline in a browser, "Sent" filter near midnight (time zone).
-- [x] Part 3: cart prices, popup, link to the order. Code written 2026-12-31. Tested in Magento with a rolled-back test: agreed prices, fixed quantity, separate lines, discount only on normal lines, ended offers, stock, free shipping, order (total, link to the quote, no second order). Done — 2026-12-31: tested on Wholesale and in the admin with Claude in Chrome (popup, "Keep both", cart, small cart, phone width, order 2000000006 from Q-000003). "View order" button and "Use quote only" tested in the browser with Q-000031. Not checked in a browser: an offer that ends while in the cart. Bulk Order page: quoted pieces in the cart no longer count for the price of new pieces, only for the stock (`RowChecker.php`, 2026-12-31; tested in the browser). Retail price warning in the cart: now checked per line, not on quoted lines (`B2B_WholesalePricing`, 2026-12-31; tested with both line orders and by the user in the browser).
-- [ ] Part 4: emails through a queue, daily expiry.
+- [x] Part 3: cart prices, popup, link to the order. Code written 2026-12-31. Tested in Magento with a rolled-back test: agreed prices, fixed quantity, separate lines, discount only on normal lines, ended offers, stock, free shipping, order (total, link to the quote, no second order). Done — 2026-12-31: tested on Wholesale and in the admin with Claude in Chrome (popup, "Keep both", cart, small cart, phone width, order 2000000006 from Q-000003). "View order" button and "Use quote only" tested in the browser with Q-000031. Bulk Order page: quoted pieces in the cart no longer count for the price of new pieces, only for the stock (`RowChecker.php`, 2026-12-31; tested in the browser). Retail price warning in the cart: now checked per line, not on quoted lines (`B2B_WholesalePricing`, 2026-12-31; tested with both line orders and by the user in the browser).
+- [x] Part 4: emails through a queue, daily expiry, quote number in the order comments (admin only). Done — 2026-12-31: tested with a rolled-back test, and on Wholesale with Mailpit (Q-000043 to Q-000045 and Q-000054).
+  - Emails: request received, offer ready, rejected and offer ended (customer); new request, accepted or declined (sales team). Product table in four of them (not in rejected and ended). Code: `Model/Email/`, `view/frontend/email/`, `email/items.phtml`.
+  - Queue `b2b.quote.email` in the database; Docker cron sends it. After pulling: `setup:upgrade` (adds the queue). After a change in the email code: `queue:consumers:restart`.
+  - Daily job at 00:10 (`Cron/ExpireOffers.php`). An offer that ended in the cart is removed with a message: tested by the user.
+  - Setting "Sales Team Email" under Wholesale Quotes (database, not in Git; now `sales-team@example.com`). Empty: Magento's Sales Representative address.
+  - A failed email is logged and not sent again.
+  - Not checked in a browser: the Offer Price column in a real email, the quote number in a new order (both pass in the server test).
 
 Finished, for reference:
 0. `B2B_BulkOrder` on branch `b2b_bulk_order`. Merged to `main`: Done — 2026-12-31. Plan, design and file list approved by the user 2026-12-31. Code written 2026-12-31; `setup:upgrade` done (module is on in `app/etc/config.php`). Partly tested, see below.
@@ -92,6 +98,7 @@ Marketplace details (finished, for reference):
 - [ ] Marketplace, small checks: a new 3-star review and the "3 stars" filter; "Notify me" in Quick view and the Recently viewed row with a real sold-out product.
 - [ ] Optional (admin): Brand above RAM and Storage on category pages: Position 1 for `ram_size`, 2 for `storage_capacity`, then refresh Page Cache.
 - [ ] Before going live: replace the example RAM and Storage values with the real ones.
+- [ ] Before going live, all emails (quotes and orders too): set the logo, it is LUMA now. Admin: Content > Design > Configuration > each store view > Transactional Emails > Logo Image. Also set the real Sales Team Email.
 - "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 - [ ] Marketplace, remaining features (user wants all of them, on phones too, 2026-12-29). Details: `docs/REQUIREMENTS.md` FR-12.
   - Stage 1: Stock filter, quick filter chips, "Newest" sorting, rating filter. Done — 2026-12-29.

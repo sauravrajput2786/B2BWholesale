@@ -1,0 +1,41 @@
+<!--@subject {{trans "Your offer is ready: quote %number" number=$quote_number}} @-->
+<!--@vars {
+"var quote_number":"Quote Number",
+"var customer_name":"Customer Name",
+"var asked_total":"Total the Customer Asked For",
+"var offered_total":"Total of the Offer",
+"var valid_until":"Last Day of the Offer",
+"var comment|escape|nl2br":"Comment",
+"var this.getUrl($store,'quotes/quote/view',[id:$quote_id,_nosid:1])":"Quote URL",
+"layout handle=\"b2b_quote_email_items\" items=$items area=\"frontend\"":"Product Table"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "%name," name=$customer_name}}</p>
+<p>{{trans "Our offer for quote %number is ready. Open the quote to see the price of each product, then accept or decline the offer." number=$quote_number}}</p>
+<p>
+    {{trans "Total you asked for:"}} <strong>{{var asked_total}}</strong><br/>
+    {{trans "Total of our offer:"}} <strong>{{var offered_total}}</strong><br/>
+    {{trans "Valid until:"}} <strong>{{var valid_until}}</strong>
+</p>
+{{layout handle="b2b_quote_email_items" items=$items area="frontend"}}
+{{depend comment}}
+<p><strong>{{trans "Message from our sales team:"}}</strong><br/>{{var comment|escape|nl2br}}</p>
+{{/depend}}
+
+<table class="button" width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td>
+            <table class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
+                <tr>
+                    <td align="center">
+                        <a href="{{var this.getUrl($store,'quotes/quote/view',[id:$quote_id,_nosid:1])}}" target="_blank">{{trans "View Offer"}}</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

@@ -88,7 +88,8 @@ Done when: the Phase 2 acceptance test in `REQUIREMENTS.md` section 7 passes.
   Done — 2026-12-31: list, filters, answer and accept tested in a browser.
 - [x] Q3. Quoted prices in the cart, link to the order
   Done — 2026-12-31: popup, fixed prices and quantities, order; quotes start at 50 pieces per product; tested in a browser.
-- [ ] Q4. Emails through a queue, daily expiry
+- [x] Q4. Emails through a queue, daily expiry
+  Done — 2026-12-31: 6 emails, daily expiry job, quote number in the order comments, Sales Team Email setting; tested with Mailpit.
 
 `StockAlert` and returns: not started.
 
@@ -99,6 +100,7 @@ Payment and shipping per website, REST and GraphQL with ACL. Not started.
 Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 
 ## Later (do not forget)
+- [ ] Before going live: set the email logo (it is LUMA now) in Content > Design > Configuration for each store view, and the real Sales Team Email under Wholesale Quotes.
 - "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
 - [ ] Coding standard: `md5()` in `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 (found 2026-12-29).

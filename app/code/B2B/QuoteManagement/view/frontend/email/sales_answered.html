@@ -1,0 +1,25 @@
+<!--@subject {{trans "Quote %number: offer %answer" number=$quote_number answer=$status_label}} @-->
+<!--@vars {
+"var quote_number":"Quote Number",
+"var customer_name":"Customer Name",
+"var customer_email":"Customer Email",
+"var offered_total":"Total of the Offer",
+"var valid_until":"Last Day of the Offer",
+"var status_label":"Answer of the Customer",
+"layout handle=\"b2b_quote_email_items\" items=$items area=\"frontend\"":"Product Table"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p>{{trans "A customer answered the offer for quote %number." number=$quote_number}}</p>
+<p>
+    {{trans "Answer:"}} <strong>{{var status_label}}</strong><br/>
+    {{trans "Customer:"}} <strong>{{var customer_name}}</strong><br/>
+    {{trans "Email:"}} <strong>{{var customer_email}}</strong><br/>
+    {{trans "Total of the offer:"}} <strong>{{var offered_total}}</strong><br/>
+    {{trans "Valid until:"}} <strong>{{var valid_until}}</strong>
+</p>
+{{layout handle="b2b_quote_email_items" items=$items area="frontend"}}
+<p>{{trans "You can see the quote under Sales > Quotes in the admin."}}</p>
+
+{{template config_path="design/email/footer_template"}}
