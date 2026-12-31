@@ -81,13 +81,20 @@ class RowChecker
 
         $products = $this->loadProducts(array_merge(array_column($rows, 'id'), ...array_column($matches, 'ids')));
         $inCart = $this->getCartQuantities();
+        $inSameLine = $this->getCartQuantities(true);
         $stock = $this->checkStock($rows, $products, $inCart);
 
         $result = [];
         foreach ($rows as $key => $row) {
             $product = $products[$row['id']] ?? null;
             $result[] = $product
-                ? $this->checkProduct($row, $product, $inCart[$row['id']] ?? 0.0, $stock[$row['id']] ?? null)
+                ? $this->checkProduct(
+                    $row,
+                    $product,
+                    $inCart[$row['id']] ?? 0.0,
+                    $inSameLine[$row['id']] ?? 0.0,
+                    $stock[$row['id']] ?? null
+                )
                 : $this->describeUnknown($row, $matches[$key] ?? ['ids' => [], 'total' => 0], $products);
         }
 
@@ -202,12 +209,19 @@ class RowChecker
     }
 
     /**
+     * Lines with an own price, like the products of a price quote, stay separate in the cart. They need stock,
+     * but new pieces are not added to them, so they do not count for the price of the new pieces.
+     *
+     * @param bool $withoutOwnPrice True for the pieces that count for the price
      * @return array<int, float> Quantity by product ID
      */
-    private function getCartQuantities(): array
+    private function getCartQuantities(bool $withoutOwnPrice = false): array
     {
         $quantities = [];
         foreach ($this->checkoutSession->getQuote()->getAllVisibleItems() as $item) {
+            if ($withoutOwnPrice && $item->getCustomPrice() !== null) {
+                continue;
+            }
             $productId = (int) $item->getProductId();
             $quantities[$productId] = ($quantities[$productId] ?? 0.0) + (float) $item->getQty();
         }
@@ -246,12 +260,17 @@ class RowChecker
 
     /**
      * @param array{id: int, term: string, qty: int} $row
+     * @param Product $product
+     * @param float $inCart All pieces in the cart, for the stock
+     * @param float $inSameLine Pieces in the cart that count for the price
+     * @param IsProductSalableForRequestedQtyResultInterface|null $stock
      * @return array<string, mixed>
      */
     private function checkProduct(
         array $row,
         Product $product,
         float $inCart,
+        float $inSameLine,
         ?IsProductSalableForRequestedQtyResultInterface $stock
     ): array {
         $result = [
@@ -276,7 +295,7 @@ class RowChecker
             return $result;
         }
 
-        $price = $this->getPrice($product, max(1, $row['qty']) + $inCart);
+        $price = $this->getPrice($product, max(1, $row['qty']) + $inSameLine);
         $paysRetail = (bool) $product->getData(RetailPriceBelowMinQty::FALLBACK_FLAG);
         $result['price'] = $this->format($price);
 
@@ -300,7 +319,7 @@ class RowChecker
             $result['status'] = self::STATUS_NOTE;
             $result['message'] = (string) __(
                 'Retail price. Buy %1 more to pay %2 each.',
-                ceil($minQty - $row['qty'] - $inCart),
+                ceil($minQty - $row['qty'] - $inSameLine),
                 $this->format($this->getPrice($product, (float) $minQty))
             );
         }

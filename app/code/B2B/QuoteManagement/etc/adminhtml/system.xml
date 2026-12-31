@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="customer">
+            <group id="b2b_quotes" translate="label" sortOrder="920" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Wholesale Quotes</label>
+                <field id="min_qty" translate="label comment" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Minimum Quantity per Product</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A customer can ask for a price from this many pieces of a product. A number below the minimum quantity for the wholesale price has no effect.</comment>
+                </field>
+                <field id="offer_days" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Offer Is Valid for (Days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>The date that is filled in when you answer a quote. You can change it for each quote.</comment>
+                </field>
+                <field id="sales_email" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Sales Team Email</label>
+                    <validate>validate-email</validate>
+                    <comment>Gets an email for each new request and each answer of a customer. When empty, the emails go to the Sales Representative in Store Email Addresses.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

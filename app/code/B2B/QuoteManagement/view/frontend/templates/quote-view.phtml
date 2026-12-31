@@ -1,0 +1,113 @@
+<?php
+/**
+ * One quote: products, answer buttons and messages.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\QuoteManagement\ViewModel\QuoteDetails $viewModel */
+$viewModel = $block->getData('view_model');
+/** @var \B2B\QuoteManagement\Model\Quote $quote */
+$quote = $block->getData('quote');
+$items = $viewModel->getItems($quote);
+$totals = $viewModel->getTotals($quote, $items);
+$hasOffer = $viewModel->hasOffer($quote);
+$messages = $viewModel->getMessages($quote);
+$formatPrice = static fn ($amount): string => $amount === null ? '–' : $viewModel->formatPrice($quote, (float) $amount);
+?>
+<div class="b2b-bulk b2b-quote">
+    <p class="b2b-bulk__intro">
+        <span class="b2b-chip b2b-chip--<?= $escaper->escapeHtmlAttr($viewModel->getTone($viewModel->getStatus($quote))) ?>"><?= $escaper->escapeHtml($viewModel->getStatusLabel($quote)) ?></span>
+        <?= $escaper->escapeHtml($viewModel->getIntro($quote)) ?>
+    </p>
+    <div class="b2b-bulk__columns">
+        <div class="b2b-bulk__main">
+            <div class="table-wrapper b2b-quote__items">
+                <table class="data table">
+                    <caption class="table-caption"><?= $escaper->escapeHtml(__('Products in this quote')) ?></caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                            <th scope="col" class="col"><?= $escaper->escapeHtml(__('Quantity')) ?></th>
+                            <th scope="col" class="col"><?= $escaper->escapeHtml(__('Wholesale price')) ?></th>
+                            <th scope="col" class="col"><?= $escaper->escapeHtml(__('You asked')) ?></th>
+                            <?php if ($hasOffer): ?>
+                                <th scope="col" class="col"><?= $escaper->escapeHtml(__('Our offer')) ?></th>
+                                <th scope="col" class="col"><?= $escaper->escapeHtml(__('Answer')) ?></th>
+                            <?php endif; ?>
+                            <th scope="col" class="col"><?= $escaper->escapeHtml(__('Total')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($items as $item): ?>
+                            <?php $price = $hasOffer ? $item['offered_price'] : $item['asked_price']; ?>
+                            <tr>
+                                <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Product')) ?>"><strong><?= $escaper->escapeHtml($item['name']) ?></strong> <small><?= $escaper->escapeHtml($item['sku']) ?></small></td>
+                                <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Quantity')) ?>"><?= (int) $item['qty'] ?></td>
+                                <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Wholesale price')) ?>"><?= $escaper->escapeHtml($formatPrice($item['wholesale_price'])) ?></td>
+                                <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('You asked')) ?>"><?= $escaper->escapeHtml($formatPrice($item['asked_price'])) ?></td>
+                                <?php if ($hasOffer): ?>
+                                    <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Our offer')) ?>"><strong><?= $escaper->escapeHtml($formatPrice($item['offered_price'])) ?></strong></td>
+                                    <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Answer')) ?>"><span class="b2b-chip b2b-chip--<?= $escaper->escapeHtmlAttr($viewModel->getTone((string) $item['answer'])) ?>"><?= $escaper->escapeHtml($viewModel->getAnswerLabel((string) $item['answer'])) ?></span></td>
+                                <?php endif; ?>
+                                <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Total')) ?>"><strong><?= $escaper->escapeHtml($formatPrice($price === null ? null : (float) $price * (int) $item['qty'])) ?></strong></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php if ($messages): ?>
+                <section class="b2b-bulk__box">
+                    <h2><?= $escaper->escapeHtml(__('Messages')) ?></h2>
+                    <ol class="b2b-quote__messages">
+                        <?php foreach ($messages as $message): ?>
+                            <li>
+                                <small><?= $escaper->escapeHtml($message['author'] . ', ' . $message['date']) ?></small>
+                                <p><?= $escaper->escapeHtml($message['comment']) ?></p>
+                            </li>
+                        <?php endforeach; ?>
+                    </ol>
+                </section>
+            <?php endif; ?>
+        </div>
+        <aside class="b2b-bulk__side">
+            <section class="b2b-bulk__box">
+                <h2><?= $escaper->escapeHtml($hasOffer ? __('Our offer') : __('Your request')) ?></h2>
+                <dl>
+                    <div><dt><?= $escaper->escapeHtml(__('Products')) ?></dt><dd><?= $escaper->escapeHtml($totals['products']) ?></dd></div>
+                    <div><dt><?= $escaper->escapeHtml(__('Wholesale total')) ?></dt><dd><?= $escaper->escapeHtml($formatPrice($totals['wholesale'])) ?></dd></div>
+                    <div class="b2b-quote__saving">
+                        <dt><?= $escaper->escapeHtml($hasOffer ? __('You save') : __('You ask to save')) ?></dt>
+                        <dd><?= $escaper->escapeHtml($formatPrice($totals['saving'])) ?> (<?= (int) $totals['percent'] ?>%)</dd>
+                    </div>
+                    <div class="b2b-bulk__total">
+                        <dt><?= $escaper->escapeHtml($hasOffer ? __('Offer total') : __('Your total')) ?></dt>
+                        <dd><?= $escaper->escapeHtml($formatPrice($totals['total'])) ?></dd>
+                    </div>
+                </dl>
+                <?php if ($viewModel->canAnswer($quote)): ?>
+                    <form class="b2b-quote__answer" method="post" action="<?= $escaper->escapeUrl($block->getUrl('quotes/quote/answer')) ?>">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="id" value="<?= (int) $quote->getId() ?>">
+                        <button type="submit" class="action primary" name="answer" value="accept"><span><?= $escaper->escapeHtml(__('Accept offer')) ?></span></button>
+                        <button type="submit" class="action secondary" name="answer" value="decline"><span><?= $escaper->escapeHtml(__('Decline')) ?></span></button>
+                    </form>
+                    <p class="b2b-bulk__hint"><?= $escaper->escapeHtml(__('Accepting does not place the order. You add the products to your cart next.')) ?></p>
+                <?php elseif ($viewModel->canOrder($quote)): ?>
+                    <form class="b2b-quote__answer" method="post" action="<?= $escaper->escapeUrl($block->getUrl('quotes/quote/addtocart')) ?>"
+                          data-mage-init='{"B2B_QuoteManagement/js/quote-cart": {}}'>
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="id" value="<?= (int) $quote->getId() ?>">
+                        <button type="submit" class="action primary" data-role="add" disabled><span><?= $escaper->escapeHtml(__('Add to cart')) ?></span></button>
+                        <p class="b2b-quote__error" data-role="message" role="alert"></p>
+                    </form>
+                    <p class="b2b-bulk__hint"><?= $escaper->escapeHtml(__('You can order this quote once. Products you leave out of that order lose their quote price.')) ?></p>
+                <?php elseif ($quote->getData('order_id')): ?>
+                    <a class="action secondary b2b-quote__order" href="<?= $escaper->escapeUrl($block->getUrl('sales/order/view', ['order_id' => (int) $quote->getData('order_id')])) ?>"><span><?= $escaper->escapeHtml(__('View order')) ?></span></a>
+                <?php endif; ?>
+                <a class="b2b-bulk__cart" href="<?= $escaper->escapeUrl($block->getUrl('quotes')) ?>"><?= $escaper->escapeHtml(__('Back to My Quotes')) ?></a>
+            </section>
+        </aside>
+    </div>
+</div>

@@ -16,6 +16,7 @@ use Magento\Catalog\Model\Product\Type\Price;
 class RetailPriceBelowMinQty
 {
     public const FALLBACK_FLAG = 'b2b_retail_price_fallback';
+    private const FALLBACK_BY_QTY = 'b2b_retail_price_fallback_by_qty';
 
     public function __construct(
         private readonly MinQtyRule $minQtyRule
@@ -45,6 +46,10 @@ class RetailPriceBelowMinQty
         $belowMinQty = (float) $qty < $this->minQtyRule->getMinQty($websiteId);
         $useRetailPrice = $belowMinQty && $retailPrice > (float) $result;
         $product->setData(self::FALLBACK_FLAG, $useRetailPrice);
+        $product->setData(
+            self::FALLBACK_BY_QTY,
+            [(string) (float) $qty => $useRetailPrice] + ($product->getData(self::FALLBACK_BY_QTY) ?? [])
+        );
 
         if (!$useRetailPrice) {
             return $result;
@@ -53,5 +58,13 @@ class RetailPriceBelowMinQty
         $product->setFinalPrice($retailPrice);
 
         return $retailPrice;
+    }
+
+    /**
+     * Two cart lines of one product share the product object, so the flag alone only tells about the last line.
+     */
+    public static function isRetailPriceUsed(Product $product, float $qty): bool
+    {
+        return $product->getData(self::FALLBACK_BY_QTY)[(string) $qty] ?? false;
     }
 }

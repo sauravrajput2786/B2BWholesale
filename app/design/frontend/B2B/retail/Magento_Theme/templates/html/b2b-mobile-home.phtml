@@ -6,5 +6,6 @@
     <li><a href="<?= $escaper->escapeUrl($block->getUrl('')) ?>"><?= $escaper->escapeHtml(__('Home')) ?></a></li>
     <?php if ($block->getData('variant') === 'wholesale'): ?>
         <li data-b2b-user hidden><a href="<?= $escaper->escapeUrl($block->getUrl('bulkorder')) ?>"><?= $escaper->escapeHtml(__('Bulk Order')) ?></a></li>
+        <li data-b2b-user hidden><a href="<?= $escaper->escapeUrl($block->getUrl('quotes')) ?>"><?= $escaper->escapeHtml(__('My Quotes')) ?></a></li>
     <?php endif; ?>
 </ul>

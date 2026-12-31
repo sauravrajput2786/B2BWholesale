@@ -1,0 +1,121 @@
+<?php
+/**
+ * One quote: products with the answer for each, history, offer total and customer.
+ *
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\QuoteManagement\ViewModel\Adminhtml\QuoteAnswer $viewModel */
+$viewModel = $block->getData('view_model');
+/** @var \B2B\QuoteManagement\Model\Quote $quote */
+$quote = $block->getData('quote');
+$canAnswer = $viewModel->canAnswer($quote);
+$items = $viewModel->getItems($quote);
+$options = $viewModel->getAnswerOptions();
+?>
+<form id="b2b-quote-form" class="b2b-quote" method="post"
+      action="<?= $escaper->escapeUrl($block->getUrl('*/*/answer', ['id' => (int) $quote->getId()])) ?>"
+      data-currency="<?= $escaper->escapeHtmlAttr($quote->getData('currency_code')) ?>"
+      <?php if ($canAnswer): ?>data-mage-init='{"B2B_QuoteManagement/js/quote-answer": {}}'<?php endif; ?>>
+    <?= $block->getBlockHtml('formkey') ?>
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Status: %1', $viewModel->getStatusLabel($quote))) ?></strong>
+        <?php if ($quote->getData('expires_at')): ?>
+            <?= $escaper->escapeHtml(__('Valid until %1', $viewModel->formatDay((string) $quote->getData('expires_at')))) ?>
+        <?php endif; ?>
+        <?php if ($quote->getData('order_id')): ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('sales/order/view', ['order_id' => (int) $quote->getData('order_id')])) ?>"><?= $escaper->escapeHtml(__('View order')) ?></a>
+        <?php endif; ?>
+    </p>
+    <div class="admin__table-wrapper">
+        <table class="data-table admin__table-primary">
+            <thead>
+                <tr>
+                    <th><?= $escaper->escapeHtml(__('Product')) ?></th>
+                    <?php if ($canAnswer): ?><th><?= $escaper->escapeHtml(__('In Stock')) ?></th><?php endif; ?>
+                    <th><?= $escaper->escapeHtml(__('Quantity')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Wholesale Price')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Asked Price')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Your Answer')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Offer Price')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Total')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($items as $item): ?>
+                    <tr data-role="item" data-qty="<?= (int) $item['qty'] ?>" data-asked="<?= (float) $item['asked_price'] ?>" data-wholesale="<?= (float) $item['wholesale_price'] ?>">
+                        <td><strong><?= $escaper->escapeHtml($item['name']) ?></strong><br><?= $escaper->escapeHtml($item['sku']) ?></td>
+                        <?php if ($canAnswer): ?><td><?= $escaper->escapeHtml($item['stock']) ?></td><?php endif; ?>
+                        <td><?= (int) $item['qty'] ?></td>
+                        <td><?= $escaper->escapeHtml($viewModel->formatPrice($quote, $item['wholesale_price'])) ?></td>
+                        <td><strong><?= $escaper->escapeHtml($viewModel->formatPrice($quote, $item['asked_price'])) ?></strong><br><?= $escaper->escapeHtml(__('%1% less', $item['asked_percent'])) ?></td>
+                        <?php if ($canAnswer): ?>
+                            <td>
+                                <select class="admin__control-select" required name="answer[<?= (int) $item['item_id'] ?>]" data-role="answer"
+                                        aria-label="<?= $escaper->escapeHtmlAttr(__('Answer for %1', $item['name'])) ?>">
+                                    <?php foreach ($options as $value => $label): ?>
+                                        <option value="<?= $escaper->escapeHtmlAttr($value) ?>"<?php if ($value === $item['form_answer']): ?> selected<?php endif; ?>><?= $escaper->escapeHtml($label) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" class="admin__control-text" inputmode="decimal" maxlength="12" name="price[<?= (int) $item['item_id'] ?>]" data-role="price"
+                                       value="<?= $escaper->escapeHtmlAttr($item['form_price']) ?>"
+                                       aria-label="<?= $escaper->escapeHtmlAttr(__('Offer price for %1', $item['name'])) ?>">
+                            </td>
+                            <td data-role="total">–</td>
+                        <?php else: ?>
+                            <td><?= $escaper->escapeHtml($item['answer_label'] ?: '–') ?></td>
+                            <td><?= $escaper->escapeHtml($viewModel->formatPrice($quote, $item['offered_price'])) ?></td>
+                            <td><strong><?= $escaper->escapeHtml($viewModel->formatPrice($quote, $item['offered_price'] === null ? null : (float) $item['offered_price'] * (int) $item['qty'])) ?></strong></td>
+                        <?php endif; ?>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="b2b-quote__columns">
+        <div>
+            <?php if ($canAnswer): ?>
+                <section class="b2b-quote__box">
+                    <h2><?= $escaper->escapeHtml(__('Your Answer')) ?></h2>
+                    <label for="b2b-quote-date"><?= $escaper->escapeHtml(__('Offer valid until')) ?></label>
+                    <input type="date" id="b2b-quote-date" class="admin__control-text" name="expires_at" required
+                           min="<?= $escaper->escapeHtmlAttr($viewModel->getToday($quote)) ?>"
+                           value="<?= $escaper->escapeHtmlAttr($viewModel->getExpiryDate($quote)) ?>">
+                    <label for="b2b-quote-comment"><?= $escaper->escapeHtml(__('Comment for the customer (optional)')) ?></label>
+                    <textarea id="b2b-quote-comment" class="admin__control-textarea" name="comment" rows="4" maxlength="1000"><?= $escaper->escapeHtml($viewModel->getComment($quote)) ?></textarea>
+                </section>
+            <?php endif; ?>
+            <section class="b2b-quote__box">
+                <h2><?= $escaper->escapeHtml(__('History')) ?></h2>
+                <?php foreach ($viewModel->getHistory($quote) as $entry): ?>
+                    <p class="b2b-quote__entry"><small><?= $escaper->escapeHtml($entry['title']) ?></small><?= $escaper->escapeHtml($entry['comment']) ?></p>
+                <?php endforeach; ?>
+            </section>
+        </div>
+        <div>
+            <section class="b2b-quote__box">
+                <h2><?= $escaper->escapeHtml(__('Totals')) ?></h2>
+                <dl>
+                    <dt><?= $escaper->escapeHtml(__('Wholesale total')) ?></dt><dd><?= $escaper->escapeHtml($viewModel->formatPrice($quote, $quote->getData('wholesale_total'))) ?></dd>
+                    <dt><?= $escaper->escapeHtml(__('Customer asked')) ?></dt><dd><?= $escaper->escapeHtml($viewModel->formatPrice($quote, $quote->getData('asked_total'))) ?></dd>
+                    <dt><strong><?= $escaper->escapeHtml(__('Our offer')) ?></strong></dt><dd><strong data-role="offer"><?= $escaper->escapeHtml($viewModel->formatPrice($quote, $quote->getData('offered_total'))) ?></strong></dd>
+                </dl>
+                <?php if ($canAnswer): ?>
+                    <p data-role="offer-discount" aria-live="polite"></p>
+                <?php endif; ?>
+            </section>
+            <section class="b2b-quote__box">
+                <h2><?= $escaper->escapeHtml(__('Customer')) ?></h2>
+                <dl>
+                    <?php foreach ($viewModel->getCustomerDetails($quote) as $label => $value): ?>
+                        <dt><?= $escaper->escapeHtml($label) ?></dt><dd><?= $escaper->escapeHtml($value) ?></dd>
+                    <?php endforeach; ?>
+                </dl>
+            </section>
+        </div>
+    </div>
+</form>

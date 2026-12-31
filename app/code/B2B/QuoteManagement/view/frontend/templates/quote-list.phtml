@@ -1,0 +1,58 @@
+<?php
+/**
+ * My Quotes.
+ *
+ * @var \B2B\QuoteManagement\Block\QuoteList $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\QuoteManagement\ViewModel\QuoteDetails $viewModel */
+$viewModel = $block->getData('view_model');
+$quotes = $block->getQuotes();
+?>
+<div class="b2b-quote-list">
+    <p>
+        <a class="action primary" href="<?= $escaper->escapeUrl($block->getUrl('quotes/request')) ?>">
+            <span><?= $escaper->escapeHtml(__('Request a new quote')) ?></span>
+        </a>
+    </p>
+    <?php if (!$quotes->getSize()): ?>
+        <div class="message info empty"><span><?= $escaper->escapeHtml(__('You have not sent a quote yet.')) ?></span></div>
+    <?php else: ?>
+        <div class="table-wrapper">
+            <table class="data table">
+                <caption class="table-caption"><?= $escaper->escapeHtml(__('My Quotes')) ?></caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('Quote')) ?></th>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('Sent')) ?></th>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('Products')) ?></th>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('You asked')) ?></th>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('Our offer')) ?></th>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('Valid until')) ?></th>
+                        <th scope="col" class="col"><?= $escaper->escapeHtml(__('Open')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($quotes as $quote): ?>
+                        <tr>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Quote')) ?>"><strong><?= $escaper->escapeHtml($quote->getNumber()) ?></strong></td>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Sent')) ?>"><?= $escaper->escapeHtml($viewModel->formatCreatedAt($quote)) ?></td>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Products')) ?>"><?= (int) $quote->getData('item_count') ?></td>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('You asked')) ?>"><?= $escaper->escapeHtml($viewModel->formatPrice($quote, (float) $quote->getData('asked_total'))) ?></td>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Our offer')) ?>"><strong><?= $escaper->escapeHtml($viewModel->hasOffer($quote) ? $viewModel->formatPrice($quote, (float) $quote->getData('offered_total')) : '–') ?></strong></td>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Status')) ?>"><span class="b2b-chip b2b-chip--<?= $escaper->escapeHtmlAttr($viewModel->getTone($viewModel->getStatus($quote))) ?>"><?= $escaper->escapeHtml($viewModel->getStatusLabel($quote)) ?></span></td>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Valid until')) ?>"><?= $escaper->escapeHtml($viewModel->formatDay((string) $quote->getData('expires_at')) ?: '–') ?></td>
+                            <td class="col" data-th="<?= $escaper->escapeHtmlAttr(__('Open')) ?>">
+                                <a class="action view" href="<?= $escaper->escapeUrl($block->getUrl('quotes/quote/view', ['id' => (int) $quote->getId()])) ?>"
+                                   aria-label="<?= $escaper->escapeHtmlAttr(__('View quote %1', $quote->getNumber())) ?>"><span><?= $escaper->escapeHtml(__('View')) ?></span></a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="order-products-toolbar toolbar bottom"><?= $block->getChildHtml('pager') ?></div>
+    <?php endif; ?>
+</div>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <customer>
+            <b2b_quotes>
+                <min_qty>50</min_qty>
+                <offer_days>7</offer_days>
+            </b2b_quotes>
+        </customer>
+    </default>
+</config>

@@ -1,0 +1,39 @@
+<!--@subject {{trans "We received your quote request %number" number=$quote_number}} @-->
+<!--@vars {
+"var quote_number":"Quote Number",
+"var customer_name":"Customer Name",
+"var item_count":"Number of Products",
+"var asked_total":"Total the Customer Asked For",
+"var comment|escape|nl2br":"Comment",
+"var this.getUrl($store,'quotes/quote/view',[id:$quote_id,_nosid:1])":"Quote URL",
+"layout handle=\"b2b_quote_email_items\" items=$items area=\"frontend\"":"Product Table"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "%name," name=$customer_name}}</p>
+<p>{{trans "Thank you for your quote request %number. Our sales team will look at your prices. You get an email when our answer is ready." number=$quote_number}}</p>
+<p>
+    {{trans "Products:"}} <strong>{{var item_count}}</strong><br/>
+    {{trans "Total you asked for:"}} <strong>{{var asked_total}}</strong>
+</p>
+{{layout handle="b2b_quote_email_items" items=$items area="frontend"}}
+{{depend comment}}
+<p><strong>{{trans "Your note:"}}</strong><br/>{{var comment|escape|nl2br}}</p>
+{{/depend}}
+
+<table class="button" role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td>
+            <table class="inner-wrapper" role="presentation" border="0" cellspacing="0" cellpadding="0" align="center">
+                <tr>
+                    <td align="center">
+                        <a href="{{var this.getUrl($store,'quotes/quote/view',[id:$quote_id,_nosid:1])}}" target="_blank">{{trans "View Quote"}}</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

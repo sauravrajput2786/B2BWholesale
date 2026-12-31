@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_quote_collect_totals_before">
+        <observer name="b2b_quote_restore_quoted_lines" instance="B2B\QuoteManagement\Observer\RestoreQuotedLines"/>
+    </event>
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="b2b_quote_check_before_order" instance="B2B\QuoteManagement\Observer\CheckQuotesBeforeOrder"/>
+    </event>
+    <event name="sales_order_place_after">
+        <observer name="b2b_quote_add_number_to_order" instance="B2B\QuoteManagement\Observer\AddQuoteNumberToOrder"/>
+    </event>
+    <event name="sales_order_save_after">
+        <observer name="b2b_quote_mark_ordered" instance="B2B\QuoteManagement\Observer\MarkQuotesOrdered"/>
+    </event>
+</config>

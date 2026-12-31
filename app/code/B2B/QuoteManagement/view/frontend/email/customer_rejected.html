@@ -1,0 +1,32 @@
+<!--@subject {{trans "Our answer to your quote request %number" number=$quote_number}} @-->
+<!--@vars {
+"var quote_number":"Quote Number",
+"var customer_name":"Customer Name",
+"var comment|escape|nl2br":"Comment",
+"var this.getUrl($store,'quotes/quote/view',[id:$quote_id,_nosid:1])":"Quote URL"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "%name," name=$customer_name}}</p>
+<p>{{trans "We looked at your quote request %number. Unfortunately we cannot offer a better price for these products at this time." number=$quote_number}}</p>
+{{depend comment}}
+<p><strong>{{trans "Message from our sales team:"}}</strong><br/>{{var comment|escape|nl2br}}</p>
+{{/depend}}
+<p>{{trans "You can still order the products at the normal wholesale price."}}</p>
+
+<table class="button" role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td>
+            <table class="inner-wrapper" role="presentation" border="0" cellspacing="0" cellpadding="0" align="center">
+                <tr>
+                    <td align="center">
+                        <a href="{{var this.getUrl($store,'quotes/quote/view',[id:$quote_id,_nosid:1])}}" target="_blank">{{trans "View Quote"}}</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

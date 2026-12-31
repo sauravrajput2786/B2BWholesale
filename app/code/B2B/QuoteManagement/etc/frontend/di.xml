@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit">
+        <plugin name="b2b_quote_hide_edit" type="B2B\QuoteManagement\Plugin\HideEditForQuotedLine"/>
+    </type>
+    <type name="Magento\Checkout\CustomerData\DefaultItem">
+        <plugin name="b2b_quote_cart_section" type="B2B\QuoteManagement\Plugin\AddQuoteToCartSection"/>
+    </type>
+    <type name="Magento\Multishipping\Helper\Data">
+        <plugin name="b2b_quote_no_multishipping" type="B2B\QuoteManagement\Plugin\NoMultishippingForQuotes"/>
+    </type>
+</config>

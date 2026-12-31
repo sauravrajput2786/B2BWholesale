@@ -40,7 +40,10 @@ class AddRetailPriceNotice implements ObserverInterface
         $minQty = $this->minQtyRule->getMinQty($websiteId);
         foreach ($quote->getAllVisibleItems() as $item) {
             $product = $item->getProduct();
-            if (!$product->getData(RetailPriceBelowMinQty::FALLBACK_FLAG)) {
+            // A line with an own price, like a product of a price quote, is not charged at the retail price.
+            if ($item->getCustomPrice() !== null
+                || !RetailPriceBelowMinQty::isRetailPriceUsed($product, (float) $item->getQty())
+            ) {
                 continue;
             }
 

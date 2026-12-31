@@ -56,7 +56,7 @@ Plan and design approved 2026-12-31. Details in `docs/PROJECT_STATUS.md`, "Next 
 - [x] D1. Parse name or SKU and quantity rows (CSV upload is not in v1)
 - [x] D2. Validate against salable quantity
 - [x] D3. Add valid rows to the cart, return errors for the rest
-  Done — 2026-12-31: module `B2B_BulkOrder`, tested by the user with a real order on Wholesale (desktop).
+  Done — 2026-12-31: module `B2B_BulkOrder`, tested by the user with a real order on Wholesale (desktop); merged to `main`.
 
 ### Step E — Frontend screens (needs A1, A3 and the designs)
 - [ ] E1. Wholesale registration form and the pending-approval message
@@ -79,7 +79,19 @@ elsner@LP0211:~/Magento/B2BWholesale$
 Done when: the Phase 2 acceptance test in `REQUIREMENTS.md` section 7 passes.
 
 ## Phase 3 — Business logic
-`QuoteManagement`, `StockAlert` (reuse core low-quantity notification), returns (custom Returns module, confirmed 2026-12-23; return window 30 days in config). Not started.
+`QuoteManagement`, `StockAlert` (reuse core low-quantity notification), returns (custom Returns module, confirmed 2026-12-23; return window 30 days in config).
+
+`QuoteManagement`, started 2026-12-31 (details in `docs/PROJECT_STATUS.md`, "Next task"):
+- [x] Q1. Tables, Request a Quote, My Quotes, quote page.
+  Done — 2026-12-31: tested signed in on Wholesale; the offer buttons are tested on the site after Q2.
+- [x] Q2. Admin list and answer page
+  Done — 2026-12-31: list, filters, answer and accept tested in a browser.
+- [x] Q3. Quoted prices in the cart, link to the order
+  Done — 2026-12-31: popup, fixed prices and quantities, order; quotes start at 50 pieces per product; tested in a browser.
+- [x] Q4. Emails through a queue, daily expiry
+  Done — 2026-12-31: 6 emails, daily expiry job, quote number in the order comments, Sales Team Email setting; tested with Mailpit.
+
+`StockAlert` and returns: not started.
 
 ## Phase 4 — Integration
 Payment and shipping per website, REST and GraphQL with ACL. Not started.
@@ -88,6 +100,7 @@ Payment and shipping per website, REST and GraphQL with ACL. Not started.
 Unit, integration, security, performance tests, `OrderAnalytics`. Not started.
 
 ## Later (do not forget)
+- [ ] Before going live: set the email logo (it is LUMA now) in Content > Design > Configuration for each store view, and the real Sales Team Email under Wholesale Quotes.
 - "Notify me" email, before going live: LUMA logo and sender "Owner" are Magento defaults (admin settings).
 DevOps and checks, also listed in `docs/PROJECT_STATUS.md`. Tick both files when done.
 - [ ] Coding standard: `md5()` in `B2B_HomeWidgets/Block/Widget/CustomerReviews.php` line 205 (found 2026-12-29).

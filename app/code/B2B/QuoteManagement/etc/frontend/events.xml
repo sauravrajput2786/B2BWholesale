@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="controller_action_predispatch_checkout_cart_index">
+        <observer name="b2b_quote_remove_ended_lines" instance="B2B\QuoteManagement\Observer\RemoveEndedLines"/>
+    </event>
+    <event name="controller_action_predispatch_checkout_index_index">
+        <observer name="b2b_quote_remove_ended_lines" instance="B2B\QuoteManagement\Observer\RemoveEndedLines"/>
+    </event>
+</config>

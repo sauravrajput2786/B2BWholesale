@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="additional.product.info">
+            <block class="Magento\Checkout\Block\Cart\Additional\Info" name="b2b.quote.cart.line" template="B2B_QuoteManagement::cart-line.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">B2B\QuoteManagement\ViewModel\CartLine</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <!-- Wholesale website only (the one with "Require Approval" on). -->
+        <referenceContainer name="cart.summary">
+            <block name="b2b.quote.cart" template="B2B_QuoteManagement::cart-button.phtml" ifconfig="customer/b2b_wholesale/require_approval" after="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">B2B\QuoteManagement\ViewModel\QuoteRequest</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

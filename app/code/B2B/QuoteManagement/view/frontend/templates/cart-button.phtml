@@ -1,0 +1,22 @@
+<?php
+/**
+ * "Request Quote" in the cart, for signed-in wholesale customers.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\QuoteManagement\ViewModel\QuoteRequest $viewModel */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->canQuoteCart()) {
+    return;
+}
+?>
+<section class="b2b-quote-box">
+    <h2><?= $escaper->escapeHtml(__('Want a better price?')) ?></h2>
+    <p><?= $escaper->escapeHtml(__('Ask for a quote on the products in your cart. Quotes start at %1 pieces per product.', $viewModel->getMinQty())) ?></p>
+    <a class="action secondary" href="<?= $escaper->escapeUrl($viewModel->getPageUrl()) ?>"
+       data-mage-init='<?= $escaper->escapeHtmlAttr($viewModel->getCartConfig()) ?>'>
+        <span><?= $escaper->escapeHtml(__('Request Quote')) ?></span>
+    </a>
+</section>

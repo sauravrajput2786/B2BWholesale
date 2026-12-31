@@ -1,0 +1,71 @@
+{
+    "b2b_quote": {
+        "column": {
+            "quote_id": true,
+            "customer_id": true,
+            "website_id": true,
+            "store_id": true,
+            "status": true,
+            "currency_code": true,
+            "item_count": true,
+            "wholesale_total": true,
+            "asked_total": true,
+            "offered_total": true,
+            "expires_at": true,
+            "order_id": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "B2B_QUOTE_CUSTOMER_ID": true,
+            "B2B_QUOTE_STATUS_EXPIRES_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "B2B_QUOTE_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID": true,
+            "B2B_QUOTE_WEBSITE_ID_STORE_WEBSITE_WEBSITE_ID": true,
+            "B2B_QUOTE_STORE_ID_STORE_STORE_ID": true,
+            "B2B_QUOTE_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        }
+    },
+    "b2b_quote_item": {
+        "column": {
+            "item_id": true,
+            "quote_id": true,
+            "product_id": true,
+            "sku": true,
+            "name": true,
+            "qty": true,
+            "wholesale_price": true,
+            "asked_price": true,
+            "offered_price": true,
+            "answer": true
+        },
+        "index": {
+            "B2B_QUOTE_ITEM_PRODUCT_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "B2B_QUOTE_ITEM_QUOTE_ID_SKU": true,
+            "B2B_QUOTE_ITEM_QUOTE_ID_B2B_QUOTE_QUOTE_ID": true,
+            "B2B_QUOTE_ITEM_PRODUCT_ID_CATALOG_PRODUCT_ENTITY_ENTITY_ID": true
+        }
+    },
+    "b2b_quote_history": {
+        "column": {
+            "history_id": true,
+            "quote_id": true,
+            "author": true,
+            "status": true,
+            "comment": true,
+            "created_at": true
+        },
+        "index": {
+            "B2B_QUOTE_HISTORY_QUOTE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "B2B_QUOTE_HISTORY_QUOTE_ID_B2B_QUOTE_QUOTE_ID": true
+        }
+    }
+}

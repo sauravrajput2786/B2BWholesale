@@ -1,0 +1,119 @@
+<?php
+/**
+ * "Request a Quote" page. quote-request.js fills it from the <template> elements.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \B2B\QuoteManagement\ViewModel\QuoteRequest $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<div class="b2b-bulk b2b-quote" data-mage-init='<?= $escaper->escapeHtmlAttr($viewModel->getPageConfig()) ?>'>
+    <p class="b2b-bulk__intro">
+        <?= $escaper->escapeHtml(__(
+            'Set the quantity and the price you want for each product. Minimum %1 pieces per product.',
+            $viewModel->getMinQty()
+        )) ?>
+    </p>
+    <div class="b2b-bulk__columns">
+        <div class="b2b-bulk__main">
+            <div class="b2b-bulk__search" data-role="search">
+                <label for="b2b-quote-term"><?= $escaper->escapeHtml(__('Add a product by name')) ?></label>
+                <input type="text" id="b2b-quote-term" class="input-text" data-role="term" autocomplete="off"
+                       maxlength="100" placeholder="<?= $escaper->escapeHtmlAttr(__('Type a product name')) ?>">
+                <ul class="b2b-bulk__suggestions" data-role="suggestions" hidden></ul>
+            </div>
+            <p class="b2b-bulk__status b2b-bulk__status--error" data-role="status" role="status"></p>
+            <p class="b2b-bulk__empty" data-role="empty">
+                <?= $escaper->escapeHtml(__('Your quote is empty. Add a product by name or paste a list.')) ?>
+            </p>
+            <table class="b2b-bulk__table b2b-quote__table" data-role="table" hidden>
+                <caption class="b2b-sr"><?= $escaper->escapeHtml(__('Products in this quote')) ?></caption>
+                <thead>
+                    <tr>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Quantity')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Wholesale price')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Your price (each)')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Your total')) ?></th>
+                        <th scope="col"><?= $escaper->escapeHtml(__('Remove')) ?></th>
+                    </tr>
+                </thead>
+                <tbody data-role="rows"></tbody>
+            </table>
+            <div class="b2b-bulk__box">
+                <label for="b2b-quote-note"><?= $escaper->escapeHtml(__('Note for our sales team (optional)')) ?></label>
+                <textarea id="b2b-quote-note" rows="3" maxlength="1000" data-role="note"></textarea>
+            </div>
+        </div>
+        <aside class="b2b-bulk__side">
+            <section class="b2b-bulk__box">
+                <h2><?= $escaper->escapeHtml(__('Your request')) ?></h2>
+                <dl>
+                    <div><dt><?= $escaper->escapeHtml(__('Products')) ?></dt><dd data-field="ready">0</dd></div>
+                    <div class="b2b-bulk__problems" data-role="open" hidden>
+                        <dt><?= $escaper->escapeHtml(__('Rows to complete')) ?></dt><dd data-field="open">0</dd>
+                    </div>
+                    <div><dt><?= $escaper->escapeHtml(__('Wholesale total')) ?></dt><dd data-field="wholesale">–</dd></div>
+                    <div class="b2b-quote__saving">
+                        <dt><?= $escaper->escapeHtml(__('You ask to save')) ?></dt><dd data-field="saving">–</dd>
+                    </div>
+                    <div class="b2b-bulk__total">
+                        <dt><?= $escaper->escapeHtml(__('Your total')) ?></dt><dd data-field="total">–</dd>
+                    </div>
+                </dl>
+                <button type="button" class="action primary" data-role="send" disabled>
+                    <span><?= $escaper->escapeHtml(__('Send request')) ?></span>
+                </button>
+                <p class="b2b-bulk__hint">
+                    <?= $escaper->escapeHtml(__('We answer by email. Nothing is ordered or paid at this step.')) ?>
+                </p>
+            </section>
+            <form class="b2b-bulk__box" data-role="paste">
+                <h2><?= $escaper->escapeHtml(__('Paste a list')) ?></h2>
+                <label for="b2b-quote-list">
+                    <?= $escaper->escapeHtml(__('One product per line: name, quantity, your price. SKUs work too.')) ?>
+                </label>
+                <textarea id="b2b-quote-list" rows="4" data-role="list"
+                          placeholder="<?= $escaper->escapeHtmlAttr(__('laptop pro, 100, 580')) ?>&#10;<?=
+                            $escaper->escapeHtmlAttr(__('wireless mouse, 200, 12')) ?>"></textarea>
+                <button type="submit" class="action secondary">
+                    <span><?= $escaper->escapeHtml(__('Add to the quote')) ?></span>
+                </button>
+            </form>
+        </aside>
+    </div>
+
+    <template data-role="row-template">
+        <tr class="b2b-bulk__row b2b-quote__row">
+            <th scope="row" class="b2b-bulk__product">
+                <a class="b2b-bulk__name" data-field="name"></a>
+                <input type="text" class="input-text b2b-bulk__term" maxlength="255" data-input="term"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Product name')) ?>">
+                <span class="b2b-bulk__sku" data-field="sku"></span>
+                <span class="b2b-bulk__message" data-field="message"></span>
+                <span class="b2b-bulk__picks" data-role="picks"></span>
+            </th>
+            <td class="b2b-bulk__qty" data-th="<?= $escaper->escapeHtmlAttr(__('Quantity')) ?>">
+                <input type="text" class="input-text" inputmode="numeric" maxlength="9" data-input="qty"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Quantity')) ?>">
+            </td>
+            <td class="b2b-bulk__price" data-th="<?= $escaper->escapeHtmlAttr(__('Wholesale price')) ?>" data-field="wholesale"></td>
+            <td class="b2b-bulk__qty b2b-quote__asked" data-th="<?= $escaper->escapeHtmlAttr(__('Your price (each)')) ?>">
+                <input type="text" class="input-text" inputmode="decimal" maxlength="12" data-input="price"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Your price (each)')) ?>">
+            </td>
+            <td class="b2b-bulk__sum" data-th="<?= $escaper->escapeHtmlAttr(__('Your total')) ?>" data-field="total"></td>
+            <td class="b2b-bulk__remove">
+                <button type="button" data-role="remove" aria-label="<?= $escaper->escapeHtmlAttr(__('Remove')) ?>">&#10005;</button>
+            </td>
+        </tr>
+    </template>
+    <template data-role="pick-template">
+        <button type="button" class="action secondary"><span data-field="name"></span><small data-field="info"></small></button>
+    </template>
+    <template data-role="suggestion-template">
+        <li><button type="button"><span data-field="name"></span><small data-field="info"></small></button></li>
+    </template>
+</div>
