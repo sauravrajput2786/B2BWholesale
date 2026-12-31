@@ -83,6 +83,7 @@ Rules:
 3. Per-row validation: SKU exists, is on this website, is in stock, meets minimum quantity and increments.
 4. Valid rows are added to the cart in one action. Invalid rows show an error and are skipped.
 5. Needs form key and customer checks.
+   Done — 2026-12-31: points 1 to 5, tested by the user on Wholesale (desktop). Changed: rows also accept product names; below the minimum quantity a row is not an error, it gets the retail price and a note. CSV upload is not in v1. Added: "Order again".
 
 ### FR-5 Quote management: `QuoteManagement`
 1. A wholesale customer clicks **Request Quote** from the cart or a product. A quote has items, quantities and a note.
@@ -159,7 +160,7 @@ The Marketplace is the existing All Products page, improved on both websites, to
    Sold-out rows in the cart are pale too, and the Featured Products slider shows only in-stock products (2026-12-29).
 13. Spec filters such as RAM and storage. Needs product attributes and values in admin. Done — 2026-12-30: RAM (`ram_size`) and Storage (`storage_capacity`), made in admin, no code; tested as a guest on both sites.
 14. Wholesale free shipping with its own rule and amount (see FR-9). Done — 2026-12-30: free from ₹10,000; only products with 10 or more pieces count, all of them added together.
-15. Bulk Search link to the bulk order page (FR-4). Comes with `BulkOrder`.
+15. Bulk Search link to the bulk order page (FR-4). Comes with `BulkOrder`. Done — 2026-12-31: a box for names and quantities on All Products, Wholesale.
 16. Points 8 to 15 must also work on phones and tablets.
 
 ## 5. Non-functional requirements

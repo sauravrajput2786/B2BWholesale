@@ -1,9 +1,9 @@
 # Project Status
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 ## Current phase
-Phase 2 — Custom modules. Marketplace is finished and in `main` (2026-12-30). Next: `B2B_BulkOrder` (FR-4), nothing built yet.
+Phase 2 — Custom modules. Marketplace is finished and in `main` (2026-12-30). `B2B_BulkOrder` (FR-4): built and tested on desktop 2026-12-31, not committed yet.
 
 ## Done (short)
 - Requirements v1.0 (`docs/REQUIREMENTS.md`); Phase 1 foundation: Retail + Wholesale websites, one catalog, MSI sources/stocks, customer groups. Done — 2026-12.
@@ -42,15 +42,20 @@ Phase 2 — Custom modules. Marketplace is finished and in `main` (2026-12-30). 
 - Orders: user is placing orders with existing Retail/Wholesale customers, then Reports > Refresh Statistics.
 
 ## Next task (start here)
-0. **Start here: `B2B_BulkOrder`** on branch `b2b_bulk_order`, made from `main`.
-   - Plan proposed 2026-12-30, NOT approved yet by the user:
-     - One page, Wholesale website only, for signed-in customers of the Wholesale group; guests are sent to sign in. Retail gets no page and no links.
-     - Rows with product (type a name or SKU, pick a suggestion), quantity, price, total and stock. Also paste a list, one product per line: `LAP-001, 10`.
-     - One button adds the good rows to the cart; rows with a problem stay and show the reason.
-     - Below 10 pieces the row costs the retail price and shows a note, not an error (same as the cart today).
-     - Stock is checked for the Wholesale website. Uses Magento's own add to cart code and the normal cart, so free shipping works as it does now.
-     - Links: header, account menu, All Products ("Bulk Search"). CSV upload: not in v1 (decided 2026-12-24).
-   - Steps: 1) user approves or changes the plan; 2) picture of the page, desktop and phone, for approval; 3) list the files, then code; 4) test both sites, existing features must not break.
+0. **Start here: `B2B_BulkOrder`** on branch `b2b_bulk_order`. Plan, design and file list approved by the user 2026-12-31. Code written 2026-12-31; `setup:upgrade` done (module is on in `app/etc/config.php`). Partly tested, see below.
+   - Design: https://claude.ai/artifact/QVSxK2AbXBVfnaxfPbKJ7U (private to the user).
+   - Bulk Search: button on All Products (Wholesale); the customer writes names and quantities (`wireless mouse, 20`), SKUs also work. It opens `/bulkorder` with the rows filled in. A guest signs in first.
+   - Bulk Order page: add by name, paste a list, "Order again" (last bought products), one button adds the good rows; rows with a problem stay with the reason. Below 10 pieces: retail price with a note (replaces the "error" in FR-4 point 3).
+   - Links: header button, account dropdown, My Account menu, phone menu. Retail: no page (404) and no links.
+   - Limits: 100 rows; simple and virtual products without options. CSV upload: not in v1.
+   - Tested 2026-12-31: guest access on both sites (Retail 404, no links); the logic as the Wholesale group (names, SKUs, unclear names, limits); prices equal to the cart at 5 and 10 pieces on 3 products; Bulk Search box and page script in a browser with sample answers, 375 to 1280 px; coding standard without errors.
+   - Signed in: the page opens with the list, names and prices are right (seen by the user 2026-12-31). Fixed 2026-12-31: a new Bulk Search list replaces the old rows (it was added to them, so quantities doubled); the same unclear name twice is one row; sign out clears the saved rows; the login page says why it opened.
+   - Decided 2026-12-31 (user): a part of a name with one match is picked automatically ("laptop air" = Laptop Air 13); with several matches the customer chooses. Keep it.
+   - Large catalog, 2026-12-31: best matches first, real number of matches, the name can be changed in the row, choices show SKU and price. One pass over the names for all lines (`ProductFinder`). Measured with made-up names, without the real product tables: 100 lines take about 1 s with 10,000 names and 5 s with 50,000. Above about 50,000 products: move the search to OpenSearch.
+   - Done — 2026-12-31: tested by the user, signed in on Wholesale: Bulk Search, choosing between matches, retail price note, a real order (20 x Laptop Pro 15) and "Order again".
+   - Phone menu link (Wholesale) and Retail header (375 to 1920 px, no Bulk Order links): Done — 2026-12-31, checked in a browser with a simulated login. Next: commit, PR, wait for SonarQube, merge to `main`.
+   - Seen 2026-12-31 on the Retail home page at 375 px: the "Shop Now" button covers a part of the banner text. Not from this module; belongs to the phone layout work in "Later".
+   - Open: guests on Wholesale have no clear link to All Products (option: "Include in Menu" for category 56, admin).
    - Marketplace merge: Done — 2026-12-30: PR #6, then a second PR with 5 SonarQube reliability fixes (`price-range.js`, `list-loader.js`, `b2b-header.js`, minicart `default.html`); quality gate passed. Tested as a guest on both sites. In new code use `Number.parseInt` / `Number.parseFloat`, and wait for SonarQube before merging.
 
 Marketplace details (finished, for reference):

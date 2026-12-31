@@ -22,6 +22,12 @@ $initConfig = [
         </div>
     </div>
 
+    <?php if ($isWholesale): ?>
+        <a class="b2b-bulk-link action primary" href="<?= $escaper->escapeUrl($block->getUrl('bulkorder')) ?>" data-b2b-user hidden>
+            <span><?= $escaper->escapeHtml(__('Bulk Order')) ?></span>
+        </a>
+    <?php endif; ?>
+
     <a class="b2b-heart" href="<?= $escaper->escapeUrl($block->getUrl('wishlist')) ?>"
        title="<?= $escaper->escapeHtmlAttr(__('Wish List')) ?>" data-b2b-user hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-8-4.800-8-10.700A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 8 2.800c0 5.900-8 10.700-8 10.700z"/></svg>
@@ -38,7 +44,9 @@ $initConfig = [
         <ul class="b2b-menu__panel">
             <li><a href="<?= $escaper->escapeUrl($block->getUrl('customer/account')) ?>"><?= $escaper->escapeHtml($isWholesale ? __('Dashboard') : __('My Account')) ?></a></li>
             <li><a href="<?= $escaper->escapeUrl($block->getUrl('sales/order/history')) ?>"><?= $escaper->escapeHtml(__('My Orders')) ?></a></li>
-            <?php if (!$isWholesale): ?>
+            <?php if ($isWholesale): ?>
+                <li><a href="<?= $escaper->escapeUrl($block->getUrl('bulkorder')) ?>"><?= $escaper->escapeHtml(__('Bulk Order')) ?></a></li>
+            <?php else: ?>
                 <li><a href="<?= $escaper->escapeUrl($block->getUrl('wishlist')) ?>"><?= $escaper->escapeHtml(__('Wish List')) ?></a></li>
             <?php endif; ?>
             <li><a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/logout')) ?>"><?= $escaper->escapeHtml(__('Sign Out')) ?></a></li>
